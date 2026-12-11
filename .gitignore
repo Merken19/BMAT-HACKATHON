@@ -1,0 +1,14 @@
+# Secrets - never commit the hackathon API key
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor/extension runtime files
+.github/modernize/.runtime/
