@@ -1,0 +1,100 @@
+{
+ "key": "GET /v1/isrc/FR9W12521053",
+ "data": {
+  "credits_id": "511bcd98-dacd-5688-bfcd-107747c75f5f",
+  "isrc": "FR9W12521053",
+  "recording_title": "SENDEN DAHA GÜZEL",
+  "song_title": "SENDEN DAHA GUZEL",
+  "artist_names": [
+   "MELANIE PAIN",
+   "MÉLANIE PAIN"
+  ],
+  "recording_artists": [],
+  "iswc": "T9153146771",
+  "release_date": null,
+  "match_status": "matched",
+  "songwriters": [
+   {
+    "name": "RIZA KAAN TANGOZE",
+    "ipi": "00496575986",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "MESAM",
+      "ipi": null,
+      "role": "OriginalPublisher"
+     }
+    ]
+   }
+  ],
+  "performers": [],
+  "platforms": [],
+  "mlc_song_code": null,
+  "mlc_portal_url": null,
+  "sources": [
+   "credits_db",
+   "notes_credits_api"
+  ],
+  "updated_at": "2026-09-03T23:20:35.631692+00:00",
+  "codes": {
+   "isrc": "FR9W12521053",
+   "iswc": {
+    "code": "T9153146771",
+    "organizations": [],
+    "verified": false
+   },
+   "mlc_song_code": null,
+   "upcs": []
+  },
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "free",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "cover_art_url",
+     "hint": "Artwork URLs are retained only for internal provenance and are not emitted in the public CC-BY API.",
+     "value_example": "\"https://coverartarchive.org/release/<mbid>/front-500.jpg\"",
+     "risk_level": "low",
+     "contribution_type": "fill_null"
+    },
+    {
+     "field": "mlc_song_code",
+     "hint": "MLC Song Code (5-7 alphanumeric characters). From the MLC portal — paste the ISRC to look it up.",
+     "value_example": "\"AB12345\"",
+     "risk_level": "low",
+     "contribution_type": "fill_null"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "isrc",
+       "id": "FR9W12521053",
+       "field": "cover_art_url",
+       "value": null,
+       "type": "fill_null"
+      },
+      {
+       "target": "isrc",
+       "id": "FR9W12521053",
+       "field": "mlc_song_code",
+       "value": null,
+       "type": "fill_null"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}

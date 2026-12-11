@@ -1,0 +1,281 @@
+{
+ "song_id": "yt_3bfkyXtuIXk",
+ "input": {
+  "kind": "youtube",
+  "label": "YouTube 3bfkyXtuIXk",
+  "youtube_id": "3bfkyXtuIXk"
+ },
+ "status": "matched",
+ "message": null,
+ "bmat": {
+  "request_id": "9b3f273ea110",
+  "confidence": 119.0,
+  "start": 10,
+  "end": 50,
+  "preset": "hendu",
+  "matches_in_clip": 1,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 9b3f273ea110",
+   "verified": true
+  }
+ },
+ "is_cover": true,
+ "cover_note": "Your audio sounds most like \"Senden Daha Güzel\" by Duman, but the work's best-known recording is \"Senden Daha Güzel\" by Mélanie Pain - probably a cover. Following the work's ISWC (T-915314677-1) and the original's ISRC (FR9W12521053). The master side of this upload belongs to the cover's owner; the publishing side still goes to the original writers.",
+ "work": {
+  "title": "SENDEN DAHA GUZEL",
+  "iswc": "T-915314677-1",
+  "mlc_url": null,
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-915314677-1",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  }
+ },
+ "recording": {
+  "title": "Senden Daha Güzel",
+  "artist": "Mélanie Pain",
+  "isrc": "FR9W12521053",
+  "release_date": null,
+  "spotify_popularity": 2,
+  "vericast_popularity": 3,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "top_recording (most representative recording of the work)",
+   "verified": true
+  }
+ },
+ "closest": {
+  "title": "Senden Daha Güzel",
+  "artist": "Duman",
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "closest_recording (what your audio sounds most like)",
+   "verified": true
+  }
+ },
+ "master_artist": "Duman",
+ "writers": [
+  {
+   "name": "RIZA KAAN TANGOZE",
+   "ipi": "00496575986",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "MESAM",
+     "ipi": null,
+     "role": "OriginalPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-915314677-1",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 1.0,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  }
+ ],
+ "publishers": [
+  {
+   "name": "MESAM",
+   "ipi": null,
+   "role": "OriginalPublisher",
+   "writers": [
+    "RIZA KAAN TANGOZE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-915314677-1",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  }
+ ],
+ "covers": {
+  "bmat_count": 0,
+  "cover_count": 1,
+  "same_artist_count": 0,
+  "original_artist": "Mélanie Pain",
+  "items": [],
+  "creditsfm_recording_count": 3,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+   "verified": true
+  }
+ },
+ "samples": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "work",
+    "type": "work",
+    "label": "SENDEN DAHA GUZEL",
+    "sub": "ISWC T-915314677-1",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-915314677-1",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "recording",
+    "type": "recording",
+    "label": "Senden Daha Güzel",
+    "sub": "ISRC FR9W12521053 - original / best-known recording",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "artist:Mélanie Pain",
+    "type": "artist",
+    "label": "Mélanie Pain",
+    "sub": "recording artist",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "closest",
+    "type": "closest",
+    "label": "Senden Daha Güzel",
+    "sub": "your upload - probable cover",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "closest_recording (what your audio sounds most like)",
+     "verified": true
+    }
+   },
+   {
+    "id": "artist:Duman",
+    "type": "artist",
+    "label": "Duman",
+    "sub": "cover artist",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "closest_recording (what your audio sounds most like)",
+     "verified": true
+    }
+   },
+   {
+    "id": "label",
+    "type": "label",
+    "label": "Record label: unknown",
+    "sub": "not in BMAT or credits.fm - use Research",
+    "source": {
+     "name": "credits.fm",
+     "url": null,
+     "detail": "credits.fm has no label data",
+     "verified": false
+    }
+   },
+   {
+    "id": "writer:RIZA KAAN TANGOZE",
+    "type": "writer",
+    "label": "RIZA KAAN TANGOZE",
+    "sub": "IPI 00496575986 - 100.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-915314677-1",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:mesam:OriginalPublisher",
+    "type": "publisher",
+    "label": "MESAM",
+    "sub": "OriginalPublisher - IPI n/a",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-915314677-1",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   }
+  ],
+  "links": [
+   {
+    "source": "artist:Mélanie Pain",
+    "target": "recording",
+    "label": "performs"
+   },
+   {
+    "source": "recording",
+    "target": "work",
+    "label": "recording of"
+   },
+   {
+    "source": "artist:Duman",
+    "target": "closest",
+    "label": "performs"
+   },
+   {
+    "source": "closest",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "label",
+    "target": "closest",
+    "label": "owns master (?)"
+   },
+   {
+    "source": "writer:RIZA KAAN TANGOZE",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:RIZA KAAN TANGOZE",
+    "target": "pub:mesam:OriginalPublisher",
+    "label": "published by"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 9b3f273ea110",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-915314677-1",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/FR9W12521053",
+   "detail": "recording credits",
+   "verified": true
+  }
+ ],
+ "relationships_checked": {
+  "count": 0,
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/FR9W12521053/relationships",
+   "detail": null,
+   "verified": true
+  }
+ }
+}

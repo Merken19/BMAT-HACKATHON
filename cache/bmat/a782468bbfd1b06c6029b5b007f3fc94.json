@@ -1,0 +1,48 @@
+{
+ "key": "match|hendu|start=0|other_matches=true|yt:3bfkyXtuIXk",
+ "data": {
+  "request_id": "9b3f273ea110",
+  "preset": "hendu",
+  "audio": {
+   "youtube_id": "3bfkyXtuIXk",
+   "download_attempts": 1,
+   "duration": 238.89,
+   "analyzed": {
+    "start": 0.0,
+    "duration": 60.0
+   },
+   "truncated": true
+  },
+  "matches": [
+   {
+    "start": 10,
+    "end": 50,
+    "confidence": 119.0,
+    "work": {
+     "iswc": "T9153146771",
+     "writers": [
+      "Tangoze Riza Kaan"
+     ]
+    },
+    "top_recording": {
+     "title": "Senden Daha Güzel",
+     "artist": "Mélanie Pain",
+     "isrc": "FR9W12521053",
+     "spotify_popularity": 2,
+     "vericast_popularity": 3
+    },
+    "closest_recording": {
+     "title": "Senden Daha Güzel",
+     "artist": "Duman"
+    },
+    "reference_start": 40.0,
+    "reference_end": 80.0,
+    "other_matches": []
+   }
+  ],
+  "timing": {
+   "total_s": 37.698,
+   "processing_s": 1.7495023123919964
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "key": "GET /v1/isrc/FR9W12521053/relationships",
+ "data": {
+  "isrc": "FR9W12521053",
+  "type": "all",
+  "direction": "both",
+  "count": 0,
+  "relationships": [],
+  "edges": []
+ }
+}

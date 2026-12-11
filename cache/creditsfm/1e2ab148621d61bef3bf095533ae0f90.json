@@ -1,0 +1,96 @@
+{
+ "key": "GET /v1/iswc/T-915314677-1",
+ "data": {
+  "credits_id": "94bcf6f6-fdbe-5bc2-a5f9-067f63868a27",
+  "iswc": "T-915314677-1",
+  "song_title": "SENDEN DAHA GUZEL",
+  "alternative_titles": [],
+  "isrc_count": 3,
+  "isrcs": [
+   "TR0441107232",
+   "QZPJ32177242",
+   "TRA160900060"
+  ],
+  "songwriters": [
+   {
+    "name": "RIZA KAAN TANGOZE",
+    "ipi": "00496575986",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "MESAM",
+      "ipi": null,
+      "role": "OriginalPublisher"
+     }
+    ]
+   }
+  ],
+  "songwriter_count": 1,
+  "artist_names": [],
+  "updated_at": "2026-12-09T05:21:20.382+00:00",
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "free",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "alternative_titles",
+     "hint": "Alternative titles or translations of the composition.",
+     "value_example": "[\"Blinding Lights (Spanish version)\"]",
+     "risk_level": "low",
+     "contribution_type": "append"
+    },
+    {
+     "field": "songwriter_names",
+     "hint": "Songwriter names credited on this composition. From CISAC, MLC, or any PRO.",
+     "value_example": "[\"Abel Tesfaye\",\"Max Martin\",\"Oscar Holter\",\"Jason Quenneville\",\"Ahmad Balshe\"]",
+     "risk_level": "medium",
+     "contribution_type": "append"
+    },
+    {
+     "field": "artist_names",
+     "hint": "Performing artist names for the most prominent recordings of this work.",
+     "value_example": "[\"The Weeknd\"]",
+     "risk_level": "medium",
+     "contribution_type": "append"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "iswc",
+       "id": "T-915314677-1",
+       "field": "alternative_titles",
+       "value": null,
+       "type": "append"
+      },
+      {
+       "target": "iswc",
+       "id": "T-915314677-1",
+       "field": "songwriter_names",
+       "value": null,
+       "type": "append"
+      },
+      {
+       "target": "iswc",
+       "id": "T-915314677-1",
+       "field": "artist_names",
+       "value": null,
+       "type": "append"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}
