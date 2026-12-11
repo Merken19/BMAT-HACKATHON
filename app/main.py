@@ -205,6 +205,18 @@ def _norm(s: str | None) -> str:
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
 
+# artist names that BMAT returns in another script for the same act (seen in real output)
+ARTIST_ALIASES = {"ビートルズ": "thebeatles", "beatles": "thebeatles", "ヴァニラ・アイス": "vanillaice"}
+
+
+def _artist_key(s: str | None) -> str:
+    raw = (s or "").strip()
+    if raw in ARTIST_ALIASES:
+        return ARTIST_ALIASES[raw]
+    n = _norm(raw)
+    return ARTIST_ALIASES.get(n, n) if n else raw.lower()
+
+
 def _dedupe_pubs(pubs: list[dict]) -> list[dict]:
     seen, out = set(), []
     for p in pubs or []:
@@ -226,7 +238,8 @@ async def build_song(song_id: str, input_info: dict, bm: dict) -> dict:
         "song_id": song_id, "input": input_info, "status": "not_found", "message": None,
         "bmat": None, "is_cover": False, "cover_note": None, "work": None, "recording": None,
         "closest": None, "master_artist": None, "writers": [], "publishers": [],
-        "covers": {"bmat_count": 0, "items": [], "creditsfm_recording_count": None, "source": bmat_src},
+        "covers": {"bmat_count": 0, "cover_count": 0, "same_artist_count": 0, "original_artist": None, "items": [],
+                   "creditsfm_recording_count": None, "source": bmat_src},
         "samples": [], "graph": {"nodes": [], "links": []}, "sources": [bmat_src],
     }
     matches = bm.get("matches") or []
@@ -307,10 +320,25 @@ async def build_song(song_id: str, input_info: dict, bm: dict) -> dict:
             e["writers"].append(w["name"])
     song["publishers"] = list(pubs.values())
 
+    # covers: other_matches also hold other versions by the ORIGINAL artist (remasters, live) - split them
     others = m.get("other_matches") or []
-    song["covers"] = {"bmat_count": len(others),
-                      "items": [{"title": o.get("title"), "artist": o.get("artist"),
-                                 "confidence": o.get("confidence"), "hits": o.get("hits")} for o in others],
+    orig_artist = _artist_key(top.get("artist") or closest.get("artist"))
+    items, cover_keys = [], set()
+    for o in others:
+        ok = _artist_key(o.get("artist"))
+        # same act, incl. credit variants like "Puff Daddy & Faith Evans" or "Rick James, ..., M C Hammer"
+        same = bool(orig_artist) and (ok == orig_artist or (len(orig_artist) >= 4 and orig_artist in ok))
+        items.append({"title": o.get("title"), "artist": o.get("artist"), "confidence": o.get("confidence"),
+                      "hits": o.get("hits"), "same_artist": same})
+        if not same:
+            cover_keys.add((_artist_key(o.get("artist")), _norm(o.get("title"))))
+    cover_count = len(cover_keys)
+    if is_cover and not any(k[0] == _artist_key(closest.get("artist")) for k in cover_keys):
+        cover_count += 1   # the upload itself is a cover
+    song["covers"] = {"bmat_count": len(others), "cover_count": cover_count,
+                      "same_artist_count": sum(1 for i in items if i["same_artist"]),
+                      "original_artist": top.get("artist") or closest.get("artist"),
+                      "items": items,
                       "creditsfm_recording_count": (cfm_iswc or {}).get("isrc_count"),
                       "source": SRC("BMAT", BMAT_API + "/v1/match",
                                     "other_matches: other recordings in the BMAT index that matched this audio")}
@@ -400,13 +428,21 @@ def build_graph(song: dict) -> dict:
     cov = song.get("covers") or {}
     items = cov.get("items") or []
     target = "work" if work else ("recording" if rec else None)
-    for i, c in enumerate(items[:12]):
+    other_artist = sorted([c for c in items if not c.get("same_artist")],
+                          key=lambda c: -(c.get("confidence") or 0))
+    for i, c in enumerate(other_artist[:12]):
         cid = node(f"cover:{i}", "cover", c.get("artist"), f"\"{c.get('title')}\" - conf {c.get('confidence')}", cov["source"])
         if target:
-            link(cid, target, "version of")
-    if len(items) > 12 and target:
-        node("covers_more", "covers_more", f"+{len(items) - 12} more versions", "BMAT other_matches", cov["source"])
-        link("covers_more", target, "versions of")
+            link(cid, target, "cover of")
+    if len(other_artist) > 12 and target:
+        node("covers_more", "covers_more", f"+{len(other_artist) - 12} more covers", "BMAT other_matches", cov["source"])
+        link("covers_more", target, "covers of")
+    n_same = sum(1 for c in items if c.get("same_artist"))
+    if n_same and target:
+        node("same_artist_versions", "covers_more",
+             f"{n_same} other version{'s' if n_same > 1 else ''} by {cov.get('original_artist') or 'the original artist'}",
+             "remasters / live / mixes - not covers (BMAT other_matches)", cov["source"])
+        link("same_artist_versions", target, "versions of")
 
     for i, s in enumerate(song.get("samples", [])):
         sid = node(f"sample:{i}", "sample_recording", s.get("title"), f"{s.get('artist')} - {s.get('relation')}", s["source"])
