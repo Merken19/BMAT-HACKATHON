@@ -9,7 +9,7 @@
       "source_url": null
     },
     "platform_share": {
-      "value": 0.30,
+      "value": 0.3,
       "basis": "Spotify says it pays out about two-thirds of music revenue, 'almost 70% of what we take in', to rightsholders, so the DSP keeps ~30% (typical range 0.30-0.35).",
       "source_url": "https://newsroom.spotify.com/2026-01-28/2025-music-industry-payouts-whats-next-for-artists/"
     },
@@ -24,7 +24,7 @@
       "source_url": "https://artists.spotify.com/royalties-guide"
     },
     "artist_royalty": {
-      "value": 0.20,
+      "value": 0.2,
       "basis": "Industry estimate: a traditional record deal pays the artist ~15-25% of label receipts. Distribution or profit-share deals can pay 50% or more.",
       "source_url": null
     },
@@ -59,7 +59,7 @@
       "source_url": null
     },
     "subpublisher_fee": {
-      "value": 0.20,
+      "value": 0.2,
       "basis": "Industry estimate: a sub-publisher keeps ~15-25% of income collected in its territory, more for locally generated covers.",
       "source_url": null
     },
@@ -86,8 +86,8 @@
       "performance_society": {
         "name": "ASCAP / BMI (writer's PRO)",
         "commission": {
-          "value": 0.10,
-          "basis": "ASCAP reports ~10% overhead (2024: $1.835bn revenue, $1.696bn distributed). BMI is assumed similar (not verified). Range 0.08-0.12.",
+          "value": 0.076,
+          "basis": "ASCAP 2024: $1.835bn collected, $1.696bn distributed = about 7.6% retained (MBW). BMI not verified.",
           "source_url": "https://musicbusinessworldwide.com/ascaps-payouts-to-songwriters-and-publishers-rose-6-5-to-1-7bn-in-2024-as-membership-soared-past-1m-mark"
         },
         "url": "https://www.ascap.com"
@@ -113,22 +113,22 @@
       },
       "mechanical_share_of_publishing": {
         "value": 0.5,
-        "basis": "PRS for Music splits on-demand streaming 50% MCPS (mechanical) / 50% PRS (performing right). Downloads are 75/25 and webcasting 25/75.",
-        "source_url": "https://www.prsformusic.com/royalties/online-royalties"
+        "basis": "Industry convention: on-demand streaming publishing income in the UK is commonly split 50% MCPS (mechanical) / 50% PRS (performing right). The PRS page could not be confirmed to state this split.",
+        "source_url": null
       },
       "performance_society": {
         "name": "PRS for Music (PRS)",
         "commission": {
           "value": 0.096,
-          "basis": "PRS cost:income ratio was 9.6% in 2024 (8.1% in 2025; the transparency report shows 11.98% total costs over gross income). Range 0.08-0.12.",
-          "source_url": "https://www.prsformusic.com/-/media/files/prs-for-music/corporate/financials/2024/prs-annual-report-and-financial-statements-2024.pdf"
+          "basis": "Industry estimate: PRS cost:income ratio of about 9.6% (2024 annual report; the official URL could not be re-confirmed). Range 0.08-0.12.",
+          "source_url": null
         },
         "url": "https://www.prsformusic.com"
       },
       "mechanical_society": {
         "name": "MCPS",
         "commission": {
-          "value": 0.10,
+          "value": 0.1,
           "basis": "Industry estimate: MCPS online commission varies by licence, typically ~7-12%. PRS publishes the rates on its admin-rates page (not verified here).",
           "source_url": null
         },
@@ -284,7 +284,7 @@
       "performance_society": {
         "name": "KOMCA",
         "commission": {
-          "value": 0.10,
+          "value": 0.1,
           "basis": "Industry estimate: KOMCA administration fee, typically ~8-15%. Not verified.",
           "source_url": null
         },
@@ -293,7 +293,7 @@
       "mechanical_society": {
         "name": "KOMCA",
         "commission": {
-          "value": 0.10,
+          "value": 0.1,
           "basis": "Industry estimate: KOMCA administers both rights, typically ~8-15%. Not verified.",
           "source_url": null
         },
@@ -359,7 +359,7 @@
       "mechanical_society": {
         "name": "UBEM (publishers' union)",
         "commission": {
-          "value": 0.10,
+          "value": 0.1,
           "basis": "Industry estimate: administration on digital reproduction rights, typically ~5-15%. Not verified.",
           "source_url": null
         },
