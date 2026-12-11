@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import re
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -516,7 +517,14 @@ async def identify_core(*, file: bytes | None = None, filename: str | None = Non
         bm = await bmat_match(data=file, filename=filename)
     else:
         raise ApiError(422, "one_source", "Send an audio file, a YouTube link, or example=1.")
+    if youtube and info.get("kind") == "youtube" and re.match(r"https?://", youtube):
+        info["url"] = youtube
     song = await build_song(song_id, info, bm)
+    try:   # keep the first time this input was tried (history order survives re-identify)
+        prev = load_song(song_id) or {}
+    except Exception:
+        prev = {}
+    song["identified_at"] = prev.get("identified_at") or datetime.now().isoformat(timespec="seconds")
     save_song(song)
     return song
 
@@ -528,6 +536,39 @@ async def identify(file: UploadFile | None = File(None), youtube: str | None = F
     return await identify_core(file=data or None, filename=file.filename if file else None,
                                youtube=(youtube or "").strip() or None,
                                example=str(example or "").lower() in ("1", "true", "yes"))
+
+
+@app.get("/api/history")
+async def history():
+    """Every song ever identified through the site (cache/songs/*.json), newest first.
+    Reads the disk cache only - opening an entry never runs the pipeline."""
+    out = []
+    for p in (CACHE / "songs").glob("*.json"):
+        try:
+            s = json.loads(p.read_text(encoding="utf-8"))
+            sid = s.get("song_id") or p.stem
+            inp = s.get("input") or {}
+            kind = inp.get("kind") or ("example" if sid == "example" else "file")
+            link = None
+            if kind == "youtube":
+                yid = inp.get("youtube_id") or sid.removeprefix("yt_")
+                link = inp.get("url") or f"https://www.youtube.com/watch?v={yid}"
+            first = lambda *ks: next((v for v in ks if v), None)  # noqa: E731
+            w, r, c = (s.get("work") or {}), (s.get("recording") or {}), (s.get("closest") or {})
+            out.append({
+                "song_id": sid, "kind": kind, "label": inp.get("label") or sid, "link": link,
+                "status": s.get("status"),
+                "title": first(w.get("title"), r.get("title"), c.get("title")),
+                "artist": first(s.get("master_artist"), r.get("artist")),
+                "is_cover": bool(s.get("is_cover")),
+                "identified_at": s.get("identified_at")
+                    or datetime.fromtimestamp(p.stat().st_mtime).isoformat(timespec="seconds"),
+                "has_research": _cache_file("research", f"research|{MODEL}|{sid}").exists(),
+            })
+        except Exception:
+            continue
+    out.sort(key=lambda e: e["identified_at"] or "", reverse=True)
+    return out
 
 
 # research lives in research.py to keep this file readable

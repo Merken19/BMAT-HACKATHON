@@ -38,3 +38,8 @@ same input). Assembled songs live in `cache/songs/<song_id>.json`. Do not delete
 - **original** `example` - BMAT's 60 s example of "Yesterday", The Beatles.
 - **cover** `yt_1oyOVUyNisQ` - "Yesterday" by Casadilego (YouTube): BMAT's closest recording differs from the top recording -> cover; publishing still goes to Lennon/McCartney.
 - **sample** `yt_rog8ou-ZepE` - "Ice Ice Baby", Vanilla Ice (YouTube): samples Queen & David Bowie "Under Pressure"; credits.fm lists Mercury, May, Taylor, Deacon and Bowie as co-writers - that is how sample owners get paid.
+
+## History of tried links
+- Every identify (YouTube link, upload, example) is saved as `cache/songs/<song_id>.json`, including "not found" results, with `identified_at` and the pasted URL; `GET /api/history` lists them newest first and survives restarts.
+- Clicking a history entry only reads the disk cache (`GET /api/song/<id>`, plus `GET /api/research/<id>` when cached) - it never re-runs BMAT, credits.fm or research.
+- Re-identifying the same input keeps its first `identified_at`; delete the song file to drop it from history.
