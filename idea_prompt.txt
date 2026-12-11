@@ -1,0 +1,79 @@
+# Build: song money-flow explorer (BMAT hackathon)
+
+## What this is and who it is for
+A website for a 3-hour hackathon at BMAT (a music-rights data company) in Barcelona, demoed
+live at 17:00 today. The audience are music-rights professionals. A user uploads a song or
+pastes a YouTube link; the site identifies it and shows who is involved in it and how
+streaming money reaches them, so you can see who takes a cut and who pockets the most.
+
+Because the audience knows this data well, an invented publisher or number is worse than a
+gap. Every node and every figure must carry its source (BMAT, credits.fm, rate table,
+Claude research with a URL), and the UI must show it.
+
+## Build in this order — each step must be demoable on its own
+1. **Identify + involvement map.** Audio in, then a graph of the recording, the work, the
+   artist, writers, publishers, sampled works and their owners, and covers.
+2. **World publishing map.** A clickable world map; clicking a country shows the chain from
+   a stream in that country through the local collecting societies and publishers to the writers.
+3. **Money line.** A Sankey flow on both views where band width is money, so each cut is visible.
+
+Get a thin end-to-end slice of step 1 working before polishing anything.
+
+## Data sources
+**BMAT Music API** — full reference at https://hackathon-api.bmat.me/llms.txt (read it first).
+- `POST /v1/match` with `file` or `youtube_id`, preset `hendu` (recognises the work, so covers match). Uses 20 second audio input.
+- It returns the work (`iswc`, `writers`), `top_recording` (title, artist, `isrc`, popularity),
+  `closest_recording`, and `other_matches` (other versions).
+- If `closest_recording` differs from `top_recording`, the upload is probably a cover: say so,
+  and follow the work's ISWC and the original's ISRC.
+- Cover map: list `other_matches` and show the count as "how much it is covered".
+- Only 60 s is analysed per call; a call takes 3–5 s (20–30 s via YouTube); keep to 4 concurrent
+  calls. An empty `matches` list means "not in the index" — show that, do not retry.
+- `GET /audio_example` returns 60 s of "Yesterday" for testing.
+
+**credits.fm** — docs at https://credits.fm/api, base URL `https://api.credits.fm`.
+- Works without a key at low limits (15 lookups/min); `x-api-key` raises them.
+- Useful endpoints: `/v1/iswc/{iswc}`, `/v1/isrc/{isrc}`, their `/relationships` variants
+  (cover, sample, remix links between recordings), `/v1/graph/{type}/{id}`,
+  `/v1/ipi/{ipi}/publishers`.
+- It gives writers, IPIs and publisher chains. From the docs it appears to have no labels,
+  no collecting societies and no split percentages — confirm with a real call.
+- Sample owners are the writers and publishers of the sampled recording's work.
+
+**Rate table (you write this, as a JSON file).** Typical published streaming rates: platform
+share, master side vs publishing side, society commission, publisher vs writer share. Writers
+split equally unless real shares are known. Include per-country societies (performance and
+mechanical) for 10 big markets first, Spain among them; structure it so every other country
+can be added later. Label all of it "typical rate, not this song's contract".
+
+**Claude research (button, not automatic).** The first render uses the rate table on an
+adjustable amount (default: per 1 million streams). A "Research this song" button then sends
+the collected metadata to Claude with web search. Claude returns a global streaming figure
+for the song plus any corrections it can source (label, real splits, publisher deals), each
+with a URL. The Sankey updates and the UI shows what changed and why. Mark entries Claude
+could not source as unverified. Use the `claude-api` skill for the exact request shape
+(web search server tool, structured JSON output); model `claude-opus-5-5`, matching `check_key.py`.
+
+## Constraints
+- **Stack:** FastAPI backend, one static HTML page, D3 from a CDN (d3-sankey, d3-geo with a
+  world atlas). No build step, no database, no login, no deployment.
+- **Keys:** read from `.env`. `ANTHROPIC_API_KEY` is there. `BMAT_TOKEN` is not yet — ask the
+  user to add it; `CREDITS_FM_KEY` is optional. Never print, log or commit a key.
+- **Budget:** about €20 of Claude credit in total. One research call per song, only on click.
+- **Cache every external response on disk**, keyed by its input. BMAT returns the same output
+  for the same input, and the demo must be fast and repeatable.
+- **Streaming only.** No radio, live or sync flows.
+
+## Before designing data models
+The response shapes above come from documentation summaries, not real calls. Make one real
+call to BMAT (using `/audio_example`) and one to credits.fm with the ISWC/ISRC it returns,
+and model the data on what actually comes back.
+
+## Done means
+- One command starts the site locally.
+- Uploading a file or pasting a YouTube link produces the involvement map, with a visible
+  loading state during the wait.
+- Clicking a country shows that country's chain; the Sankey shows amounts and percentages.
+- The research button updates the figures and lists its sources.
+- Three demo songs are pre-cached: one original, one cover, one with a known sample.
+- Report what was verified by running it, and what was not.
