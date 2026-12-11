@@ -110,9 +110,9 @@
     node('artist', masterArtist + ' (artist royalty)', 'artist', artistRoyaltySrc);
     node('publishing', 'Publishing side', 'pool', rateSrc(publishing, 'publishing_share'));
     node('soc_perf', (perfSoc.name || 'Performance society') + ' (performance)', 'society',
-      { name: 'rate table', url: perfSoc.url || cPerfRate.source_url || null, detail: 'commission ' + fmtRate(cPerf) + (cPerfRate.basis ? ' - ' + cPerfRate.basis : ''), verified: !!(perfSoc.url || cPerfRate.source_url), estimate: !(perfSoc.url || cPerfRate.source_url) });
+      { name: 'rate table', url: cPerfRate.source_url || null, society_url: perfSoc.url || null, detail: (perfSoc.name || 'Performance society') + ' commission (performance) ' + fmtRate(cPerf) + (cPerfRate.basis ? ' - ' + cPerfRate.basis : ''), verified: !!cPerfRate.source_url, estimate: !cPerfRate.source_url });
     node('soc_mech', (mechSoc.name || 'Mechanical society') + ' (mechanical)', 'society',
-      { name: 'rate table', url: mechSoc.url || cMechRate.source_url || null, detail: 'commission ' + fmtRate(cMech) + (cMechRate.basis ? ' - ' + cMechRate.basis : ''), verified: !!(mechSoc.url || cMechRate.source_url), estimate: !(mechSoc.url || cMechRate.source_url) });
+      { name: 'rate table', url: cMechRate.source_url || null, society_url: mechSoc.url || null, detail: (mechSoc.name || 'Mechanical society') + ' commission (mechanical) ' + fmtRate(cMech) + (cMechRate.basis ? ' - ' + cMechRate.basis : ''), verified: !!cMechRate.source_url, estimate: !cMechRate.source_url });
 
     var DSP = G * num(platform.value, 0);
     var M = G * num(master.value, 0);
@@ -266,7 +266,7 @@
     var chainSteps = [
       { role: 'Stream', text: 'Stream in ' + (country ? country.name : 'any market (worldwide average)'), names: [], source: grossSrc },
       { role: 'DSP', text: 'DSP keeps ' + fmtRate(num(platform.value, 0)) + ', pays label ' + fmtRate(num(master.value, 0)) + ' and publishing ' + fmtRate(num(publishing.value, 0)), names: ['Platform (DSP)'], source: rateSrc(platform, 'platform_share') },
-      { role: 'Societies', text: 'Performance society: ' + (perfSoc.name || '?') + ' / Mechanical society: ' + (mechSoc.name || '?'), names: [perfSoc.name, mechSoc.name], source: nodes.soc_perf.source }
+      { role: 'Societies', text: 'Performance society: ' + (perfSoc.name || '?') + ' / Mechanical society: ' + (mechSoc.name || '?'), names: [perfSoc.name, mechSoc.name], source: (function () { var both = !!(cPerfRate.source_url && cMechRate.source_url); return { name: 'rate table', url: both ? cPerfRate.source_url : null, society_url: perfSoc.url || mechSoc.url || null, detail: 'commissions: ' + nodes.soc_perf.source.detail + ' / ' + nodes.soc_mech.source.detail, verified: both, estimate: !both }; })() }
     ];
     var subN = Object.keys(chainSubs), admN = Object.keys(chainAdmins), pubN = Object.keys(chainPubs);
     if (subN.length || admN.length) chainSteps.push({ role: 'Sub-publisher / administrator', text: subN.concat(admN).join(', '), names: subN.concat(admN), source: { name: 'credits.fm', url: cfUrl, detail: 'listed on credits.fm', verified: !!cfUrl } });

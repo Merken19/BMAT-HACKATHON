@@ -412,7 +412,8 @@ function renderGraph() {
     seq.forEach(i => { const col = cols[i]; col.forEach(d => { const ns = nb.get(d.id).filter(n => n.col !== d.col); d._b = ns.length ? ns.reduce((a, n) => a + n.y, 0) / ns.length : d.y; });
       col.sort((a, b) => a._b - b._b || String(a.label).localeCompare(String(b.label))); place(col); });
   }
-  const cw = W / Math.max(1, cols.length);
+  const RIGHT_PAD = 190; // room for the last column's labels and header
+  const cw = Math.min((W - RIGHT_PAD) / Math.max(1, cols.length - 1), W / Math.max(1, cols.length));
   cols.forEach((col, i) => col.forEach(d => { d.x = cw * i + 16; }));
   const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('width', W).attr('height', H);
   const g = svg.append('g');
@@ -453,7 +454,8 @@ function showDetail(d) {
     <div><b>${esc(s.name || 'n/a')}</b> ${srcBadge(d.source)}</div>
     ${s.identity ? `<div class="muted">identity: ${esc(s.identity.name)} ${s.identity.url ? `<a href="${esc(s.identity.url)}" target="_blank" rel="noopener">link</a>` : ''}</div>` : ''}
     ${s.detail ? `<div class="muted">${esc(s.detail)}</div>` : ''}
-    ${s.url ? `<div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></div>` : ''}`;
+    ${s.url ? `<div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></div>` : ''}
+    ${s.society_url ? `<div class="muted">society website (not a source for the figure): <a href="${esc(s.society_url)}" target="_blank" rel="noopener">${esc(s.society_url)}</a></div>` : ''}`;
 }
 
 // ---------- Sankey + table ----------
