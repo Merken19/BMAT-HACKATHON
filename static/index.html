@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Who gets paid? - BMAT x credits.fm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script src="money.js"></script>
+<style>
+  :root { --bg:#0f1420; --panel:#171e2e; --panel2:#1e2739; --ink:#e8ecf4; --muted:#93a0b8; --line:#2c3850; --accent:#4cc3ff; --warn:#ffb347; --bad:#ff6b6b; --ok:#5ad19a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 "Segoe UI", system-ui, sans-serif; }
+  header { padding:14px 24px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:16px; }
+  header h1 { margin:0; font-size:24px; } header span { color:var(--muted); }
+  main { padding:16px 24px; max-width:1500px; margin:0 auto; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:16px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  button { background:var(--panel2); color:var(--ink); border:1px solid var(--line); border-radius:7px; padding:8px 14px; font-size:15px; cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#04121c; border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  input[type=text], input[type=number] { background:#0b101a; color:var(--ink); border:1px solid var(--line); border-radius:7px; padding:8px 10px; font-size:15px; }
+  input[type=file] { color:var(--muted); }
+  .muted { color:var(--muted); } .small { font-size:13px; }
+  .spinner { width:22px; height:22px; border:3px solid var(--line); border-top-color:var(--accent); border-radius:50%; animation:spin 0.9s linear infinite; display:inline-block; vertical-align:middle; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .error { background:#3a1a1f; border:1px solid var(--bad); color:#ffd6d6; padding:10px 14px; border-radius:8px; }
+  .notfound { font-size:22px; font-weight:600; color:var(--warn); }
+  .cover-banner { background:linear-gradient(90deg,#5a3a00,#3a2a10); border:1px solid var(--warn); color:#ffe2b0; border-radius:8px; padding:12px 14px; margin:10px 0; font-size:17px; }
+  .cover-banner b { color:var(--warn); letter-spacing:1px; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; margin-top:8px; }
+  .fact { background:var(--panel2); border-radius:8px; padding:8px 10px; }
+  .fact .k { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px; } .fact .v { font-size:18px; font-weight:600; word-break:break-word; }
+  .src { display:inline-block; font-size:11px; padding:1px 6px; border-radius:9px; background:#26324a; color:#b9c7e0; margin-left:4px; vertical-align:middle; white-space:nowrap; }
+  .src a { color:#9fd8ff; }
+  .badge-unv { display:inline-block; font-size:11px; padding:1px 6px; border-radius:9px; background:#4a3a1a; color:var(--warn); border:1px dashed var(--warn); margin-left:4px; }
+  .badge-ok { display:inline-block; font-size:11px; padding:1px 6px; border-radius:9px; background:#173a2a; color:var(--ok); margin-left:4px; }
+  .tabs { display:flex; gap:6px; margin-bottom:-1px; }
+  .tab { border-bottom-left-radius:0; border-bottom-right-radius:0; font-size:17px; padding:10px 18px; }
+  .tab.active { background:var(--panel); border-bottom-color:var(--panel); color:var(--accent); font-weight:600; }
+  .grid2 { display:grid; grid-template-columns: 1fr 340px; gap:14px; }
+  .grid2b { display:grid; grid-template-columns: 1.3fr 1fr; gap:14px; }
+  #graph svg, #map svg { width:100%; background:#0b101a; border-radius:8px; display:block; }
+  .detail { background:var(--panel2); border-radius:8px; padding:12px; min-height:200px; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px; font-size:13px; margin:6px 0; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:4px; vertical-align:-1px; }
+  .sankey-banner { background:#2a2a12; border:1px solid #6b6b2a; color:#f2f0b0; padding:6px 10px; border-radius:6px; font-size:14px; margin:8px 0; }
+  table { width:100%; border-collapse:collapse; font-size:15px; } th, td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:500; } td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .bar { height:8px; background:var(--accent); border-radius:4px; }
+  .chain { list-style:none; padding:0; margin:0; }
+  .chain li { background:var(--panel2); border-left:4px solid var(--accent); padding:8px 10px; border-radius:6px; margin-bottom:6px; }
+  .chain li .role { color:var(--muted); font-size:12px; text-transform:uppercase; }
+  .chain li + li::before { content:"\2193"; display:block; color:var(--muted); margin:-6px 0 2px; }
+  #tip { position:fixed; pointer-events:none; background:#05080f; border:1px solid var(--accent); color:var(--ink); padding:8px 10px; border-radius:6px; font-size:13px; max-width:380px; z-index:99; display:none; }
+  .country { cursor:pointer; stroke:#0b101a; stroke-width:.5; }
+  .country:hover { stroke:#fff; stroke-width:1; }
+  .unverified { opacity:.55; }
+  a { color:#9fd8ff; }
+  .corr li { margin-bottom:8px; }
+  footer { padding:16px 24px 40px; color:var(--muted); border-top:1px solid var(--line); max-width:1500px; margin:0 auto; }
+  .hidden { display:none !important; }
+  .streams-bar { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0; }
+</style>
+</head>
+<body>
+<header><h1>Who gets paid?</h1><span>Identify a song with BMAT, follow its credits on credits.fm, and see where the money goes</span><span id="modeTag" class="small"></span></header>
+<main>
+  <section class="panel" id="inputBar">
+    <div class="row">
+      <input type="file" id="fileIn" accept="audio/*">
+      <input type="text" id="ytIn" placeholder="YouTube URL or 11-char id" size="32">
+      <button class="primary" id="btnIdentify">Identify</button>
+      <button id="btnExample">Try BMAT example (Yesterday)</button>
+      <span class="muted small">Demos:</span><span id="demos" class="row"></span>
+    </div>
+    <div id="status" class="hidden" style="margin-top:12px"></div>
+  </section>
+
+  <section id="songSection" class="hidden">
+    <div class="panel" id="songCard"></div>
+    <div class="streams-bar row">
+      <label><b>Streams:</b> <input type="number" id="streamsIn" min="0" step="1000" style="width:170px"></label>
+      <span class="muted small" id="streamsNote"></span>
+      <button id="btnResearch">Research this song</button>
+      <span id="researchStatus"></span>
+    </div>
+    <div class="panel hidden" id="researchPanel"></div>
+
+    <div class="tabs"><button class="tab active" data-tab="A">A. Involvement map</button><button class="tab" data-tab="B">B. World publishing map</button></div>
+    <div class="panel" id="viewA">
+      <div class="grid2">
+        <div><div class="legend" id="legend"></div><div id="graph"></div><div class="small muted">Drag nodes, scroll to zoom. Dashed outline = unverified.</div></div>
+        <div class="detail" id="detail"><span class="muted">Click a node to see who it is and where the information comes from.</span></div>
+      </div>
+      <h2>Money line - worldwide (global typical rates)</h2>
+      <div id="sankeyA"></div>
+      <h3>Who pockets the most</h3>
+      <div id="tableA"></div>
+    </div>
+    <div class="panel hidden" id="viewB">
+      <div class="grid2b">
+        <div><div id="map"></div><div class="small muted">Highlighted = in rate table. Click any country.</div></div>
+        <div><h3 id="chainTitle">Click a country</h3><ol class="chain" id="chain"></ol></div>
+      </div>
+      <h2 id="sankeyBTitle">Money line - select a country</h2>
+      <div id="sankeyB"></div>
+      <h3>Who pockets the most</h3>
+      <div id="tableB"></div>
+    </div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<div id="tip"></div>
+
+<script>
+'use strict';
+const FIXTURE = new URLSearchParams(location.search).get('fixture') === '1';
+const S = { song: null, rates: null, research: null, streams: 1000000, country: null, countryLabel: null, world: null, busy: false };
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---------- formatting ----------
+function fmtUSD(v) {
+  if (!isFinite(v)) return '-';
+  const a = Math.abs(v);
+  if (a >= 1000) return '$' + Math.round(v).toLocaleString('en-US');
+  if (a >= 1) return '$' + v.toFixed(2);
+  if (a === 0) return '$0';
+  return '$' + v.toPrecision(3);
+}
+const fmtPct = v => (v * 100).toFixed(v < 0.01 ? 2 : 1) + '%';
+const fmtInt = v => (v == null ? '-' : Number(v).toLocaleString('en-US'));
+function srcTag(src) {
+  if (!src) return '';
+  const name = esc(src.name || 'source');
+  const link = src.url ? ` <a href="${esc(src.url)}" target="_blank" rel="noopener">link</a>` : '';
+  const unv = src.verified === false ? '<span class="badge-unv">unverified</span>' : '';
+  return `<span class="src" title="${esc(src.detail || '')}">${name}${link}</span>${unv}`;
+}
+function srcText(src) {
+  if (!src) return 'source: n/a';
+  return `Source: ${esc(src.name)}${src.detail ? ' - ' + esc(src.detail) : ''}${src.url ? '<br>' + esc(src.url) : ''}${src.verified === false ? '<br><b style="color:#ffb347">unverified</b>' : ''}`;
+}
+
+// ---------- tooltip ----------
+const tip = $('tip');
+function showTip(ev, html) { tip.innerHTML = html; tip.style.display = 'block'; moveTip(ev); }
+function moveTip(ev) {
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function hideTip() { tip.style.display = 'none'; }
+
+// ---------- API ----------
+async function api(method, path, body) {
+  if (FIXTURE) return fixtureApi(method, path);
+  let res;
+  try { res = await fetch(path, { method, body }); }
+  catch (e) { throw { error: 'network', message: 'Cannot reach the backend: ' + e.message }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (!res.ok) throw Object.assign({ status: res.status }, (data && (data.error || data.message)) ? data : { error: 'http_' + res.status, message: (data && data.detail) ? JSON.stringify(data.detail) : res.statusText });
+  return data;
+}
+async function fixtureApi(method, path) {
+  const get = async f => (await fetch('fixtures/' + f)).json();
+  if (path === '/api/rates') return get('rates_example.json');
+  if (path === '/api/demos') return [{ song_id: 'example', label: 'Yesterday (Casadilego cover) - fixture', kind: 'cover' }];
+  if (path === '/api/identify' || path.startsWith('/api/song/')) { await new Promise(r => setTimeout(r, 1200)); return get('song_example.json'); }
+  if (path.startsWith('/api/research/')) throw { status: 404, error: 'fixture', message: 'Research is not available in offline fixture mode.' };
+  throw { error: 'fixture', message: 'Unknown fixture path ' + path };
+}
+
+// ---------- loading ----------
+let timer = null;
+function setBusy(on) {
+  S.busy = on;
+  document.querySelectorAll('#inputBar button, #btnResearch').forEach(b => b.disabled = on);
+}
+function startLoading(el, phases) {
+  const t0 = Date.now();
+  el.classList.remove('hidden');
+  const draw = () => {
+    const s = (Date.now() - t0) / 1000;
+    let txt = phases[0][1];
+    phases.forEach(p => { if (s >= p[0]) txt = p[1]; });
+    el.innerHTML = `<span class="spinner"></span> <b>${s.toFixed(0)} s</b> &nbsp; ${esc(txt)}`;
+  };
+  draw();
+  const h = setInterval(draw, 250);
+  return () => clearInterval(h);
+}
+function showError(el, e) {
+  el.classList.remove('hidden');
+  el.innerHTML = `<div class="error"><b>${esc(e.error || 'error')}</b>: ${esc(e.message || String(e))}</div>`;
+}
+
+async function identify(kind) {
+  if (S.busy) return;
+  const fd = new FormData();
+  let slowAfter = 5;
+  if (kind === 'example') fd.append('example', '1');
+  else {
+    const f = $('fileIn').files[0], yt = $('ytIn').value.trim();
+    if (f) fd.append('file', f);
+    else if (yt) { fd.append('youtube', yt); slowAfter = 25; }
+    else { showError($('status'), { error: 'input', message: 'Choose an audio file or paste a YouTube URL first.' }); return; }
+  }
+  setBusy(true);
+  const stop = startLoading($('status'), [[0, 'Identifying with BMAT (3-5 s for files, 20-30 s for YouTube)...'], [slowAfter, 'Fetching credits from credits.fm...']]);
+  try { const song = await api('POST', '/api/identify', fd); stop(); loadSong(song); }
+  catch (e) { stop(); showError($('status'), e); }
+  finally { setBusy(false); }
+}
+async function loadDemo(id) {
+  if (S.busy) return;
+  setBusy(true);
+  const stop = startLoading($('status'), [[0, 'Loading cached demo song...']]);
+  try { const song = await api('GET', '/api/song/' + encodeURIComponent(id)); stop(); loadSong(song); }
+  catch (e) { stop(); showError($('status'), e); }
+  finally { setBusy(false); }
+}
+
+// ---------- song ----------
+function loadSong(song) {
+  S.song = song; S.research = null;
+  $('status').classList.add('hidden');
+  $('researchPanel').classList.add('hidden'); $('researchStatus').innerHTML = '';
+  if (!song || song.status !== 'matched') {
+    $('songSection').classList.add('hidden');
+    $('status').classList.remove('hidden');
+    $('status').innerHTML = `<div class="notfound">Not in the BMAT index</div>${song && song.message ? `<div class="muted">${esc(song.message)}</div>` : ''}`;
+    renderFooter();
+    return;
+  }
+  $('songSection').classList.remove('hidden');
+  renderSongCard();
+  renderGraph();
+  renderAll();
+  renderFooter();
+  // silently try cached research
+  api('GET', '/api/research/' + encodeURIComponent(song.song_id)).then(r => { if (S.song === song && r) applyResearch(r); }).catch(() => {});
+}
+
+function renderSongCard() {
+  const s = S.song, w = s.work || {}, r = s.recording || {}, b = s.bmat || {}, c = s.covers || {};
+  const title = w.title || r.title || '(untitled)';
+  let h = `<div class="row" style="justify-content:space-between"><div><div style="font-size:28px;font-weight:700">${esc(title)}</div>
+    <div class="muted">Original artist: <b style="color:var(--ink)">${esc(r.artist || '-')}</b> ${srcTag(r.source)} &nbsp; Input: ${esc((s.input || {}).label || '')}</div></div></div>`;
+  if (s.is_cover) h += `<div class="cover-banner"><b>COVER</b> &nbsp; ${esc(s.cover_note || '')} ${srcTag((s.closest || {}).source)}</div>`;
+  if (s.message) h += `<div class="muted small">${esc(s.message)}</div>`;
+  const fact = (k, v, src) => `<div class="fact"><div class="k">${k}</div><div class="v">${v == null || v === '' ? '<span class="muted">-</span>' : esc(v)}</div>${srcTag(src)}</div>`;
+  h += '<div class="facts">';
+  h += fact('ISWC (work)', w.iswc, w.source);
+  h += fact('ISRC (original recording)', r.isrc, r.source);
+  h += fact('Popularity', [r.spotify_popularity != null ? 'Spotify ' + r.spotify_popularity : null, r.vericast_popularity != null ? 'Vericast ' + r.vericast_popularity : null].filter(Boolean).join(' / '), r.source);
+  h += fact('BMAT confidence', b.confidence, b.source);
+  if (s.is_cover && s.closest) h += fact('Your audio sounds like', s.closest.title + ' - ' + s.closest.artist, s.closest.source);
+  h += fact('Master side earned by', s.master_artist, s.is_cover ? (s.closest || {}).source : r.source);
+  h += '</div>';
+  h += `<div style="margin-top:10px;font-size:17px"><b>How much it is covered:</b> ${fmtInt(c.bmat_count)} versions matched by BMAT (other matches) <span class="src">BMAT</span> &nbsp;+&nbsp; ${fmtInt(c.creditsfm_recording_count)} recordings on credits.fm <span class="src">credits.fm</span></div>`;
+  $('songCard').innerHTML = h;
+}
+
+// ---------- research ----------
+async function runResearch() {
+  if (!S.song || S.busy) return;
+  setBusy(true);
+  const stop = startLoading($('researchStatus'), [[0, 'Claude is researching this song on the web (30-120 s)...']]);
+  try { const r = await api('POST', '/api/research/' + encodeURIComponent(S.song.song_id)); stop(); $('researchStatus').innerHTML = ''; applyResearch(r); }
+  catch (e) { stop(); showError($('researchStatus'), e); }
+  finally { setBusy(false); }
+}
+const okR = e => !!(e && e.verified === true && e.url);
+function verBadge(e) { return e && e.verified === true ? '<span class="badge-ok">verified</span>' : '<span class="badge-unv">unverified</span>'; }
+function applyResearch(r) {
+  S.research = r;
+  const p = $('researchPanel');
+  p.classList.remove('hidden');
+  let h = `<h2 style="margin-top:0">Claude research ${r.cached ? '<span class="src">cached</span>' : ''} <span class="src">${esc(r.model || '')}</span></h2>`;
+  h += `<p>${esc(r.summary || '')}</p>`;
+  const gs = r.global_streams;
+  if (gs && gs.value) {
+    h += `<div class="${gs.verified ? '' : 'unverified'}" style="font-size:17px">Researched global streams: <b>${fmtInt(gs.value)}</b> (${esc(gs.platform || '?')}, as of ${esc(gs.as_of || '?')}) ${gs.url ? `<a href="${esc(gs.url)}" target="_blank" rel="noopener">source</a>` : ''} ${verBadge(gs)}
+      <button id="btnUseStreams">Use this figure</button></div>`;
+  }
+  const corr = r.corrections || [];
+  h += '<h3>What changed and why</h3>';
+  h += corr.length ? '<ul class="corr">' + corr.map(c => `<li class="${okR(c) ? '' : 'unverified'}"><b>${esc(c.field)}</b>: <s>${esc(c.old)}</s> &rarr; <b>${esc(c.new)}</b> ${verBadge(c)}<br><span class="muted">${esc(c.why || '')}</span> ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">source</a>` : '<span class="muted">(no source URL)</span>'}</li>`).join('') + '</ul>' : '<p class="muted">No corrections.</p>';
+  const flowItems = [];
+  if (r.label) flowItems.push(['Label', r.label.name, r.label]);
+  if (r.artist_royalty) flowItems.push(['Artist royalty', fmtPct(r.artist_royalty.value || 0), r.artist_royalty]);
+  (r.writer_shares || []).forEach(x => flowItems.push(['Writer share', x.writer + ': ' + fmtPct(x.share || 0), x]));
+  (r.publisher_deals || []).forEach(x => flowItems.push(['Publisher deal', `${x.publisher} (${x.writer || ''}) ${x.deal_type || ''}: keeps ${x.publisher_retention_mechanical != null ? fmtPct(x.publisher_retention_mechanical) : '?'} mech, ${x.publisher_retention_performance_share != null ? fmtPct(x.publisher_retention_performance_share) : '?'} perf share`, x]));
+  (r.writer_societies || []).forEach(x => flowItems.push(['Writer society', x.writer + ': ' + x.society, x]));
+  (r.samples || []).forEach(x => flowItems.push(['Sample', `${x.title} - ${x.artist}`, x]));
+  if (flowItems.length) {
+    h += '<h3>Findings <span class="muted small">(only verified findings with a URL change the money flow)</span></h3><table>' + flowItems.map(([k, v, e]) =>
+      `<tr class="${okR(e) ? '' : 'unverified'}"><td>${esc(k)}</td><td>${esc(v)}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ''}</td><td>${verBadge(e)} ${okR(e) ? '<span class="badge-ok">applied</span>' : ''}</td><td>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">source</a>` : '<span class="muted">no URL</span>'}</td></tr>`).join('') + '</table>';
+  }
+  if ((r.sources || []).length) h += '<h3>Sources</h3><ul>' + r.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></li>`).join('') + '</ul>';
+  if (r.usage) h += `<div class="muted small">Tokens in/out: ${fmtInt(r.usage.input_tokens)}/${fmtInt(r.usage.output_tokens)}, web searches: ${fmtInt(r.usage.web_searches)}</div>`;
+  p.innerHTML = h;
+  const b = $('btnUseStreams');
+  if (b) b.onclick = () => { S.streams = gs.value; $('streamsIn').value = gs.value; $('streamsNote').textContent = `Using researched global streams (${gs.platform || ''}, ${gs.as_of || ''}) - Claude research`; renderAll(); };
+  renderGraph();
+  renderAll();
+  renderFooter();
+}
+
+// ---------- View A: involvement graph ----------
+const TYPE_COLORS = {
+  work: '#ffd166', recording: '#4cc3ff', closest: '#ff9f43', artist: '#7aa7ff', writer: '#5ad19a', publisher: '#c792ea',
+  subpublisher: '#e07be0', administrator: '#f78fb3', label: '#9ad0ec', cover: '#7f8ca3', covers_more: '#5d6a82',
+  sample_recording: '#ff6b6b', sample_work: '#ff8e8e', sample_writer: '#ffb3b3', sample_publisher: '#d98080'
+};
+const TYPE_R = { work: 24, recording: 17, closest: 15, artist: 14, writer: 14, publisher: 15, subpublisher: 13, administrator: 13, label: 13, cover: 6, covers_more: 9, sample_recording: 12, sample_work: 11, sample_writer: 9, sample_publisher: 9 };
+function graphData() {
+  const g = (S.song && S.song.graph) || { nodes: [], links: [] };
+  const nodes = g.nodes.map(n => Object.assign({}, n));
+  const links = g.links.map(l => Object.assign({}, l));
+  const ids = new Set(nodes.map(n => n.id));
+  const r = S.research;
+  if (r && (r.samples || []).length) {
+    const anchor = (nodes.find(n => n.type === 'work') || nodes[0] || {}).id;
+    r.samples.forEach((sm, i) => {
+      const src = { name: 'Claude research', url: sm.url || null, detail: sm.note || null, verified: sm.verified === true };
+      const sid = 'rsample:' + i + ':' + sm.title;
+      if (!ids.has(sid)) { nodes.push({ id: sid, type: 'sample_recording', label: sm.title, sub: sm.artist, source: src }); ids.add(sid); }
+      if (anchor) links.push({ source: anchor, target: sid, label: 'samples' });
+      (sm.writers || []).forEach(w => { const id = 'rsw:' + w; if (!ids.has(id)) { nodes.push({ id, type: 'sample_writer', label: w, sub: 'writer of sampled work', source: src }); ids.add(id); } links.push({ source: id, target: sid, label: 'wrote' }); });
+      (sm.publishers || []).forEach(p => { const id = 'rsp:' + p; if (!ids.has(id)) { nodes.push({ id, type: 'sample_publisher', label: p, sub: 'publisher of sampled work', source: src }); ids.add(id); } links.push({ source: id, target: sid, label: 'publishes' }); });
+    });
+  }
+  return { nodes, links: links.filter(l => ids.has(l.source) && ids.has(l.target)) };
+}
+let sim = null;
+function renderGraph() {
+  const el = $('graph'); el.innerHTML = '';
+  if (sim) sim.stop();
+  const { nodes, links } = graphData();
+  const types = [...new Set(nodes.map(n => n.type))];
+  $('legend').innerHTML = types.map(t => `<span><i style="background:${TYPE_COLORS[t] || '#aaa'}"></i>${esc(t.replace(/_/g, ' '))}</span>`).join('');
+  const W = el.clientWidth || 900, H = 560;
+  const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
+  const g = svg.append('g');
+  svg.call(d3.zoom().scaleExtent([0.3, 4]).on('zoom', e => g.attr('transform', e.transform)));
+  const link = g.append('g').selectAll('line').data(links).join('line').attr('stroke', '#3d4a66').attr('stroke-width', 1.5);
+  const linkLbl = g.append('g').selectAll('text').data(links).join('text').attr('font-size', 10).attr('fill', '#6f7c96').attr('text-anchor', 'middle').text(d => d.label || '');
+  const node = g.append('g').selectAll('g').data(nodes).join('g').style('cursor', 'pointer');
+  node.append('circle').attr('r', d => TYPE_R[d.type] || 10).attr('fill', d => TYPE_COLORS[d.type] || '#aaa')
+    .attr('stroke', d => (d.source && d.source.verified === false) ? '#ffb347' : '#0b101a')
+    .attr('stroke-width', d => (d.source && d.source.verified === false) ? 2.5 : 1.5)
+    .attr('stroke-dasharray', d => (d.source && d.source.verified === false) ? '4 3' : null);
+  const small = d => d.type === 'cover';
+  node.append('text').attr('y', d => (TYPE_R[d.type] || 10) + 13).attr('text-anchor', 'middle').attr('fill', '#e8ecf4').attr('font-size', d => small(d) ? 10 : 13).attr('font-weight', 600).text(d => d.label);
+  node.append('text').attr('y', d => (TYPE_R[d.type] || 10) + 26).attr('text-anchor', 'middle').attr('fill', '#93a0b8').attr('font-size', 11).text(d => small(d) ? '' : (d.sub || ''));
+  node.on('mouseover', (e, d) => showTip(e, `<b>${esc(d.label)}</b> <span class="muted">${esc(d.type)}</span><br>${esc(d.sub || '')}<br>${srcText(d.source)}`))
+    .on('mousemove', moveTip).on('mouseout', hideTip)
+    .on('click', (e, d) => showDetail(d));
+  sim = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d => d.id).distance(d => (d.source.type === 'cover' || d.target.type === 'cover') ? 70 : 120))
+    .force('charge', d3.forceManyBody().strength(d => d.type === 'cover' ? -60 : -420))
+    .force('center', d3.forceCenter(W / 2, H / 2))
+    .force('x', d3.forceX(W / 2).strength(0.04)).force('y', d3.forceY(H / 2).strength(0.06))
+    .force('collide', d3.forceCollide(d => (TYPE_R[d.type] || 10) + (d.type === 'cover' ? 8 : 30)))
+    .on('tick', () => {
+      link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+      linkLbl.attr('x', d => (d.source.x + d.target.x) / 2).attr('y', d => (d.source.y + d.target.y) / 2);
+      node.attr('transform', d => `translate(${d.x},${d.y})`);
+    });
+  node.call(d3.drag()
+    .on('start', (e, d) => { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+    .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
+    .on('end', (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+}
+function showDetail(d) {
+  const s = d.source || {};
+  $('detail').innerHTML = `<div style="font-size:20px;font-weight:700">${esc(d.label)}</div>
+    <div class="muted">${esc(d.type.replace(/_/g, ' '))}</div><p>${esc(d.sub || '')}</p>
+    <h4 style="margin-bottom:4px">Source</h4>
+    <div><b>${esc(s.name || 'n/a')}</b> ${s.verified === false ? '<span class="badge-unv">unverified</span>' : '<span class="badge-ok">verified</span>'}</div>
+    ${s.detail ? `<div class="muted">${esc(s.detail)}</div>` : ''}
+    ${s.url ? `<div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></div>` : ''}`;
+}
+
+// ---------- Sankey + table ----------
+const KIND_COLORS = { gross: '#ffd166', dsp: '#8a94a8', label: '#9ad0ec', artist: '#7aa7ff', pool: '#c9a6ff', society: '#ff9f43', subpublisher: '#e07be0', administrator: '#f78fb3', publisher: '#c792ea', writer: '#5ad19a' };
+function renderSankey(el, flow) {
+  el.innerHTML = '';
+  const banner = document.createElement('div');
+  banner.className = 'sankey-banner';
+  banner.innerHTML = `&#9888; ${esc((S.rates && S.rates._label) || "Typical rate, not this song's contract")} - ${fmtInt(flow.streams)} streams, gross ${fmtUSD(flow.gross)} (${esc((S.rates && S.rates.currency) || 'USD')})${flow.applied.length ? ` - research applied: ${esc(flow.applied.join(', '))}` : ''}${S.rates && S.rates._fixture ? ' - <b>' + esc(S.rates._fixture) + '</b>' : ''}`;
+  el.appendChild(banner);
+  if (!(flow.gross > 0)) { el.insertAdjacentHTML('beforeend', '<p class="muted">Enter a number of streams above zero.</p>'); return; }
+  const W = el.clientWidth || 1100, H = Math.max(380, flow.nodes.length * 34);
+  const sk = d3.sankey().nodeId(d => d.id).nodeAlign(d3.sankeyJustify).nodeWidth(16).nodePadding(14).extent([[4, 8], [W - 4, H - 8]]);
+  const graph = sk({ nodes: flow.nodes.map(d => Object.assign({}, d)), links: flow.links.map(d => Object.assign({}, d)) });
+  const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('width', '100%').attr('height', H);
+  svg.append('g').attr('fill', 'none').selectAll('path').data(graph.links).join('path')
+    .attr('d', d3.sankeyLinkHorizontal()).attr('stroke', d => KIND_COLORS[d.source.kind] || '#888').attr('stroke-opacity', 0.35)
+    .attr('stroke-width', d => Math.max(1, d.width))
+    .on('mouseover', function (e, d) { d3.select(this).attr('stroke-opacity', 0.65); showTip(e, `<b>${esc(d.source.name)} &rarr; ${esc(d.target.name)}</b><br>${fmtUSD(d.value)} (${fmtPct(d.value / flow.gross)} of gross)<br>${srcText(d.source_tag)}`); })
+    .on('mousemove', moveTip).on('mouseout', function () { d3.select(this).attr('stroke-opacity', 0.35); hideTip(); });
+  const nd = svg.append('g').selectAll('g').data(graph.nodes).join('g');
+  nd.append('rect').attr('x', d => d.x0).attr('y', d => d.y0).attr('width', d => d.x1 - d.x0).attr('height', d => Math.max(1, d.y1 - d.y0))
+    .attr('fill', d => KIND_COLORS[d.kind] || '#888')
+    .on('mouseover', (e, d) => {
+      const kept = (d.id === 'gross' ? flow.gross : d.value_in) - d.value_out;
+      showTip(e, `<b>${esc(d.name)}</b><br>in ${fmtUSD(d.id === 'gross' ? flow.gross : d.value_in)} (${fmtPct((d.id === 'gross' ? flow.gross : d.value_in) / flow.gross)}), keeps ${fmtUSD(Math.max(0, kept))}<br>${srcText(d.source)}`);
+    }).on('mousemove', moveTip).on('mouseout', hideTip);
+  nd.append('text').attr('x', d => d.x0 < W / 2 ? d.x1 + 6 : d.x0 - 6).attr('y', d => (d.y0 + d.y1) / 2).attr('dy', '0.35em')
+    .attr('text-anchor', d => d.x0 < W / 2 ? 'start' : 'end').attr('fill', '#e8ecf4').attr('font-size', 13).style('pointer-events', 'none')
+    .text(d => { const v = d.id === 'gross' ? flow.gross : d.value_in; return `${d.name}: ${fmtUSD(v)} (${fmtPct(v / flow.gross)})`; });
+}
+function renderTable(el, flow) {
+  const max = Math.max(...flow.retained.map(r => r.amount), 1e-9);
+  el.innerHTML = '<table><tr><th>#</th><th>Party</th><th>Role</th><th class="num">Keeps</th><th class="num">% of gross</th><th style="width:22%"></th><th>Source</th></tr>' +
+    flow.retained.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r.name)}</b></td><td class="muted">${esc(r.kind)}</td><td class="num">${fmtUSD(r.amount)}</td><td class="num">${fmtPct(r.share)}</td><td><div class="bar" style="width:${Math.max(0.5, 100 * r.amount / max)}%;background:${KIND_COLORS[r.kind] || '#888'}"></div></td><td>${srcTag(r.source)}</td></tr>`).join('') +
+    `<tr><td></td><td><b>Total</b></td><td></td><td class="num"><b>${fmtUSD(flow.retained.reduce((a, r) => a + r.amount, 0))}</b></td><td class="num">100%</td><td></td><td></td></tr></table>`;
+}
+function renderAll() {
+  if (!S.song || !S.rates || S.song.status !== 'matched') return;
+  try {
+    const fa = computeFlow(S.song, S.rates, null, S.streams, S.research);
+    renderSankey($('sankeyA'), fa); renderTable($('tableA'), fa);
+    if (S.country) {
+      const fb = computeFlow(S.song, S.rates, S.country, S.streams, S.research);
+      const notIn = !S.rates.countries[S.country];
+      $('sankeyBTitle').textContent = `Money line - ${S.countryLabel}${notIn ? ' (not yet in rate table - using default rates)' : ''}`;
+      renderSankey($('sankeyB'), fb); renderTable($('tableB'), fb); renderChain(fb);
+    }
+  } catch (e) { console.error(e); showError($('status'), { error: 'money_model', message: e.message }); }
+}
+function renderChain(flow) {
+  const notIn = !S.rates.countries[S.country];
+  $('chainTitle').textContent = `Chain for a stream in ${S.countryLabel}${notIn ? ' (not yet in rate table)' : ''}`;
+  const steps = flow.chainSteps.slice();
+  if (notIn) steps[0] = Object.assign({}, steps[0], { text: `Stream in ${S.countryLabel} - not yet in rate table, using "${flow.country.name}" defaults` });
+  $('chain').innerHTML = steps.map(s => `<li><div class="role">${esc(s.role)}</div>${esc(s.text)} ${srcTag(s.source)}</li>`).join('');
+}
+
+// ---------- View B: world map ----------
+const pad3 = x => String(x == null ? '' : x).padStart(3, '0');
+async function renderMap() {
+  const el = $('map');
+  if (!S.rates) return;
+  if (!S.world) {
+    try { S.world = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')).json(); }
+    catch (e) { el.innerHTML = '<div class="error">Could not load world map (needs internet for the CDN).</div>'; return; }
+  }
+  el.innerHTML = '';
+  const byNum = {};
+  Object.entries(S.rates.countries || {}).forEach(([code, c]) => { byNum[pad3(c.iso_numeric)] = code; });
+  const feats = topojson.feature(S.world, S.world.objects.countries).features;
+  const W = el.clientWidth || 800, H = Math.round(W * 0.52);
+  const proj = d3.geoNaturalEarth1().fitSize([W, H], { type: 'Sphere' });
+  const path = d3.geoPath(proj);
+  const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
+  svg.append('path').attr('d', path({ type: 'Sphere' })).attr('fill', '#0e1726');
+  svg.append('g').selectAll('path').data(feats).join('path').attr('class', 'country').attr('d', path)
+    .attr('fill', d => { const code = byNum[pad3(d.id)]; return code ? (code === S.country ? '#ffd166' : '#4cc3ff') : (S.countryLabel === (d.properties || {}).name && !S.rates.countries[S.country] ? '#8a94a8' : '#2c3850'); })
+    .on('mouseover', (e, d) => { const code = byNum[pad3(d.id)]; showTip(e, `<b>${esc((d.properties || {}).name || d.id)}</b><br>${code ? 'In rate table (' + code + ')' : 'Not yet in rate table - default rates'}`); })
+    .on('mousemove', moveTip).on('mouseout', hideTip)
+    .on('click', (e, d) => {
+      const code = byNum[pad3(d.id)];
+      S.country = code || '__DEFAULT__';
+      S.countryLabel = code ? S.rates.countries[code].name : ((d.properties || {}).name || 'Unknown country');
+      renderMap(); renderAll();
+    });
+}
+
+// ---------- footer ----------
+function renderFooter() {
+  const parts = [];
+  if (S.song && S.song.sources) parts.push('<b>Song sources:</b><ul>' + S.song.sources.map(s => `<li>${esc(s.name)}${s.detail ? ' - ' + esc(s.detail) : ''} ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>` : ''} ${s.verified === false ? '<span class="badge-unv">unverified</span>' : ''}</li>`).join('') + '</ul>');
+  if (S.rates) parts.push(`<b>Rates:</b> rate table (${esc(S.rates._label || '')}); hover any Sankey band for the basis and source URL.${S.rates._fixture ? ' <b>' + esc(S.rates._fixture) + '</b>' : ''}`);
+  if (S.research && (S.research.sources || []).length) parts.push('<b>Research sources (Claude research):</b><ul>' + S.research.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></li>`).join('') + '</ul>');
+  $('footer').innerHTML = parts.join('<br>') || 'Sources appear here once a song is loaded.';
+}
+
+// ---------- wiring ----------
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+  $('viewA').classList.toggle('hidden', t.dataset.tab !== 'A');
+  $('viewB').classList.toggle('hidden', t.dataset.tab !== 'B');
+  if (t.dataset.tab === 'B') { renderMap(); renderAll(); }
+});
+$('btnIdentify').onclick = () => identify('input');
+$('btnExample').onclick = () => identify('example');
+$('btnResearch').onclick = runResearch;
+$('streamsIn').oninput = () => { const v = +$('streamsIn').value; if (isFinite(v) && v >= 0) { S.streams = v; $('streamsNote').textContent = ''; renderAll(); } };
+let rsz = null;
+addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (S.song && S.song.status === 'matched') { renderAll(); if (!$('viewB').classList.contains('hidden')) renderMap(); } }, 300); });
+
+(async function init() {
+  if (FIXTURE) $('modeTag').innerHTML = '<span class="badge-unv">OFFLINE FIXTURE MODE - placeholder rates</span>';
+  try {
+    S.rates = await api('GET', '/api/rates');
+    S.streams = S.rates.default_streams || 1000000;
+    $('streamsIn').value = S.streams;
+  } catch (e) { showError($('status'), { error: e.error || 'rates', message: 'Rate table unavailable: ' + (e.message || e) }); }
+  try {
+    const demos = await api('GET', '/api/demos');
+    $('demos').innerHTML = '';
+    (demos || []).forEach(d => {
+      const b = document.createElement('button');
+      b.textContent = d.label + (d.kind ? ` (${d.kind})` : '');
+      b.onclick = () => loadDemo(d.song_id);
+      $('demos').appendChild(b);
+    });
+  } catch (e) { $('demos').innerHTML = '<span class="muted small">(demos unavailable)</span>'; }
+  renderFooter();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "_label": "Typical rate, not this song's contract",
+  "_fixture": "PLACEHOLDER rates for offline development only - not real rate data",
+  "currency": "USD",
+  "default_streams": 1000000,
+  "global": {
+    "gross_per_stream": {"value": 0.004, "basis": "PLACEHOLDER worldwide average", "source_url": null},
+    "platform_share": {"value": 0.30, "basis": "PLACEHOLDER", "source_url": null},
+    "master_share": {"value": 0.55, "basis": "PLACEHOLDER", "source_url": null},
+    "publishing_share": {"value": 0.15, "basis": "PLACEHOLDER", "source_url": null},
+    "artist_royalty": {"value": 0.20, "basis": "PLACEHOLDER traditional deal", "source_url": null},
+    "mechanical_share_of_publishing": {"value": 0.50, "basis": "PLACEHOLDER", "source_url": null},
+    "society_commission_performance": {"value": 0.15, "basis": "PLACEHOLDER", "source_url": null},
+    "society_commission_mechanical": {"value": 0.10, "basis": "PLACEHOLDER", "source_url": null},
+    "publisher_share_of_performance": {"value": 0.50, "basis": "PLACEHOLDER", "source_url": null},
+    "publisher_retention_mechanical": {"value": 0.50, "basis": "PLACEHOLDER traditional", "source_url": null},
+    "publisher_retention_performance_share": {"value": 1.0, "basis": "PLACEHOLDER traditional", "source_url": null},
+    "subpublisher_fee": {"value": 0.20, "basis": "PLACEHOLDER", "source_url": null},
+    "administrator_fee": {"value": 0.15, "basis": "PLACEHOLDER", "source_url": null}
+  },
+  "countries": {
+    "ES": {
+      "name": "Spain", "iso_numeric": "724",
+      "gross_per_stream": {"value": 0.003, "basis": "PLACEHOLDER", "source_url": null},
+      "mechanical_share_of_publishing": {"value": 0.25, "basis": "PLACEHOLDER", "source_url": null},
+      "performance_society": {"name": "SGAE", "commission": {"value": 0.15, "basis": "PLACEHOLDER", "source_url": null}, "url": "https://www.sgae.es"},
+      "mechanical_society": {"name": "SGAE", "commission": {"value": 0.15, "basis": "PLACEHOLDER", "source_url": null}, "url": "https://www.sgae.es"},
+      "notes": "PLACEHOLDER fixture"
+    },
+    "US": {
+      "name": "United States", "iso_numeric": "840",
+      "gross_per_stream": {"value": 0.005, "basis": "PLACEHOLDER", "source_url": null},
+      "mechanical_share_of_publishing": {"value": 0.50, "basis": "PLACEHOLDER", "source_url": null},
+      "performance_society": {"name": "ASCAP / BMI", "commission": {"value": 0.12, "basis": "PLACEHOLDER", "source_url": null}, "url": "https://www.ascap.com"},
+      "mechanical_society": {"name": "The MLC", "commission": {"value": 0.05, "basis": "PLACEHOLDER", "source_url": null}, "url": "https://www.themlc.com"},
+      "notes": "PLACEHOLDER fixture"
+    }
+  },
+  "default_country": {
+    "name": "Other market (not yet in rate table)", "iso_numeric": null,
+    "gross_per_stream": {"value": 0.002, "basis": "PLACEHOLDER", "source_url": null},
+    "mechanical_share_of_publishing": {"value": 0.50, "basis": "PLACEHOLDER", "source_url": null},
+    "performance_society": {"name": "Local performance society", "commission": {"value": 0.15, "basis": "PLACEHOLDER", "source_url": null}, "url": null},
+    "mechanical_society": {"name": "Local mechanical society", "commission": {"value": 0.10, "basis": "PLACEHOLDER", "source_url": null}, "url": null},
+    "notes": "PLACEHOLDER fixture"
+  }
+}

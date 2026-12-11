@@ -1,0 +1,62 @@
+{
+  "song_id": "example",
+  "input": {"kind": "example", "label": "BMAT example clip (OFFLINE FIXTURE)"},
+  "status": "matched",
+  "message": "Offline fixture for demo without the backend.",
+  "bmat": {"request_id": "fixture", "confidence": 174.0, "start": 0, "end": 60, "preset": "hendu",
+           "source": {"name": "BMAT", "url": null, "detail": "BMAT identification (fixture copy)", "verified": true}},
+  "is_cover": true,
+  "cover_note": "Your audio sounds most like \"Yesterday\" by Casadilego, but the work's best-known recording is by The Beatles - probably a cover. Following the work's ISWC and the original's ISRC.",
+  "work": {"title": "Yesterday", "iswc": "T-010162986-0", "mlc_url": null,
+           "source": {"name": "credits.fm", "url": null, "detail": "work by ISWC T-010162986-0", "verified": true}},
+  "recording": {"title": "Yesterday", "artist": "The Beatles", "isrc": "GBAYE0601477", "release_date": "1987-01-01",
+                "spotify_popularity": 79, "vericast_popularity": 837,
+                "source": {"name": "BMAT", "url": null, "detail": "BMAT top_recording", "verified": true}},
+  "closest": {"title": "Yesterday", "artist": "Casadilego",
+              "source": {"name": "BMAT", "url": null, "detail": "closest match to the uploaded audio", "verified": true}},
+  "master_artist": "Casadilego",
+  "writers": [
+    {"name": "JOHN LENNON", "ipi": "00017798450", "role": "ComposerLyricist", "share": 0.5, "share_basis": "equal split (assumed)",
+     "publishers": [{"name": "SONY/ATV TUNES LLC", "ipi": "00338164558", "role": "OriginalPublisher"}],
+     "source": {"name": "credits.fm", "url": null, "detail": "writer credit, IPI 00017798450", "verified": true}},
+    {"name": "PAUL JAMES MCCARTNEY", "ipi": "00018873266", "role": "ComposerLyricist", "share": 0.5, "share_basis": "equal split (assumed)",
+     "publishers": [{"name": "SONY/ATV TUNES LLC", "ipi": "00338164558", "role": "OriginalPublisher"}],
+     "source": {"name": "credits.fm", "url": null, "detail": "writer credit, IPI 00018873266", "verified": true}}
+  ],
+  "publishers": [
+    {"name": "SONY/ATV TUNES LLC", "ipi": "00338164558", "role": "OriginalPublisher", "writers": ["JOHN LENNON", "PAUL JAMES MCCARTNEY"],
+     "source": {"name": "credits.fm", "url": null, "detail": "publisher credit, IPI 00338164558", "verified": true}}
+  ],
+  "covers": {"bmat_count": 17, "items": [{"title": "Yesterday", "artist": "Star Inc.", "confidence": 64.0, "hits": 1}],
+             "creditsfm_recording_count": 202,
+             "source": {"name": "BMAT", "url": null, "detail": "other_matches (BMAT) + recordings count (credits.fm)", "verified": true}},
+  "samples": [],
+  "graph": {
+    "nodes": [
+      {"id": "work", "type": "work", "label": "Yesterday", "sub": "ISWC T-010162986-0", "source": {"name": "credits.fm", "url": null, "detail": "work by ISWC", "verified": true}},
+      {"id": "recording", "type": "recording", "label": "Yesterday", "sub": "The Beatles - ISRC GBAYE0601477", "source": {"name": "BMAT", "url": null, "detail": "top_recording", "verified": true}},
+      {"id": "artist:The Beatles", "type": "artist", "label": "The Beatles", "sub": "original artist", "source": {"name": "BMAT", "url": null, "detail": "top_recording artist", "verified": true}},
+      {"id": "closest", "type": "closest", "label": "Yesterday", "sub": "Casadilego (your audio)", "source": {"name": "BMAT", "url": null, "detail": "closest match", "verified": true}},
+      {"id": "writer:JOHN LENNON", "type": "writer", "label": "JOHN LENNON", "sub": "IPI 00017798450", "source": {"name": "credits.fm", "url": null, "detail": "ComposerLyricist", "verified": true}},
+      {"id": "writer:PAUL JAMES MCCARTNEY", "type": "writer", "label": "PAUL JAMES MCCARTNEY", "sub": "IPI 00018873266", "source": {"name": "credits.fm", "url": null, "detail": "ComposerLyricist", "verified": true}},
+      {"id": "publisher:SONY/ATV TUNES LLC", "type": "publisher", "label": "SONY/ATV TUNES LLC", "sub": "OriginalPublisher - IPI 00338164558", "source": {"name": "credits.fm", "url": null, "detail": "OriginalPublisher", "verified": true}},
+      {"id": "cover:Star Inc.", "type": "cover", "label": "Star Inc.", "sub": "BMAT conf. 64", "source": {"name": "BMAT", "url": null, "detail": "other_matches", "verified": true}},
+      {"id": "covers_more", "type": "covers_more", "label": "+16 more BMAT matches", "sub": "202 recordings on credits.fm", "source": {"name": "BMAT", "url": null, "detail": "17 other_matches; 202 credits.fm recordings", "verified": true}}
+    ],
+    "links": [
+      {"source": "recording", "target": "work", "label": "records"},
+      {"source": "artist:The Beatles", "target": "recording", "label": "performs"},
+      {"source": "closest", "target": "work", "label": "cover of"},
+      {"source": "writer:JOHN LENNON", "target": "work", "label": "wrote"},
+      {"source": "writer:PAUL JAMES MCCARTNEY", "target": "work", "label": "wrote"},
+      {"source": "publisher:SONY/ATV TUNES LLC", "target": "writer:JOHN LENNON", "label": "publishes"},
+      {"source": "publisher:SONY/ATV TUNES LLC", "target": "writer:PAUL JAMES MCCARTNEY", "label": "publishes"},
+      {"source": "cover:Star Inc.", "target": "work", "label": "cover"},
+      {"source": "covers_more", "target": "work", "label": "covers"}
+    ]
+  },
+  "sources": [
+    {"name": "BMAT", "url": null, "detail": "Audio identification (fixture)", "verified": true},
+    {"name": "credits.fm", "url": null, "detail": "Writers, publishers, recordings count (fixture)", "verified": true}
+  ]
+}
