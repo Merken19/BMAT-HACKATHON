@@ -36,6 +36,8 @@
   .src { display:inline-block; font-size:11px; padding:1px 6px; border-radius:9px; background:#26324a; color:#b9c7e0; margin-left:4px; vertical-align:middle; white-space:nowrap; }
   .src a { color:#9fd8ff; }
   .badge-unv { display:inline-block; font-size:11px; padding:1px 6px; border-radius:9px; background:#4a3a1a; color:var(--warn); border:1px dashed var(--warn); margin-left:4px; }
+  .badge-est { display:inline-block; font-size:11px; padding:1px 6px; border-radius:9px; background:#4a3a1a; color:#ffb347; border:1px solid #ffb347; margin-left:4px; }
+  .badge-grey { display:inline-block; font-size:11px; padding:1px 6px; border-radius:9px; background:#2a2f3a; color:#9aa3b5; border:1px dashed #6b7385; margin-left:4px; }
   .badge-ok { display:inline-block; font-size:11px; padding:1px 6px; border-radius:9px; background:#173a2a; color:var(--ok); margin-left:4px; }
   .tabs { display:flex; gap:6px; margin-bottom:-1px; }
   .tab { border-bottom-left-radius:0; border-bottom-right-radius:0; font-size:17px; padding:10px 18px; }
@@ -139,16 +141,23 @@ function fmtUSD(v) {
 }
 const fmtPct = v => (v * 100).toFixed(v < 0.01 ? 2 : 1) + '%';
 const fmtInt = v => (v == null ? '-' : Number(v).toLocaleString('en-US'));
+function srcBadge(src) {
+  if (!src) return '<span class="badge-grey">no source</span>';
+  if (src.estimate) return '<span class="badge-est">industry estimate</span>';
+  if (src.name === 'assumption' || src.assumed) return '<span class="badge-est">assumption</span>';
+  if (src.name === 'unknown') return '<span class="badge-grey">unknown</span>';
+  if (src.verified === false) return '<span class="badge-unv">unverified</span>';
+  return '<span class="badge-ok">verified</span>';
+}
 function srcTag(src) {
   if (!src) return '';
   const name = esc(src.name || 'source');
   const link = src.url ? ` <a href="${esc(src.url)}" target="_blank" rel="noopener">link</a>` : '';
-  const unv = src.verified === false ? '<span class="badge-unv">unverified</span>' : '';
-  return `<span class="src" title="${esc(src.detail || '')}">${name}${link}</span>${unv}`;
+  return `<span class="src" title="${esc(src.detail || '')}">${name}${link}</span>${srcBadge(src)}`;
 }
 function srcText(src) {
   if (!src) return 'source: n/a';
-  return `Source: ${esc(src.name)}${src.detail ? ' - ' + esc(src.detail) : ''}${src.url ? '<br>' + esc(src.url) : ''}${src.verified === false ? '<br><b style="color:#ffb347">unverified</b>' : ''}`;
+  return `Source: ${esc(src.name)}${src.detail ? ' - ' + esc(src.detail) : ''}${src.url ? '<br>' + esc(src.url) : ''}<br>${srcBadge(src)}${src.identity ? '<br>identity: ' + esc(src.identity.name) : ''}`;
 }
 
 // ---------- tooltip ----------
@@ -273,7 +282,7 @@ function renderSongCard() {
   { const items = c.items || [], orig = String(s.master_artist || (r.artist) || '').trim().toLowerCase();
     let cc = c.cover_count, sa = c.same_artist_count;
     if (cc == null && items.length) { const same = items.filter(i => i.same_artist === true || (i.same_artist == null && orig && String(i.artist || '').trim().toLowerCase() === orig)).length; sa = same; cc = items.length - same + (s.is_cover ? 1 : 0); }
-    h += `<div style="margin-top:10px;font-size:17px"><b>Covered ${cc == null ? 'n/a' : fmtInt(cc)} times</b> <span class="muted">(recordings by other artists, BMAT other_matches)</span> <span class="src">BMAT</span>`
+    h += `<div style="margin-top:10px;font-size:17px"><b>Covered ${cc == null ? 'n/a' : fmtInt(cc)} ${cc === 1 ? 'time' : 'times'}</b> <span class="muted">(recordings by other artists, BMAT other_matches${s.is_cover && cc != null ? `: ${fmtInt(Math.max(0, cc - 1))} other covers in the BMAT index + this upload` : ''})</span> <span class="src">BMAT</span>`
       + (sa != null ? ` &nbsp;|&nbsp; <b>${fmtInt(sa)}</b> other versions by the original artist <span class="src">BMAT</span>` : '')
       + (c.creditsfm_recording_count != null ? ` &nbsp;|&nbsp; <b>${fmtInt(c.creditsfm_recording_count)}</b> recordings on credits.fm <span class="src">credits.fm</span>` : '')
       + (c.cover_count == null && items.length ? ' <span class="muted small">(counts derived in browser from BMAT items)</span>' : '') + '</div>'; }
@@ -290,7 +299,13 @@ async function runResearch() {
   finally { setBusy(false); }
 }
 const okR = e => !!(e && e.verified === true && e.url);
-function verBadge(e) { return e && e.verified === true ? '<span class="badge-ok">verified</span>' : '<span class="badge-unv">unverified</span>'; }
+function verBadge(e) { return e && e.verified === true ? '<span class="badge-ok">verified</span>' : '<span class="badge-grey">cited, not confirmed</span>'; }
+function resApply(kind, e, applied) {
+  if (kind === 'info') return '<span class="badge-grey">informational</span>';
+  if (!okR(e)) return '<span class="badge-grey">not applied: unverified</span>';
+  if (kind === 'deal') { const ds = window.dealStatus ? window.dealStatus(e) : 'not applied'; if (ds !== 'ok') return `<span class="badge-grey">${esc(ds)}</span>`; }
+  return applied ? '<span class="badge-ok">applied to money flow</span>' : '<span class="badge-grey">not applied: no match in credits chain</span>';
+}
 function applyResearch(r) {
   S.research = r;
   const p = $('researchPanel');
@@ -306,15 +321,19 @@ function applyResearch(r) {
   h += '<h3>What changed and why</h3>';
   h += corr.length ? '<ul class="corr">' + corr.map(c => `<li class="${okR(c) ? '' : 'unverified'}"><b>${esc(c.field)}</b>: <s>${esc(c.old)}</s> &rarr; <b>${esc(c.new)}</b> ${verBadge(c)}<br><span class="muted">${esc(c.why || '')}</span> ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">source</a>` : '<span class="muted">(no source URL)</span>'}</li>`).join('') + '</ul>' : '<p class="muted">No corrections.</p>';
   const flowItems = [];
-  if (r.label) flowItems.push(['Label', r.label.name, r.label]);
-  if (r.artist_royalty) flowItems.push(['Artist royalty', fmtPct(r.artist_royalty.value || 0), r.artist_royalty]);
-  (r.writer_shares || []).forEach(x => flowItems.push(['Writer share', x.writer + ': ' + fmtPct(x.share || 0), x]));
-  (r.publisher_deals || []).forEach(x => flowItems.push(['Publisher deal', `${x.publisher} (${x.writer || ''}) ${x.deal_type || ''}: keeps ${x.publisher_retention_mechanical != null ? fmtPct(x.publisher_retention_mechanical) : '?'} mech, ${x.publisher_retention_performance_share != null ? fmtPct(x.publisher_retention_performance_share) : '?'} perf share`, x]));
-  (r.writer_societies || []).forEach(x => flowItems.push(['Writer society', x.writer + ': ' + x.society, x]));
-  (r.samples || []).forEach(x => flowItems.push(['Sample', `${x.title} - ${x.artist}`, x]));
+  let ap = [];
+  try { if (S.song && S.rates) ap = computeFlow(S.song, S.rates, null, 1000000, r).applied; } catch (e) { ap = []; }
+  const has = k => ap.indexOf(k) >= 0;
+  const up = v => String(v || '').trim().toUpperCase();
+  if (r.label) flowItems.push(['Label', r.label.name, r.label, 'x', has('label')]);
+  if (r.artist_royalty) flowItems.push(['Artist royalty', fmtPct(r.artist_royalty.value || 0), r.artist_royalty, 'x', has('artist_royalty')]);
+  (r.writer_shares || []).forEach(x => flowItems.push(['Writer share', x.writer + ': ' + fmtPct(x.share || 0), x, 'x', ap.some(a => up(a) === up('writer_share:' + x.writer))]));
+  (r.publisher_deals || []).forEach(x => flowItems.push(['Publisher deal', `${x.publisher} (${x.writer || ''}) ${x.deal_type || ''}: keeps ${x.publisher_retention_mechanical != null ? fmtPct(x.publisher_retention_mechanical) : '?'} mech, ${x.publisher_retention_performance_share != null ? fmtPct(x.publisher_retention_performance_share) : '?'} perf share`, x, 'deal', ap.some(a => up(a) === up('publisher_deal:' + x.publisher))]));
+  (r.writer_societies || []).forEach(x => flowItems.push(['Writer society', x.writer + ': ' + x.society, x, 'info']));
+  (r.samples || []).forEach(x => flowItems.push(['Sample', `${x.title} - ${x.artist}`, x, 'info']));
   if (flowItems.length) {
-    h += '<h3>Findings <span class="muted small">(only verified findings with a URL change the money flow)</span></h3><table>' + flowItems.map(([k, v, e]) =>
-      `<tr class="${okR(e) ? '' : 'unverified'}"><td>${esc(k)}</td><td>${esc(v)}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ''}</td><td>${verBadge(e)} ${okR(e) ? '<span class="badge-ok">applied</span>' : ''}</td><td>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">source</a>` : '<span class="muted">no URL</span>'}</td></tr>`).join('') + '</table>';
+    h += '<h3>Findings <span class="muted small">(only verified findings with a URL change the money flow)</span></h3><table>' + flowItems.map(([k, v, e, kind, isAp]) =>
+      `<tr class="${okR(e) ? '' : 'unverified'}"><td>${esc(k)}</td><td>${esc(v)}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ''}</td><td>${verBadge(e)} ${resApply(kind, e, isAp)}</td><td>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">source</a>` : '<span class="muted">no URL</span>'}</td></tr>`).join('') + '</table>';
   }
   if ((r.sources || []).length) h += '<h3>Sources</h3><ul>' + r.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></li>`).join('') + '</ul>';
   if (r.usage) h += `<div class="muted small">Tokens in/out: ${fmtInt(r.usage.input_tokens)}/${fmtInt(r.usage.output_tokens)}, web searches: ${fmtInt(r.usage.web_searches)}</div>`;
@@ -365,37 +384,53 @@ function renderGraph() {
   const { nodes, links } = graphData();
   const types = [...new Set(nodes.map(n => n.type))];
   $('legend').innerHTML = types.map(t => `<span><i style="background:${TYPE_COLORS[t] || '#aaa'}"></i>${esc(t.replace(/_/g, ' '))}</span>`).join('');
-  const W = el.clientWidth || 900, H = 560;
+  const W = el.clientWidth || 900, H = 640;
   const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
   const g = svg.append('g');
-  svg.call(d3.zoom().scaleExtent([0.3, 4]).on('zoom', e => g.attr('transform', e.transform)));
+  const zoomer = d3.zoom().scaleExtent([0.1, 4]).on('zoom', e => g.attr('transform', e.transform));
+  svg.call(zoomer);
   const link = g.append('g').selectAll('line').data(links).join('line').attr('stroke', '#3d4a66').attr('stroke-width', 1.5);
-  const linkLbl = g.append('g').selectAll('text').data(links).join('text').attr('font-size', 10).attr('fill', '#6f7c96').attr('text-anchor', 'middle').text(d => d.label || '');
+  const linkLbl = g.append('g').selectAll('text').data(links).join('text').attr('font-size', 13).attr('fill', '#b9c7e0').attr('text-anchor', 'middle').attr('paint-order', 'stroke').attr('stroke', '#0b101a').attr('stroke-width', 3).style('display', 'none').style('pointer-events', 'none').text(d => d.label || '');
   const node = g.append('g').selectAll('g').data(nodes).join('g').style('cursor', 'pointer');
   node.append('circle').attr('r', d => TYPE_R[d.type] || 10).attr('fill', d => TYPE_COLORS[d.type] || '#aaa')
     .attr('stroke', d => (d.source && d.source.verified === false) ? '#ffb347' : '#0b101a')
     .attr('stroke-width', d => (d.source && d.source.verified === false) ? 2.5 : 1.5)
     .attr('stroke-dasharray', d => (d.source && d.source.verified === false) ? '4 3' : null);
   const small = d => d.type === 'cover';
-  node.append('text').attr('y', d => (TYPE_R[d.type] || 10) + 13).attr('text-anchor', 'middle').attr('fill', '#e8ecf4').attr('font-size', d => small(d) ? 10 : 13).attr('font-weight', 600).text(d => d.label);
-  node.append('text').attr('y', d => (TYPE_R[d.type] || 10) + 26).attr('text-anchor', 'middle').attr('fill', '#93a0b8').attr('font-size', 11).text(d => small(d) ? '' : (d.sub || ''));
-  node.on('mouseover', (e, d) => showTip(e, `<b>${esc(d.label)}</b> <span class="muted">${esc(d.type)}</span><br>${esc(d.sub || '')}<br>${srcText(d.source)}`))
+  node.append('text').attr('y', d => (TYPE_R[d.type] || 10) + 13).attr('text-anchor', 'middle').attr('fill', '#e8ecf4').attr('font-size', d => small(d) ? 13 : 16).attr('font-weight', 600).attr('paint-order', 'stroke').attr('stroke', '#0b101a').attr('stroke-width', 3).text(d => d.label);
+  node.append('text').attr('y', d => (TYPE_R[d.type] || 10) + 31).attr('text-anchor', 'middle').attr('fill', '#93a0b8').attr('font-size', 13).text(d => small(d) ? '' : (d.sub || ''));
+  const hl = (d, on) => linkLbl.style('display', l => on && (l.source === d || l.target === d) ? null : 'none');
+  node.on('mouseover', (e, d) => hl(d, true)).on('mouseout.hl', (e, d) => hl(d, false));
+  node.on('mouseover.tip', (e, d) => showTip(e, `<b>${esc(d.label)}</b> <span class="muted">${esc(d.type)}</span><br>${esc(d.sub || '')}<br>${srcText(d.source)}`))
     .on('mousemove', moveTip).on('mouseout', hideTip)
     .on('click', (e, d) => showDetail(d));
+  const isCov = d => d.type === 'cover' || d.type === 'covers_more';
+  const labW = d => Math.min(220, String(d.label || '').length * (small(d) ? 7.5 : 9.5));
+  const nCov = nodes.filter(isCov).length;
+  const ringR = Math.max(240, nCov * 20);
+  const LD = { wrote: 150, publishes: 150 };
   sim = d3.forceSimulation(nodes)
-    .force('link', d3.forceLink(links).id(d => d.id).distance(d => (d.source.type === 'cover' || d.target.type === 'cover') ? 70 : 120))
-    .force('charge', d3.forceManyBody().strength(d => d.type === 'cover' ? -60 : -420))
-    .force('center', d3.forceCenter(W / 2, H / 2))
-    .force('x', d3.forceX(W / 2).strength(0.04)).force('y', d3.forceY(H / 2).strength(0.06))
-    .force('collide', d3.forceCollide(d => (TYPE_R[d.type] || 10) + (d.type === 'cover' ? 8 : 30)))
+    .force('link', d3.forceLink(links).id(d => d.id).strength(l => (isCov(l.source) || isCov(l.target)) ? 0.02 : 0.5)
+      .distance(l => (isCov(l.source) || isCov(l.target)) ? ringR : (LD[l.label] || 190)))
+    .force('charge', d3.forceManyBody().strength(d => isCov(d) ? -200 : -1200))
+    .force('x', d3.forceX(0).strength(d => isCov(d) ? 0 : 0.03)).force('y', d3.forceY(0).strength(d => isCov(d) ? 0 : 0.03))
+    .force('radial', d3.forceRadial(d => isCov(d) ? ringR : 0, 0, 0).strength(d => isCov(d) ? 0.9 : 0))
+    .force('collide', d3.forceCollide(d => Math.max((TYPE_R[d.type] || 10) + 14, labW(d) / 2 + 6)).strength(0.9))
     .stop();
-  for (let i = 0; i < 300; i++) sim.tick();
-  sim.alpha(0.05).restart()
-    .on('tick', () => {
-      link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
-      linkLbl.attr('x', d => (d.source.x + d.target.x) / 2).attr('y', d => (d.source.y + d.target.y) / 2);
-      node.attr('transform', d => `translate(${d.x},${d.y})`);
-    });
+  for (let i = 0; i < 500; i++) sim.tick();
+  const draw = () => {
+    link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+    linkLbl.attr('x', d => (d.source.x + d.target.x) / 2).attr('y', d => (d.source.y + d.target.y) / 2);
+    node.attr('transform', d => `translate(${d.x},${d.y})`);
+  };
+  draw();
+  // fit layout to the viewBox
+  { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    nodes.forEach(d => { const hw = Math.max(labW(d) / 2, TYPE_R[d.type] || 10); x0 = Math.min(x0, d.x - hw); x1 = Math.max(x1, d.x + hw); y0 = Math.min(y0, d.y - (TYPE_R[d.type] || 10)); y1 = Math.max(y1, d.y + (TYPE_R[d.type] || 10) + 36); });
+    if (isFinite(x0)) { const pad = 16, k = Math.min(2, (W - 2 * pad) / Math.max(1, x1 - x0), (H - 2 * pad) / Math.max(1, y1 - y0));
+      const t = d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k);
+      svg.call(zoomer.transform, t); } }
+  sim.on('tick', draw);
   node.call(d3.drag()
     .on('start', (e, d) => { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
     .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
@@ -406,7 +441,8 @@ function showDetail(d) {
   $('detail').innerHTML = `<div style="font-size:20px;font-weight:700">${esc(d.label)}</div>
     <div class="muted">${esc(d.type.replace(/_/g, ' '))}</div><p>${esc(d.sub || '')}</p>
     <h4 style="margin-bottom:4px">Source</h4>
-    <div><b>${esc(s.name || 'n/a')}</b> ${s.verified === false ? '<span class="badge-unv">unverified</span>' : '<span class="badge-ok">verified</span>'}</div>
+    <div><b>${esc(s.name || 'n/a')}</b> ${srcBadge(d.source)}</div>
+    ${s.identity ? `<div class="muted">identity: ${esc(s.identity.name)} ${s.identity.url ? `<a href="${esc(s.identity.url)}" target="_blank" rel="noopener">link</a>` : ''}</div>` : ''}
     ${s.detail ? `<div class="muted">${esc(s.detail)}</div>` : ''}
     ${s.url ? `<div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></div>` : ''}`;
 }
@@ -420,8 +456,8 @@ function renderSankey(el, flow) {
   banner.innerHTML = `&#9888; ${esc((S.rates && S.rates._label) || "Typical rate, not this song's contract")} - ${fmtInt(flow.streams)} streams, gross ${fmtUSD(flow.gross)} (${esc((S.rates && S.rates.currency) || 'USD')})${flow.applied.length ? ` - research applied: ${esc(flow.applied.join(', '))}` : ''}${S.rates && S.rates._fixture ? ' - <b>' + esc(S.rates._fixture) + '</b>' : ''}`;
   el.appendChild(banner);
   if (!(flow.gross > 0)) { el.insertAdjacentHTML('beforeend', '<p class="muted">Enter a number of streams above zero.</p>'); return; }
-  const W = el.clientWidth || 1100, H = Math.max(380, flow.nodes.length * 34);
-  const sk = d3.sankey().nodeId(d => d.id).nodeAlign(d3.sankeyJustify).nodeWidth(16).nodePadding(14).extent([[4, 8], [W - 4, H - 8]]);
+  const W = el.clientWidth || 1100, H = Math.max(460, flow.nodes.length * 38);
+  const sk = d3.sankey().nodeId(d => d.id).nodeAlign(d3.sankeyJustify).nodeWidth(16).nodePadding(30).extent([[4, 8], [W - 4, H - 8]]);
   const graph = sk({ nodes: flow.nodes.map(d => Object.assign({}, d)), links: flow.links.map(d => Object.assign({}, d)) });
   const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('width', '100%').attr('height', H);
   svg.append('g').attr('fill', 'none').selectAll('path').data(graph.links).join('path')
@@ -438,18 +474,19 @@ function renderSankey(el, flow) {
     }).on('mousemove', moveTip).on('mouseout', hideTip);
   nd.append('text').attr('x', d => d.x0 < W / 2 ? d.x1 + 6 : d.x0 - 6).attr('y', d => (d.y0 + d.y1) / 2).attr('dy', '0.35em')
     .attr('text-anchor', d => d.x0 < W / 2 ? 'start' : 'end').attr('fill', '#e8ecf4').attr('font-size', 13).style('pointer-events', 'none')
-    .text(d => { const v = d.id === 'gross' ? flow.gross : d.value_in; return `${d.name}: ${fmtUSD(v)} (${fmtPct(v / flow.gross)})`; });
+    .text(d => { const v = d.id === 'gross' ? flow.gross : d.value_in; const mid = d.x0 > W * 0.15 && d.x1 < W * 0.85; const nm = mid && d.name.length > 26 ? d.name.slice(0, 25) + '\u2026' : d.name; return `${nm}: ${fmtUSD(v)} (${fmtPct(v / flow.gross)})`; })
+    .append('title').text(d => d.name);
 }
 function ratesUsed(flow) {
   const seen = new Map();
   const add = src => { if (!src || src.name !== 'rate table' || !src.detail) return; if (!seen.has(src.detail)) seen.set(src.detail, src); };
   flow.nodes.forEach(n => add(n.source)); flow.links.forEach(l => add(l.source_tag));
-  return [...seen.values()].map(src => { const m = /^(.*?)[:\s]\s*(-?[\d.]+%)\s*-\s*([\s\S]*)$/.exec(src.detail) || /^([^:]+):\s*([^ ]+)\s*-\s*([\s\S]*)$/.exec(src.detail) || [null, src.detail, '', '']; return { name: m[1], value: m[2], basis: m[3], url: src.url }; });
+  return [...seen.values()].map(src => { const m = /^(.*?)[:\s]\s*(-?[\d.]+%)\s*-\s*([\s\S]*)$/.exec(src.detail) || /^([^:]+):\s*([^ ]+)\s*-\s*([\s\S]*)$/.exec(src.detail) || [null, src.detail, '', '']; return { name: m[1], value: m[2], basis: m[3], url: src.url, src }; });
 }
 function renderRates(el, flow) {
   const rows = ratesUsed(flow);
   el.innerHTML = '<h3>Rates used <span class="muted small">(typical rate table, not this song\'s contract)</span></h3><table class="rates"><tr><th>Rate</th><th class="num">Value</th><th>Basis</th><th>Source</th></tr>' +
-    rows.map(r => `<tr><td><b>${esc(r.name)}</b></td><td class="num">${esc(r.value)}</td><td class="small">${esc(r.basis)}</td><td class="small">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, '').slice(0, 48))}</a>` : 'industry estimate'}</td></tr>`).join('') + '</table>';
+    rows.map(r => `<tr><td><b>${esc(r.name)}</b></td><td class="num">${esc(r.value)}</td><td class="small">${esc(r.basis)}</td><td class="small">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, '').slice(0, 48))}</a>` : ''} ${srcBadge(r.src)}</td></tr>`).join('') + '</table>';
 }
 function renderTable(el, flow) {
   const max = Math.max(...flow.retained.map(r => r.amount), 1e-9);

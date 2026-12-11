@@ -11,7 +11,8 @@
       name: 'rate table',
       url: (rate && rate.source_url) || null,
       detail: (label ? label + ': ' : '') + (rate ? (fmtRate(rate.value) + ' - ' + (rate.basis || '')) : 'n/a'),
-      verified: true
+      verified: !!(rate && rate.source_url),
+      estimate: !(rate && rate.source_url)
     };
   }
   function fmtRate(v) {
@@ -21,6 +22,14 @@
   function num(v, dflt) { return (typeof v === 'number' && isFinite(v)) ? v : dflt; }
   function up(s) { return String(s || '').trim().toUpperCase(); }
   function okResearch(e) { return !!(e && e.verified === true && e.url); }
+  var DEAL_TYPES = ['traditional', 'co-publishing', 'administration'];
+  function finite(v) { return typeof v === 'number' && isFinite(v); }
+  function dealStatus(d) {
+    if (!okResearch(d)) return 'not applied: unverified';
+    if (DEAL_TYPES.indexOf(String(d.deal_type || '').toLowerCase()) < 0) return 'not applied: deal type unknown';
+    if (!finite(d.publisher_retention_mechanical) || !finite(d.publisher_retention_performance_share)) return 'not applied: retention not given';
+    return 'ok';
+  }
   function researchSrc(e, detail) {
     return { name: 'Claude research', url: e.url || null, detail: detail || e.note || null, verified: e.verified === true };
   }
@@ -44,7 +53,7 @@
     var artistRoyalty = num(artistRoyaltyRate.value, 0);
     var artistRoyaltySrc = rateSrc(artistRoyaltyRate, 'artist_royalty');
     var labelName = 'Record label (not identified)';
-    var labelSrc = rateSrc(R('master_share'), 'master_share (label name unknown)');
+    var labelSrc = { name: 'unknown', url: null, detail: 'label not identified (BMAT and credits.fm have no label data)', verified: false };
     if (research) {
       if (okResearch(research.artist_royalty) && typeof research.artist_royalty.value === 'number') {
         artistRoyalty = research.artist_royalty.value;
@@ -101,9 +110,9 @@
     node('artist', masterArtist + ' (artist royalty)', 'artist', artistRoyaltySrc);
     node('publishing', 'Publishing side', 'pool', rateSrc(publishing, 'publishing_share'));
     node('soc_perf', (perfSoc.name || 'Performance society') + ' (performance)', 'society',
-      { name: 'rate table', url: perfSoc.url || cPerfRate.source_url || null, detail: 'commission ' + fmtRate(cPerf) + (cPerfRate.basis ? ' - ' + cPerfRate.basis : ''), verified: true });
+      { name: 'rate table', url: perfSoc.url || cPerfRate.source_url || null, detail: 'commission ' + fmtRate(cPerf) + (cPerfRate.basis ? ' - ' + cPerfRate.basis : ''), verified: !!(perfSoc.url || cPerfRate.source_url), estimate: !(perfSoc.url || cPerfRate.source_url) });
     node('soc_mech', (mechSoc.name || 'Mechanical society') + ' (mechanical)', 'society',
-      { name: 'rate table', url: mechSoc.url || cMechRate.source_url || null, detail: 'commission ' + fmtRate(cMech) + (cMechRate.basis ? ' - ' + cMechRate.basis : ''), verified: true });
+      { name: 'rate table', url: mechSoc.url || cMechRate.source_url || null, detail: 'commission ' + fmtRate(cMech) + (cMechRate.basis ? ' - ' + cMechRate.basis : ''), verified: !!(mechSoc.url || cMechRate.source_url), estimate: !(mechSoc.url || cMechRate.source_url) });
 
     var DSP = G * num(platform.value, 0);
     var M = G * num(master.value, 0);
@@ -120,7 +129,12 @@
     // ---- writer shares ----
     var writers = (song.writers || []).slice();
     var shares = writers.map(function (w) { return num(w.share, writers.length ? 1 / writers.length : 0); });
-    var shareSrcs = writers.map(function (w) { return w.source || { name: 'credits.fm', url: null, detail: w.share_basis || 'equal split (assumed)', verified: true }; });
+    var ASSUME = { name: 'assumption', url: null, detail: 'equal split - no split percentages published by BMAT or credits.fm', verified: false };
+    var shareSrcs = writers.map(function (w) {
+      var s = Object.assign({}, ASSUME);
+      if (w.source) s.identity = w.source;   // credits.fm = writer identity only
+      return s;
+    });
     if (research && research.writer_shares && research.writer_shares.length) {
       writers.forEach(function (w, i) {
         research.writer_shares.forEach(function (rs) {
@@ -140,9 +154,9 @@
         src: rateSrc(retMechDefault, 'publisher_retention_mechanical (traditional default); performance share ' + fmtRate(num(retPerfDefault.value, 1))) };
       if (research && research.publisher_deals) {
         research.publisher_deals.forEach(function (d) {
-          if (okResearch(d) && up(d.publisher) === up(pubName)) {
-            if (typeof d.publisher_retention_mechanical === 'number') out.mech = d.publisher_retention_mechanical;
-            if (typeof d.publisher_retention_performance_share === 'number') out.perf = d.publisher_retention_performance_share;
+          if (dealStatus(d) === 'ok' && up(d.publisher) === up(pubName)) {
+            out.mech = d.publisher_retention_mechanical;
+            out.perf = d.publisher_retention_performance_share;
             out.src = researchSrc(d, (d.deal_type || 'deal') + ': keeps ' + fmtRate(out.mech) + ' of mechanicals, ' + fmtRate(out.perf) + ' of publisher performance share');
             if (applied.indexOf('publisher_deal:' + pubName) < 0) applied.push('publisher_deal:' + pubName);
           }
@@ -154,11 +168,14 @@
     var pubSrcByName = {};
     (song.publishers || []).forEach(function (p) { pubSrcByName[up(p.name)] = p.source; });
 
+    var cfUrl = null;
+    (song.sources || []).forEach(function (s) { if (!cfUrl && s && s.name === 'credits.fm' && s.url && /iswc/i.test(s.url)) cfUrl = s.url; });
+    (song.sources || []).forEach(function (s) { if (!cfUrl && s && s.name === 'credits.fm' && s.url) cfUrl = s.url; });
     var chainSubs = {}, chainAdmins = {}, chainPubs = {}, chainWriters = [];
     if (!writers.length) {
       // No writers listed: do not invent anyone.
       var wid = 'writer:__unknown__';
-      node(wid, 'Writers / publishers (not listed on credits.fm)', 'writer', { name: 'credits.fm', url: null, detail: 'no writer credits found', verified: true });
+      node(wid, 'Writers / publishers (not listed on credits.fm)', 'writer', { name: 'credits.fm', url: cfUrl, detail: 'no writer credits found', verified: false });
       link('soc_perf', wid, Rperf, rateSrc(cPerfRate, 'after performance society commission'));
       link('soc_mech', wid, Rmech, rateSrc(cMechRate, 'after mechanical society commission'));
       chainWriters.push('(not listed on credits.fm)');
@@ -252,16 +269,26 @@
       { role: 'Societies', text: 'Performance society: ' + (perfSoc.name || '?') + ' / Mechanical society: ' + (mechSoc.name || '?'), names: [perfSoc.name, mechSoc.name], source: nodes.soc_perf.source }
     ];
     var subN = Object.keys(chainSubs), admN = Object.keys(chainAdmins), pubN = Object.keys(chainPubs);
-    if (subN.length || admN.length) chainSteps.push({ role: 'Sub-publisher / administrator', text: subN.concat(admN).join(', '), names: subN.concat(admN), source: { name: 'credits.fm', url: null, detail: 'listed on credits.fm', verified: true } });
-    chainSteps.push({ role: 'Original publishers', text: pubN.length ? pubN.join(', ') : 'none listed (self-published)', names: pubN, source: { name: 'credits.fm', url: null, detail: 'publisher credits', verified: true } });
-    chainSteps.push({ role: 'Writers', text: chainWriters.join(', '), names: chainWriters, source: { name: 'credits.fm', url: null, detail: 'writer credits; shares ' + (applied.some(function (a) { return a.indexOf('writer_share') === 0; }) ? 'from verified research' : 'equal split (assumed)'), verified: true } });
+    if (subN.length || admN.length) chainSteps.push({ role: 'Sub-publisher / administrator', text: subN.concat(admN).join(', '), names: subN.concat(admN), source: { name: 'credits.fm', url: cfUrl, detail: 'listed on credits.fm', verified: !!cfUrl } });
+    chainSteps.push({ role: 'Original publishers', text: pubN.length ? pubN.join(', ') : 'none listed (self-published)', names: pubN, source: { name: 'credits.fm', url: cfUrl, detail: 'publisher credits', verified: !!cfUrl } });
+    chainSteps.push({ role: 'Writers', text: chainWriters.join(', '), names: chainWriters, source: { name: 'credits.fm', url: cfUrl, detail: 'writer identities from credits.fm; shares ' + (applied.some(function (a) { return a.indexOf('writer_share') === 0; }) ? 'from verified research' : 'ASSUMED equal split - no split percentages published by BMAT or credits.fm'), verified: !!cfUrl && applied.some(function (a) { return a.indexOf('writer_share') === 0; }), assumed: !applied.some(function (a) { return a.indexOf('writer_share') === 0; }) } });
+
+    // ---- research application status (for the research block) ----
+    var researchStatus = [];
+    if (research) {
+      var st = function (kind, label, e, ok, why) { researchStatus.push({ kind: kind, label: label, applied: !!ok, reason: ok ? 'applied to money flow' : why, verified: !!(e && e.verified === true) }); };
+      if (research.artist_royalty) st('artist_royalty', 'artist royalty', research.artist_royalty, applied.indexOf('artist_royalty') >= 0, okResearch(research.artist_royalty) ? 'not applied: no numeric value' : 'not applied: unverified');
+      if (research.label) st('label', 'label' + (research.label.name ? ': ' + research.label.name : ''), research.label, applied.indexOf('label') >= 0, okResearch(research.label) ? 'not applied: no name' : 'not applied: unverified');
+      (research.writer_shares || []).forEach(function (rs) { st('writer_share', 'writer share: ' + (rs.writer || '?'), rs, applied.indexOf('writer_share:' + rs.writer) >= 0 || writers.some(function (w) { return applied.indexOf('writer_share:' + w.name) >= 0 && up(w.name) === up(rs.writer); }), okResearch(rs) ? 'not applied: writer not matched or no share' : 'not applied: unverified'); });
+      (research.publisher_deals || []).forEach(function (d) { var ds = dealStatus(d); st('publisher_deal', 'publisher deal: ' + (d.publisher || '?') + ' (' + (d.deal_type || 'unknown') + ')', d, ds === 'ok' && applied.indexOf('publisher_deal:' + d.publisher) >= 0 || (ds === 'ok' && Object.keys(chainPubs).some(function (n) { return up(n) === up(d.publisher); })), ds === 'ok' ? 'not applied: publisher not in the credits chain' : ds); });
+    }
 
     var outNodes = order.map(function (id) { var n = nodes[id]; return { id: n.id, name: n.name, kind: n.kind, source: n.source, value_in: id === 'gross' ? G : n._in, value_out: n._out }; });
     var outLinks = linkOrder.map(function (k) { return linkMap[k]; });
     return { nodes: outNodes, links: outLinks, gross: G, streams: N, retained: retained, chainSteps: chainSteps,
-      country: country ? { code: countryKey, name: country.name } : null, applied: applied };
+      country: country ? { code: countryKey, name: country.name } : null, applied: applied, researchStatus: researchStatus };
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { computeFlow: computeFlow };
-  if (typeof root !== 'undefined' && root) root.computeFlow = computeFlow;
+  if (typeof module !== 'undefined' && module.exports) module.exports = { computeFlow: computeFlow, dealStatus: dealStatus };
+  if (typeof root !== 'undefined' && root) { root.computeFlow = computeFlow; root.dealStatus = dealStatus; }
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
