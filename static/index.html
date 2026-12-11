@@ -94,7 +94,7 @@
     <div class="tabs"><button class="tab active" data-tab="A">A. Involvement map</button><button class="tab" data-tab="B">B. World publishing map</button></div>
     <div class="panel" id="viewA">
       <div class="grid2">
-        <div><div class="legend" id="legend"></div><div id="graph"></div><div class="small muted">Drag nodes, scroll to zoom. Dashed outline = unverified.</div></div>
+        <div><div class="legend" id="legend"></div><div id="graph"></div><div class="small muted">Hover a node to highlight its links, click for its source. Scroll to zoom, drag to pan. Dashed outline = unverified.</div></div>
         <div class="detail" id="detail"><span class="muted">Click a node to see who it is and where the information comes from.</span></div>
       </div>
       <h2>Money line - worldwide (global typical rates)</h2>
@@ -259,8 +259,8 @@ function loadSong(song) {
   renderGraph();
   renderAll();
   renderFooter();
-  // silently try cached research
-  api('GET', '/api/research/' + encodeURIComponent(song.song_id)).then(r => { if (S.song === song && r) applyResearch(r); }).catch(() => {});
+  // research is applied only on click; just hint when a cached result exists
+  api('GET', '/api/research/' + encodeURIComponent(song.song_id)).then(r => { if (S.song === song && r && !S.research && !$('researchStatus').innerHTML) $('researchStatus').innerHTML = '<span class="muted small">cached - instant</span>'; }).catch(() => {});
 }
 
 function renderSongCard() {
@@ -294,7 +294,7 @@ async function runResearch() {
   if (!S.song || S.busy) return;
   setBusy(true);
   const stop = startLoading($('researchStatus'), [[0, 'Claude is researching this song on the web (30-120 s)...']]);
-  try { const r = await api('POST', '/api/research/' + encodeURIComponent(S.song.song_id)); stop(); $('researchStatus').innerHTML = ''; applyResearch(r); }
+  try { const r = await api('POST', '/api/research/' + encodeURIComponent(S.song.song_id)); stop(); $('researchStatus').innerHTML = ''; S.justApplied = true; try { applyResearch(r); } finally { S.justApplied = false; } }
   catch (e) { stop(); showError($('researchStatus'), e); }
   finally { setBusy(false); }
 }
@@ -332,10 +332,10 @@ function applyResearch(r) {
   (r.writer_societies || []).forEach(x => flowItems.push(['Writer society', x.writer + ': ' + x.society, x, 'info']));
   (r.samples || []).forEach(x => flowItems.push(['Sample', `${x.title} - ${x.artist}`, x, 'info']));
   if (flowItems.length) {
-    h += '<h3>Findings <span class="muted small">(only verified findings with a URL change the money flow)</span></h3><table>' + flowItems.map(([k, v, e, kind, isAp]) =>
-      `<tr class="${okR(e) ? '' : 'unverified'}"><td>${esc(k)}</td><td>${esc(v)}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ''}</td><td>${verBadge(e)} ${resApply(kind, e, isAp)}</td><td>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">source</a>` : '<span class="muted">no URL</span>'}</td></tr>`).join('') + '</table>';
+    h += '<details open><summary style="cursor:pointer;font-size:17px;font-weight:700;margin:12px 0 6px">Findings <span class="muted small">(only verified findings with a URL change the money flow)</span></summary><table>' + flowItems.map(([k, v, e, kind, isAp]) =>
+      `<tr class="${okR(e) ? '' : 'unverified'}"><td>${esc(k)}</td><td>${esc(v)}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ''}</td><td>${verBadge(e)} ${resApply(kind, e, isAp)}</td><td>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">source</a>` : '<span class="muted">no URL</span>'}</td></tr>`).join('') + '</table></details>';
   }
-  if ((r.sources || []).length) h += '<h3>Sources</h3><ul>' + r.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></li>`).join('') + '</ul>';
+  if ((r.sources || []).length) h += '<details><summary style="cursor:pointer;font-size:17px;font-weight:700;margin:12px 0 6px">Sources (' + r.sources.length + ')</summary><ul>' + r.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></li>`).join('') + '</ul></details>';
   if (r.usage) h += `<div class="muted small">Tokens in/out: ${fmtInt(r.usage.input_tokens)}/${fmtInt(r.usage.output_tokens)}, web searches: ${fmtInt(r.usage.web_searches)}</div>`;
   p.innerHTML = h;
   const b = $('btnUseStreams');
@@ -378,63 +378,72 @@ function graphData() {
   return { nodes, links: links.filter(l => ids.has(l.source) && ids.has(l.target)) };
 }
 let sim = null;
+const COL_OF = { cover: 0, covers_more: 0, artist: 1, label: 1, recording: 2, closest: 2, sample_recording: 2, work: 3, sample_work: 3, writer: 4, sample_writer: 4, publisher: 5, sample_publisher: 5, administrator: 6, subpublisher: 6 };
+const COL_NAMES = ['Covers', 'Artist / label', 'Recording', 'Work', 'Writers', 'Publishers', 'Admin / sub-publishers'];
+const trunc = (s, n) => { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '\u2026' : s; };
 function renderGraph() {
   const el = $('graph'); el.innerHTML = '';
-  if (sim) sim.stop();
+  if (sim && sim.stop) sim.stop();
   const { nodes, links } = graphData();
   const types = [...new Set(nodes.map(n => n.type))];
   $('legend').innerHTML = types.map(t => `<span><i style="background:${TYPE_COLORS[t] || '#aaa'}"></i>${esc(t.replace(/_/g, ' '))}</span>`).join('');
-  const W = el.clientWidth || 900, H = 640;
-  const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  links.forEach(l => { l.source = byId.get(l.source); l.target = byId.get(l.target); });
+  const isCov = d => d.type === 'cover' || d.type === 'covers_more';
+  // covers: at most 12 + the "+N more" node
+  let covers = nodes.filter(d => d.type === 'cover');
+  const hidden = new Set(covers.slice(12).map(d => d.id));
+  const N = nodes.filter(d => !hidden.has(d.id));
+  const L = links.filter(l => !hidden.has(l.source.id) && !hidden.has(l.target.id));
+  N.forEach(d => { d.col = COL_OF[d.type]; if (d.col == null) d.col = /publish/.test(d.type) ? 5 : /writ/.test(d.type) ? 4 : /record/.test(d.type) ? 2 : /work/.test(d.type) ? 3 : /artist|label/.test(d.type) ? 1 : 6; });
+  const used = [...new Set(N.map(d => d.col))].sort((a, b) => a - b);
+  const cols = used.map(c => N.filter(d => d.col === c));
+  const nb = new Map(N.map(d => [d.id, []]));
+  L.forEach(l => { nb.get(l.source.id).push(l.target); nb.get(l.target.id).push(l.source); });
+  const rowGap = d => isCov(d) ? 30 : 52;
+  const W = el.clientWidth || 900, TOP = 56, PAD = 24;
+  const colH = col => col.reduce((a, d) => a + rowGap(d), 0);
+  const H = Math.max(520, TOP + PAD + Math.max(...cols.map(colH), 0));
+  const place = col => { const h = colH(col); let y = TOP + (H - TOP - PAD - h) / 2; col.forEach(d => { d.y = y + rowGap(d) / 2; y += rowGap(d); }); };
+  cols.forEach(place);
+  // barycentre sweeps (work column stays put)
+  for (let s = 0; s < 3; s++) {
+    const seq = s % 2 === 0 ? cols.map((c, i) => i) : cols.map((c, i) => cols.length - 1 - i);
+    seq.forEach(i => { const col = cols[i]; col.forEach(d => { const ns = nb.get(d.id).filter(n => n.col !== d.col); d._b = ns.length ? ns.reduce((a, n) => a + n.y, 0) / ns.length : d.y; });
+      col.sort((a, b) => a._b - b._b || String(a.label).localeCompare(String(b.label))); place(col); });
+  }
+  const cw = W / Math.max(1, cols.length);
+  cols.forEach((col, i) => col.forEach(d => { d.x = cw * i + 16; }));
+  const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('width', W).attr('height', H);
   const g = svg.append('g');
-  const zoomer = d3.zoom().scaleExtent([0.1, 4]).on('zoom', e => g.attr('transform', e.transform));
+  const zoomer = d3.zoom().scaleExtent([0.3, 4]).on('zoom', e => g.attr('transform', e.transform));
   svg.call(zoomer);
-  const link = g.append('g').selectAll('line').data(links).join('line').attr('stroke', '#3d4a66').attr('stroke-width', 1.5);
-  const linkLbl = g.append('g').selectAll('text').data(links).join('text').attr('font-size', 13).attr('fill', '#b9c7e0').attr('text-anchor', 'middle').attr('paint-order', 'stroke').attr('stroke', '#0b101a').attr('stroke-width', 3).style('display', 'none').style('pointer-events', 'none').text(d => d.label || '');
-  const node = g.append('g').selectAll('g').data(nodes).join('g').style('cursor', 'pointer');
-  node.append('circle').attr('r', d => TYPE_R[d.type] || 10).attr('fill', d => TYPE_COLORS[d.type] || '#aaa')
-    .attr('stroke', d => (d.source && d.source.verified === false) ? '#ffb347' : '#0b101a')
-    .attr('stroke-width', d => (d.source && d.source.verified === false) ? 2.5 : 1.5)
-    .attr('stroke-dasharray', d => (d.source && d.source.verified === false) ? '4 3' : null);
-  const small = d => d.type === 'cover';
-  node.append('text').attr('y', d => (TYPE_R[d.type] || 10) + 13).attr('text-anchor', 'middle').attr('fill', '#e8ecf4').attr('font-size', d => small(d) ? 13 : 16).attr('font-weight', 600).attr('paint-order', 'stroke').attr('stroke', '#0b101a').attr('stroke-width', 3).text(d => d.label);
-  node.append('text').attr('y', d => (TYPE_R[d.type] || 10) + 31).attr('text-anchor', 'middle').attr('fill', '#93a0b8').attr('font-size', 13).text(d => small(d) ? '' : (d.sub || ''));
-  const hl = (d, on) => linkLbl.style('display', l => on && (l.source === d || l.target === d) ? null : 'none');
+  g.append('g').selectAll('text').data(used).join('text').attr('x', (c, i) => cw * i + 6).attr("y", 26).attr('fill', '#93a0b8').attr('font-size', 15).attr('font-weight', 700).text(c => COL_NAMES[c]);
+  const lh = d3.linkHorizontal().x(p => p.x).y(p => p.y);
+  const lp = l => { const a = l.source.x <= l.target.x ? l.source : l.target, b = a === l.source ? l.target : l.source; return lh({ source: a, target: b }); };
+  const link = g.append('g').attr('fill', 'none').selectAll('path').data(L).join('path').attr('d', lp).attr('stroke', '#5a6b8f').attr('stroke-opacity', 0.35).attr('stroke-width', 1.6);
+  const linkLbl = g.append('g').selectAll('text').data(L).join('text').attr('font-size', 13).attr('fill', '#e8ecf4').attr('text-anchor', 'middle').attr('paint-order', 'stroke').attr('stroke', '#0b101a').attr('stroke-width', 4).style('display', 'none').style('pointer-events', 'none')
+    .attr('x', l => (l.source.x + l.target.x) / 2).attr('y', l => (l.source.y + l.target.y) / 2 - 4).text(d => d.label || '');
+  const node = g.append('g').selectAll('g').data(N).join('g').style('cursor', 'pointer').attr('transform', d => `translate(${d.x},${d.y})`);
+  const R = d => d.type === 'cover' ? 6 : Math.min(14, TYPE_R[d.type] || 10);
+  const unv = d => d.source && d.source.verified === false;
+  node.append('circle').attr('r', R).attr('fill', d => TYPE_COLORS[d.type] || '#aaa')
+    .attr('stroke', d => unv(d) ? '#ffb347' : '#0b101a').attr('stroke-width', d => unv(d) ? 2.5 : 1.5).attr('stroke-dasharray', d => unv(d) ? '4 3' : null);
+  const maxC = Math.max(10, Math.floor((cw - 32) / 7.9));
+  const n1 = Math.min(26, maxC);
+  node.append('text').attr('x', d => R(d) + 6).attr('y', d => isCov(d) ? 5 : -2).attr('fill', '#e8ecf4').attr("font-size", 14).attr("font-weight", 600).attr('paint-order', 'stroke').attr('stroke', '#0b101a').attr('stroke-width', 3)
+    .text(d => trunc(d.label, n1));
+  node.append('text').attr('x', d => R(d) + 6).attr('y', 15).attr('fill', '#93a0b8').attr('font-size', 12).attr('paint-order', 'stroke').attr('stroke', '#0b101a').attr('stroke-width', 3).text(d => isCov(d) ? '' : trunc(d.sub || '', Math.min(32, maxC + 6)));
+  node.append('title').text(d => `${d.label}${d.sub ? ' - ' + d.sub : ''}`);
+  const hl = (d, on) => {
+    const hit = l => l.source === d || l.target === d;
+    linkLbl.style('display', l => on && hit(l) ? null : 'none');
+    link.attr('stroke-opacity', l => on ? (hit(l) ? 0.95 : 0.12) : 0.35).attr('stroke', l => on && hit(l) ? '#ffd166' : '#5a6b8f').attr('stroke-width', l => on && hit(l) ? 2.5 : 1.6);
+  };
   node.on('mouseover', (e, d) => hl(d, true)).on('mouseout.hl', (e, d) => hl(d, false));
   node.on('mouseover.tip', (e, d) => showTip(e, `<b>${esc(d.label)}</b> <span class="muted">${esc(d.type)}</span><br>${esc(d.sub || '')}<br>${srcText(d.source)}`))
     .on('mousemove', moveTip).on('mouseout', hideTip)
     .on('click', (e, d) => showDetail(d));
-  const isCov = d => d.type === 'cover' || d.type === 'covers_more';
-  const labW = d => Math.min(220, String(d.label || '').length * (small(d) ? 7.5 : 9.5));
-  const nCov = nodes.filter(isCov).length;
-  const ringR = Math.max(240, nCov * 20);
-  const LD = { wrote: 150, publishes: 150 };
-  sim = d3.forceSimulation(nodes)
-    .force('link', d3.forceLink(links).id(d => d.id).strength(l => (isCov(l.source) || isCov(l.target)) ? 0.02 : 0.5)
-      .distance(l => (isCov(l.source) || isCov(l.target)) ? ringR : (LD[l.label] || 190)))
-    .force('charge', d3.forceManyBody().strength(d => isCov(d) ? -200 : -1200))
-    .force('x', d3.forceX(0).strength(d => isCov(d) ? 0 : 0.03)).force('y', d3.forceY(0).strength(d => isCov(d) ? 0 : 0.03))
-    .force('radial', d3.forceRadial(d => isCov(d) ? ringR : 0, 0, 0).strength(d => isCov(d) ? 0.9 : 0))
-    .force('collide', d3.forceCollide(d => Math.max((TYPE_R[d.type] || 10) + 14, labW(d) / 2 + 6)).strength(0.9))
-    .stop();
-  for (let i = 0; i < 500; i++) sim.tick();
-  const draw = () => {
-    link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
-    linkLbl.attr('x', d => (d.source.x + d.target.x) / 2).attr('y', d => (d.source.y + d.target.y) / 2);
-    node.attr('transform', d => `translate(${d.x},${d.y})`);
-  };
-  draw();
-  // fit layout to the viewBox
-  { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    nodes.forEach(d => { const hw = Math.max(labW(d) / 2, TYPE_R[d.type] || 10); x0 = Math.min(x0, d.x - hw); x1 = Math.max(x1, d.x + hw); y0 = Math.min(y0, d.y - (TYPE_R[d.type] || 10)); y1 = Math.max(y1, d.y + (TYPE_R[d.type] || 10) + 36); });
-    if (isFinite(x0)) { const pad = 16, k = Math.min(2, (W - 2 * pad) / Math.max(1, x1 - x0), (H - 2 * pad) / Math.max(1, y1 - y0));
-      const t = d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k);
-      svg.call(zoomer.transform, t); } }
-  sim.on('tick', draw);
-  node.call(d3.drag()
-    .on('start', (e, d) => { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
-    .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
-    .on('end', (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
 }
 function showDetail(d) {
   const s = d.source || {};
@@ -453,11 +462,14 @@ function renderSankey(el, flow) {
   el.innerHTML = '';
   const banner = document.createElement('div');
   banner.className = 'sankey-banner';
-  banner.innerHTML = `&#9888; ${esc((S.rates && S.rates._label) || "Typical rate, not this song's contract")} - ${fmtInt(flow.streams)} streams, gross ${fmtUSD(flow.gross)} (${esc((S.rates && S.rates.currency) || 'USD')})${flow.applied.length ? ` - research applied: ${esc(flow.applied.join(', '))}` : ''}${S.rates && S.rates._fixture ? ' - <b>' + esc(S.rates._fixture) + '</b>' : ''}`;
+  banner.innerHTML = `&#9888; ${esc((S.rates && S.rates._label) || "Typical rate, not this song's contract")} - ${fmtInt(flow.streams)} streams, gross ${fmtUSD(flow.gross)} (${esc((S.rates && S.rates.currency) || 'USD')})${flow.applied.length ? ` - <b style="color:#5ad19a">Research applied: ${esc(flow.applied.join(', '))}</b>` : (S.research ? ' - research checked: no verified finding changed these figures' : '')}${S.rates && S.rates._fixture ? ' - <b>' + esc(S.rates._fixture) + '</b>' : ''}`;
+  if (S.justApplied) { banner.style.outline = '3px solid #5ad19a'; setTimeout(() => { banner.style.outline = ''; }, 4000); }
   el.appendChild(banner);
   if (!(flow.gross > 0)) { el.insertAdjacentHTML('beforeend', '<p class="muted">Enter a number of streams above zero.</p>'); return; }
-  const W = el.clientWidth || 1100, H = Math.max(460, flow.nodes.length * 38);
-  const sk = d3.sankey().nodeId(d => d.id).nodeAlign(d3.sankeyJustify).nodeWidth(16).nodePadding(30).extent([[4, 8], [W - 4, H - 8]]);
+  const W = el.clientWidth || 1100;
+  const colCount = (() => { const lv = {}; const tg = new Set(flow.links.map(l => l.target)); const depth = {}; const q = flow.nodes.filter(n => !tg.has(n.id)).map(n => n.id); q.forEach(id => depth[id] = 0); for (let i = 0; i < q.length; i++) flow.links.filter(l => l.source === q[i]).forEach(l => { const dd = depth[q[i]] + 1; if (!(depth[l.target] >= dd)) { depth[l.target] = dd; q.push(l.target); } }); Object.values(depth).forEach(v => lv[v] = (lv[v] || 0) + 1); return Math.max(1, ...Object.values(lv)); })();
+  const H = Math.max(420, Math.min(720, 30 * colCount + 120));
+  const sk = d3.sankey().nodeId(d => d.id).nodeAlign(d3.sankeyJustify).nodeWidth(16).nodePadding(Math.max(6, Math.min(30, (H - 40) / (colCount * 3)))).extent([[4, 8], [W - 4, H - 8]]);
   const graph = sk({ nodes: flow.nodes.map(d => Object.assign({}, d)), links: flow.links.map(d => Object.assign({}, d)) });
   const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('width', '100%').attr('height', H);
   svg.append('g').attr('fill', 'none').selectAll('path').data(graph.links).join('path')
@@ -472,10 +484,22 @@ function renderSankey(el, flow) {
       const kept = (d.id === 'gross' ? flow.gross : d.value_in) - d.value_out;
       showTip(e, `<b>${esc(d.name)}</b><br>in ${fmtUSD(d.id === 'gross' ? flow.gross : d.value_in)} (${fmtPct((d.id === 'gross' ? flow.gross : d.value_in) / flow.gross)}), keeps ${fmtUSD(Math.max(0, kept))}<br>${srcText(d.source)}`);
     }).on('mousemove', moveTip).on('mouseout', hideTip);
-  nd.append('text').attr('x', d => d.x0 < W / 2 ? d.x1 + 6 : d.x0 - 6).attr('y', d => (d.y0 + d.y1) / 2).attr('dy', '0.35em')
-    .attr('text-anchor', d => d.x0 < W / 2 ? 'start' : 'end').attr('fill', '#e8ecf4').attr('font-size', 13).style('pointer-events', 'none')
-    .text(d => { const v = d.id === 'gross' ? flow.gross : d.value_in; const mid = d.x0 > W * 0.15 && d.x1 < W * 0.85; const nm = mid && d.name.length > 26 ? d.name.slice(0, 25) + '\u2026' : d.name; return `${nm}: ${fmtUSD(v)} (${fmtPct(v / flow.gross)})`; })
-    .append('title').text(d => d.name);
+  const isLast = d => d.x1 >= W - 10;
+  const lab = nd.append('text').attr('x', d => isLast(d) ? d.x0 - 6 : d.x1 + 6).attr('dy', '0.35em')
+    .attr('text-anchor', d => isLast(d) ? 'end' : 'start').attr('fill', '#e8ecf4').attr('font-size', 13).attr('font-weight', 600)
+    .attr('paint-order', 'stroke').attr('stroke', '#0b101a').attr('stroke-width', 4).attr('stroke-linejoin', 'round').style('pointer-events', 'none')
+    .text(d => { const v = d.id === 'gross' ? flow.gross : d.value_in; const nm = d.name.length > 28 ? d.name.slice(0, 27) + '\u2026' : d.name; return nm + ': ' + fmtUSD(v) + ' (' + fmtPct(v / flow.gross) + ')'; });
+  lab.append('title').text(d => d.name);
+  // de-overlap labels per column
+  const byCol = d3.group(graph.nodes, d => d.x0 > W * 0.55 ? -1 : Math.round(d.x0)); // right-hand columns share one label stack so their text cannot collide
+  byCol.forEach(col => {
+    col.forEach(d => d._ly = (d.y0 + d.y1) / 2);
+    col.sort((a, b) => a._ly - b._ly);
+    const gap = 15, lo = 10, hi = H - 6;
+    for (let i = 0; i < col.length; i++) col[i]._ly = Math.max(col[i]._ly, i ? col[i - 1]._ly + gap : lo);
+    if (col.length && col[col.length - 1]._ly > hi) { col[col.length - 1]._ly = hi; for (let i = col.length - 2; i >= 0; i--) col[i]._ly = Math.min(col[i]._ly, col[i + 1]._ly - gap); }
+  });
+  lab.attr('y', d => d._ly);
 }
 function ratesUsed(flow) {
   const seen = new Map();
@@ -595,6 +619,7 @@ addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { i
       if (cc && S.rates) { const c = (S.rates.countries || {})[cc]; S.country = c ? cc : '__DEFAULT__'; S.countryLabel = c ? c.name : cc; }
       if (t) t.click();
     } else if (q.get('country') && S.rates) { const cc = q.get('country').toUpperCase(), c = (S.rates.countries || {})[cc]; S.country = c ? cc : '__DEFAULT__'; S.countryLabel = c ? c.name : cc; renderAll(); }
+    if (q.get('research') === '1' && S.song && S.song.status === 'matched') await runResearch();
   }
 })();
 </script>
