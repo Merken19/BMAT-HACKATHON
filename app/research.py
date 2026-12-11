@@ -76,56 +76,117 @@ def _song_brief(song: dict) -> str:
     return "\n".join(lines)
 
 
-def _extract_json(text: str) -> dict:
-    text = text.strip()
-    m = re.search(r"\{.*\}", text, re.S)
-    return json.loads(m.group(0) if m else text)
+def _extract_json(blocks: list) -> dict:
+    """Parse the JSON answer. With web search there may be prose text blocks before the JSON."""
+    texts = [b.text for b in blocks if getattr(b, "type", "") == "text"]
+    candidates = ["".join(texts)] + texts[::-1]
+    for t in candidates:
+        t = t.strip()
+        if t.startswith("```"):
+            t = re.sub(r"^```(?:json)?|```$", "", t, flags=re.M).strip()
+        try:
+            return json.loads(t)
+        except ValueError:
+            pass
+        m = re.search(r"\{.*\}", t, re.S)
+        if m:
+            try:
+                return json.loads(m.group(0))
+            except ValueError:
+                pass
+    raise ValueError("no JSON object in Claude's answer")
 
 
 async def _call(client: anthropic.AsyncAnthropic, messages: list, structured: bool):
-    kw = dict(
+    out_cfg = {"effort": "medium"}
+    if structured:
+        out_cfg["format"] = {"type": "json_schema", "schema": SCHEMA}
+    return await client.messages.create(
         model=MODEL,
         max_tokens=16000,
         system=SYSTEM,
         tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": MAX_SEARCHES}],
         messages=messages,
-        output_config={"effort": "medium", **({"format": {"type": "json_schema", "schema": SCHEMA}} if structured else {})},
+        output_config=out_cfg,
     )
-    # server-side refusal fallback (opt-in by default for claude-opus-5-5); plain call if the beta is unavailable
-    try:
-        return await client.beta.messages.create(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kw)
-    except (anthropic.BadRequestError, TypeError) as e:
-        if "fallback" not in str(e).lower() and not isinstance(e, TypeError):
-            raise
-        return await client.messages.create(**kw)
+
+
+# USD prices for the honest usage estimate
+PRICE_IN, PRICE_OUT, PRICE_SEARCH = 4 / 1e6, 20 / 1e6, 10 / 1000
+
+
+def _norm(t: str) -> str:
+    t = re.sub(r"\(.*?\)|\[.*?\]", "", (t or "").lower())
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
+async def sample_owners(title: str, artist: str = "", writers: list | None = None) -> dict | None:
+    """Writers/publishers of a sampled work from credits.fm, or None when no confident match (never guess).
+
+    Many works share a title, so a candidate is only accepted when one of its songwriters shares a
+    surname with the writers Claude sourced or with the sampled artist's name."""
+    from urllib.parse import quote_plus
+    from app.main import cfm_get  # lazy: app.main imports this module
+
+    if not title:
+        return None
+    expected = {_norm(w).split()[-1] for w in (writers or []) if _norm(w)}
+    expected |= {t for t in _norm(artist).split() if len(t) >= 4 and t not in {"with", "feat", "featuring"}}
+    expected = {t for t in expected if len(t) >= 3}
+    if not expected:
+        return None
+    # credits.fm 308-redirects to the lower-case, "+"-encoded query; send that form directly
+    found = await cfm_get("/v1/search?q=" + quote_plus(f"{title} {artist}".strip().lower()))
+    if not found or not (found.get("songs") or {}).get("items"):
+        found = await cfm_get("/v1/search?q=" + quote_plus(title.strip().lower()))
+    items = (((found or {}).get("songs") or {}).get("items")) or []
+    want = _norm(title)
+    hits = sorted((x for x in items if x.get("iswc") and _norm(x.get("title", "")) == want),
+                  key=lambda x: -(x.get("isrc_count") or 0))
+    for cand in hits[:5]:
+        iswc = cand["iswc"]
+        work = await cfm_get(f"/v1/iswc/{iswc}")
+        if not work or not work.get("songwriters"):
+            continue
+        names = {t for w in work["songwriters"] for t in _norm(w.get("name", "")).split()}
+        if not names & expected:
+            continue
+        out_writers = [{"name": w.get("name"), "ipi": w.get("ipi"), "role": w.get("role"),
+                        "publishers": [{"name": p.get("name"), "ipi": p.get("ipi"), "role": p.get("role")}
+                                       for p in (w.get("publishers") or [])]}
+                       for w in work["songwriters"]]
+        return {"iswc": iswc, "title": work.get("song_title") or cand.get("title"), "writers": out_writers,
+                "source": {"name": "credits.fm", "url": f"https://api.credits.fm/v1/iswc/{iswc}",
+                           "detail": "writers and publishers of the sampled work", "verified": True}}
+    return None
 
 
 async def run_research(song: dict) -> dict:
-    client = anthropic.AsyncAnthropic(timeout=300, max_retries=2)
+    client = anthropic.AsyncAnthropic(timeout=600, max_retries=1)
     user = ("Research this song's streaming money chain and return the JSON object.\n\n" + _song_brief(song))
-    if True:
-        structured = True
-        messages = [{"role": "user", "content": user}]
-        try:
-            resp = await _call(client, messages, structured=True)
-        except anthropic.BadRequestError:
-            # structured output not accepted together with these tools -> ask for JSON in text
-            structured = False
-            messages = [{"role": "user", "content": user + "\n\nReturn ONLY a JSON object with keys: "
-                         + ", ".join(SCHEMA["properties"]) + " (shapes as described; use found=false/url='' when unsourced)."}]
-            resp = await _call(client, messages, structured=False)
-        content = list(resp.content)
-        turns = 0
-        while resp.stop_reason == "pause_turn" and turns < 4:
-            turns += 1
-            messages = messages + [{"role": "assistant", "content": resp.content}]
-            resp = await _call(client, messages, structured=structured)
-            content += list(resp.content)
+    structured = True
+    messages = [{"role": "user", "content": user}]
+    try:
+        resp = await _call(client, messages, structured=True)
+    except anthropic.BadRequestError:
+        # structured output not accepted together with web search -> ask for JSON in text
+        structured = False
+        messages = [{"role": "user", "content": user + "\n\nReturn ONLY a JSON object (no prose) with keys: "
+                     + ", ".join(SCHEMA["properties"]) + ". Shapes:\n" + json.dumps(SCHEMA["properties"])
+                     + "\nUse found=false / url='' when unsourced."}]
+        resp = await _call(client, messages, structured=False)
+    responses = [resp]
+    turns = 0
+    while resp.stop_reason == "pause_turn" and turns < 4:
+        turns += 1
+        messages = messages + [{"role": "assistant", "content": resp.content}]
+        resp = await _call(client, messages, structured=structured)
+        responses.append(resp)
+    content = [b for r in responses for b in r.content]
 
     if resp.stop_reason == "refusal":
         raise RuntimeError("Claude declined this research request")
-    text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
-    data = _extract_json(text)
+    data = _extract_json(resp.content)
 
     # sources actually returned by the search tool
     seen_urls = []
@@ -133,8 +194,8 @@ async def run_research(song: dict) -> dict:
         if getattr(b, "type", "") == "web_search_tool_result" and isinstance(getattr(b, "content", None), list):
             for r in b.content:
                 u = getattr(r, "url", None)
-                if u:
-                    seen_urls.append({"title": getattr(r, "title", u), "url": u})
+                if u and u not in {x["url"] for x in seen_urls}:
+                    seen_urls.append({"title": getattr(r, "title", None) or u, "url": u})
 
     def ok(url) -> bool:
         return bool(url) and str(url).startswith("http")
@@ -146,7 +207,18 @@ async def run_research(song: dict) -> dict:
         out["verified"] = ok(obj.get("url"))
         return out
 
-    res = {
+    samples = [{**x, "verified": ok(x.get("url"))} for x in data.get("samples", [])]
+    for smp in samples:
+        try:
+            smp["owners"] = await sample_owners(smp.get("title", ""), smp.get("artist", ""), smp.get("writers"))
+        except Exception:  # enrichment is optional; a gap beats a crash
+            smp["owners"] = None
+
+    tin = sum(r.usage.input_tokens or 0 for r in responses)
+    tout = sum(r.usage.output_tokens or 0 for r in responses)
+    nsearch = sum((getattr(getattr(r.usage, "server_tool_use", None), "web_search_requests", 0) or 0)
+                  for r in responses)
+    return {
         "song_id": song["song_id"],
         "model": MODEL,
         "summary": data.get("summary", ""),
@@ -154,18 +226,22 @@ async def run_research(song: dict) -> dict:
         "label": single(data.get("label"), ["name", "url", "note"]),
         "artist_royalty": single(data.get("artist_royalty"), ["value", "url", "note"]),
         "writer_shares": [{**x, "verified": ok(x.get("url"))} for x in data.get("writer_shares", [])],
-        "publisher_deals": [{**x, "verified": ok(x.get("url"))} for x in data.get("publisher_deals", [])],
+        "publisher_deals": [{**x, "verified": ok(x.get("url")),
+                             # no stated deal type -> no retention figure (0 would read as "keeps nothing")
+                             **({"publisher_retention_mechanical": None, "publisher_retention_performance_share": None}
+                                if x.get("deal_type") == "unknown" else {})}
+                            for x in data.get("publisher_deals", [])],
         "writer_societies": [{**x, "verified": ok(x.get("url"))} for x in data.get("writer_societies", [])],
-        "samples": [{**x, "verified": ok(x.get("url"))} for x in data.get("samples", [])],
+        "samples": samples,
         "corrections": [{**x, "verified": ok(x.get("url"))} for x in data.get("corrections", [])],
-        "sources": data.get("sources") or seen_urls[:20],
+        "sources": [x for x in (data.get("sources") or []) if ok(x.get("url"))] or seen_urls[:20],
         "search_results_seen": seen_urls[:40],
         "usage": {
-            "input_tokens": resp.usage.input_tokens,
-            "output_tokens": resp.usage.output_tokens,
-            "web_searches": getattr(getattr(resp.usage, "server_tool_use", None), "web_search_requests", None),
+            "input_tokens": tin,
+            "output_tokens": tout,
+            "web_searches": nsearch,
+            "estimated_cost_usd": round(tin * PRICE_IN + tout * PRICE_OUT + nsearch * PRICE_SEARCH, 4),
             "structured_output": structured,
             "continuations": turns,
         },
     }
-    return res
