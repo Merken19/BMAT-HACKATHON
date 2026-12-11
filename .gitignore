@@ -12,3 +12,7 @@ venv/
 
 # Editor/extension runtime files
 .github/modernize/.runtime/
+
+# Cached audio is copyrighted - never commit it
+cache/*.mp3
+*.mp3
