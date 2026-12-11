@@ -1,0 +1,109 @@
+{
+ "key": "match|hendu|start=0|other_matches=true|yt:fJ9rUzIMcZQ",
+ "data": {
+  "request_id": "70574e2ad3b1",
+  "preset": "hendu",
+  "audio": {
+   "youtube_id": "fJ9rUzIMcZQ",
+   "download_attempts": 2,
+   "duration": 359.523,
+   "analyzed": {
+    "start": 0.0,
+    "duration": 60.0
+   },
+   "truncated": true
+  },
+  "matches": [
+   {
+    "start": 10,
+    "end": 50,
+    "confidence": 88.0,
+    "work": {
+     "iswc": "T0101545054",
+     "writers": [
+      "Frederick Mercury"
+     ]
+    },
+    "top_recording": {
+     "title": "BOHEMIAN RHAPSODY",
+     "artist": "QUEEN",
+     "isrc": "USHR10421348",
+     "spotify_popularity": 0,
+     "vericast_popularity": 2
+    },
+    "closest_recording": {
+     "title": "Bohemian Rhapsody (2011 Remaster)",
+     "artist": "Queen"
+    },
+    "reference_start": 10.0,
+    "reference_end": 50.0,
+    "other_matches": [
+     {
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "confidence": 88.0,
+      "hits": 2
+     },
+     {
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "confidence": 77.0,
+      "hits": 4
+     },
+     {
+      "title": "Bohemian Rhapsody",
+      "artist": "Freddie Mercury, Brian May, John Deacon, Roger Taylor",
+      "confidence": 75.0,
+      "hits": 3
+     },
+     {
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "confidence": 73.0,
+      "hits": 3
+     },
+     {
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "confidence": 68.0,
+      "hits": 1
+     },
+     {
+      "title": "Bohemian Rhapsody",
+      "artist": "The Seventies",
+      "confidence": 66.0,
+      "hits": 1
+     },
+     {
+      "title": "Bohemian Rhapsody (Digital Remaster)",
+      "artist": "Queen",
+      "confidence": 63.0,
+      "hits": 2
+     },
+     {
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "confidence": 62.0,
+      "hits": 3
+     },
+     {
+      "title": "Bohemian Rhapsody",
+      "artist": "Cimbálová Muzika Grajcar",
+      "confidence": 49.0,
+      "hits": 1
+     },
+     {
+      "title": "Bohemian Rhapsody",
+      "artist": "Rok Summer",
+      "confidence": 47.0,
+      "hits": 1
+     }
+    ]
+   }
+  ],
+  "timing": {
+   "total_s": 124.395,
+   "processing_s": 1.751672264188528
+  }
+ }
+}

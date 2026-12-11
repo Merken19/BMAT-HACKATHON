@@ -1,0 +1,106 @@
+{
+ "key": "GET /v1/isrc/USHR10421348",
+ "data": {
+  "credits_id": "8e51a56a-4806-5ac1-98d9-17b09cce1789",
+  "isrc": "USHR10421348",
+  "recording_title": "BOHEMIAN RHAPSODY",
+  "song_title": "BOHEMIAN RHAPSODY",
+  "artist_names": [
+   "QUEEN"
+  ],
+  "recording_artists": [],
+  "iswc": "T0101545054",
+  "release_date": null,
+  "match_status": "matched",
+  "songwriters": [
+   {
+    "name": "FREDDIE MERCURY",
+    "ipi": "00077406269",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "QUEEN MUSIC LTD",
+      "ipi": "00046593362",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "EMI BLACKWOOD MUSIC INC",
+      "ipi": "00223437493",
+      "role": "RightsAdministrator"
+     }
+    ]
+   }
+  ],
+  "performers": [],
+  "platforms": [],
+  "mlc_song_code": null,
+  "mlc_portal_url": null,
+  "sources": [
+   "credits_db",
+   "notes_credits_api"
+  ],
+  "updated_at": "2026-11-18T07:06:13.638+00:00",
+  "codes": {
+   "isrc": "USHR10421348",
+   "iswc": {
+    "code": "T0101545054",
+    "organizations": [
+     "MLC"
+    ],
+    "verified": false
+   },
+   "mlc_song_code": null,
+   "upcs": []
+  },
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "free",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "cover_art_url",
+     "hint": "Artwork URLs are retained only for internal provenance and are not emitted in the public CC-BY API.",
+     "value_example": "\"https://coverartarchive.org/release/<mbid>/front-500.jpg\"",
+     "risk_level": "low",
+     "contribution_type": "fill_null"
+    },
+    {
+     "field": "mlc_song_code",
+     "hint": "MLC Song Code (5-7 alphanumeric characters). From the MLC portal — paste the ISRC to look it up.",
+     "value_example": "\"AB12345\"",
+     "risk_level": "low",
+     "contribution_type": "fill_null"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "isrc",
+       "id": "USHR10421348",
+       "field": "cover_art_url",
+       "value": null,
+       "type": "fill_null"
+      },
+      {
+       "target": "isrc",
+       "id": "USHR10421348",
+       "field": "mlc_song_code",
+       "value": null,
+       "type": "fill_null"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "song_id": "yt_fJ9rUzIMcZQ",
+ "input": {
+  "kind": "youtube",
+  "label": "YouTube fJ9rUzIMcZQ",
+  "youtube_id": "fJ9rUzIMcZQ"
+ },
+ "status": "matched",
+ "message": null,
+ "bmat": {
+  "request_id": "70574e2ad3b1",
+  "confidence": 88.0,
+  "start": 10,
+  "end": 50,
+  "preset": "hendu",
+  "matches_in_clip": 1,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 70574e2ad3b1",
+   "verified": true
+  }
+ },
+ "is_cover": false,
+ "cover_note": null,
+ "work": {
+  "title": "BOHEMIAN RHAPSODY",
+  "iswc": "T-010154505-4",
+  "mlc_url": null,
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-010154505-4",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  }
+ },
+ "recording": {
+  "title": "BOHEMIAN RHAPSODY",
+  "artist": "QUEEN",
+  "isrc": "USHR10421348",
+  "release_date": null,
+  "spotify_popularity": 0,
+  "vericast_popularity": 2,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "top_recording (most representative recording of the work)",
+   "verified": true
+  }
+ },
+ "closest": {
+  "title": "Bohemian Rhapsody (2011 Remaster)",
+  "artist": "Queen",
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "closest_recording (what your audio sounds most like)",
+   "verified": true
+  }
+ },
+ "master_artist": "QUEEN",
+ "writers": [
+  {
+   "name": "FREDDIE MERCURY",
+   "ipi": "00077406269",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "QUEEN MUSIC LTD",
+     "ipi": "00046593362",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "EMI BLACKWOOD MUSIC INC",
+     "ipi": "00223437493",
+     "role": "RightsAdministrator"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-010154505-4",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 1.0,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  }
+ ],
+ "publishers": [
+  {
+   "name": "QUEEN MUSIC LTD",
+   "ipi": "00046593362",
+   "role": "OriginalPublisher",
+   "writers": [
+    "FREDDIE MERCURY"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-010154505-4",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "EMI BLACKWOOD MUSIC INC",
+   "ipi": "00223437493",
+   "role": "RightsAdministrator",
+   "writers": [
+    "FREDDIE MERCURY"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-010154505-4",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  }
+ ],
+ "covers": {
+  "bmat_count": 10,
+  "cover_count": 4,
+  "same_artist_count": 6,
+  "original_artist": "QUEEN",
+  "items": [
+   {
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "confidence": 88.0,
+    "hits": 2,
+    "same_artist": true
+   },
+   {
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "confidence": 77.0,
+    "hits": 4,
+    "same_artist": true
+   },
+   {
+    "title": "Bohemian Rhapsody",
+    "artist": "Freddie Mercury, Brian May, John Deacon, Roger Taylor",
+    "confidence": 75.0,
+    "hits": 3,
+    "same_artist": false
+   },
+   {
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "confidence": 73.0,
+    "hits": 3,
+    "same_artist": true
+   },
+   {
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "confidence": 68.0,
+    "hits": 1,
+    "same_artist": true
+   },
+   {
+    "title": "Bohemian Rhapsody",
+    "artist": "The Seventies",
+    "confidence": 66.0,
+    "hits": 1,
+    "same_artist": false
+   },
+   {
+    "title": "Bohemian Rhapsody (Digital Remaster)",
+    "artist": "Queen",
+    "confidence": 63.0,
+    "hits": 2,
+    "same_artist": true
+   },
+   {
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "confidence": 62.0,
+    "hits": 3,
+    "same_artist": true
+   },
+   {
+    "title": "Bohemian Rhapsody",
+    "artist": "Cimbálová Muzika Grajcar",
+    "confidence": 49.0,
+    "hits": 1,
+    "same_artist": false
+   },
+   {
+    "title": "Bohemian Rhapsody",
+    "artist": "Rok Summer",
+    "confidence": 47.0,
+    "hits": 1,
+    "same_artist": false
+   }
+  ],
+  "creditsfm_recording_count": 202,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+   "verified": true
+  }
+ },
+ "samples": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "work",
+    "type": "work",
+    "label": "BOHEMIAN RHAPSODY",
+    "sub": "ISWC T-010154505-4",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-010154505-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "recording",
+    "type": "recording",
+    "label": "BOHEMIAN RHAPSODY",
+    "sub": "ISRC USHR10421348 - original / best-known recording",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "artist:QUEEN",
+    "type": "artist",
+    "label": "QUEEN",
+    "sub": "recording artist",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "label",
+    "type": "label",
+    "label": "Record label: unknown",
+    "sub": "not in BMAT or credits.fm - use Research",
+    "source": {
+     "name": "credits.fm",
+     "url": null,
+     "detail": "credits.fm has no label data",
+     "verified": false
+    }
+   },
+   {
+    "id": "writer:FREDDIE MERCURY",
+    "type": "writer",
+    "label": "FREDDIE MERCURY",
+    "sub": "IPI 00077406269 - 100.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-010154505-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:queenmusicltd:OriginalPublisher",
+    "type": "publisher",
+    "label": "QUEEN MUSIC LTD",
+    "sub": "OriginalPublisher - IPI 00046593362",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-010154505-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:emiblackwoodmusicinc:RightsAdministrator",
+    "type": "administrator",
+    "label": "EMI BLACKWOOD MUSIC INC",
+    "sub": "RightsAdministrator - IPI 00223437493",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-010154505-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:0",
+    "type": "cover",
+    "label": "Freddie Mercury, Brian May, John Deacon, Roger Taylor",
+    "sub": "\"Bohemian Rhapsody\" - conf 75.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:1",
+    "type": "cover",
+    "label": "The Seventies",
+    "sub": "\"Bohemian Rhapsody\" - conf 66.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:2",
+    "type": "cover",
+    "label": "Cimbálová Muzika Grajcar",
+    "sub": "\"Bohemian Rhapsody\" - conf 49.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:3",
+    "type": "cover",
+    "label": "Rok Summer",
+    "sub": "\"Bohemian Rhapsody\" - conf 47.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "same_artist_versions",
+    "type": "covers_more",
+    "label": "6 other versions by QUEEN",
+    "sub": "remasters / live / mixes - not covers (BMAT other_matches)",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   }
+  ],
+  "links": [
+   {
+    "source": "artist:QUEEN",
+    "target": "recording",
+    "label": "performs"
+   },
+   {
+    "source": "recording",
+    "target": "work",
+    "label": "recording of"
+   },
+   {
+    "source": "label",
+    "target": "recording",
+    "label": "owns master (?)"
+   },
+   {
+    "source": "writer:FREDDIE MERCURY",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:FREDDIE MERCURY",
+    "target": "pub:queenmusicltd:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:queenmusicltd:OriginalPublisher",
+    "target": "pub:emiblackwoodmusicinc:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "cover:0",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "cover:1",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "cover:2",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "cover:3",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "same_artist_versions",
+    "target": "work",
+    "label": "versions of"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 70574e2ad3b1",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-010154505-4",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/USHR10421348",
+   "detail": "recording credits",
+   "verified": true
+  }
+ ],
+ "relationships_checked": {
+  "count": 0,
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/USHR10421348/relationships",
+   "detail": null,
+   "verified": true
+  }
+ }
+}
