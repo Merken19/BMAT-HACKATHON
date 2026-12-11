@@ -1,0 +1,46 @@
+{
+ "song_id": "yt_HQoB61gvVOw",
+ "input": {
+  "kind": "youtube",
+  "label": "YouTube HQoB61gvVOw",
+  "youtube_id": "HQoB61gvVOw"
+ },
+ "status": "not_found",
+ "message": "Not in the BMAT index: BMAT analysed the first 60 s and recognised nothing (valid answer, not retried).",
+ "bmat": null,
+ "is_cover": false,
+ "cover_note": null,
+ "work": null,
+ "recording": null,
+ "closest": null,
+ "master_artist": null,
+ "writers": [],
+ "publishers": [],
+ "covers": {
+  "bmat_count": 0,
+  "cover_count": 0,
+  "same_artist_count": 0,
+  "original_artist": null,
+  "items": [],
+  "creditsfm_recording_count": null,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 794dba74697b",
+   "verified": true
+  }
+ },
+ "samples": [],
+ "graph": {
+  "nodes": [],
+  "links": []
+ },
+ "sources": [
+  {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 794dba74697b",
+   "verified": true
+  }
+ ]
+}
