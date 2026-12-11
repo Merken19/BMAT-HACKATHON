@@ -1,0 +1,83 @@
+{
+ "key": "match|hendu|start=0|other_matches=true|yt:4NRXx6U8ABQ",
+ "data": {
+  "request_id": "3136a6f35537",
+  "preset": "hendu",
+  "audio": {
+   "youtube_id": "4NRXx6U8ABQ",
+   "download_attempts": 1,
+   "duration": 262.609,
+   "analyzed": {
+    "start": 0.0,
+    "duration": 60.0
+   },
+   "truncated": true
+  },
+  "matches": [
+   {
+    "start": 10,
+    "end": 50,
+    "confidence": 90.0,
+    "work": {
+     "iswc": "T9297449117",
+     "writers": [
+      "Balshe Ahmad",
+      "Holter Oscar Thomas",
+      "Max Martin",
+      "Quenneville Jason Matthew",
+      "Tesfaye Abel"
+     ]
+    },
+    "top_recording": {
+     "title": "Blinding Lights",
+     "artist": "The Weeknd",
+     "isrc": "USUG11904206",
+     "spotify_popularity": 99,
+     "vericast_popularity": 20046
+    },
+    "closest_recording": {
+     "title": "Blinding Lights",
+     "artist": "The Weeknd"
+    },
+    "reference_start": 50.0,
+    "reference_end": 90.0,
+    "other_matches": [
+     {
+      "title": "Blinding Lights (Live)",
+      "artist": "The Weeknd",
+      "confidence": 64.0,
+      "hits": 1
+     },
+     {
+      "title": "Blinding Lights (Live)",
+      "artist": "The Weeknd",
+      "confidence": 64.0,
+      "hits": 1
+     },
+     {
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "confidence": 64.0,
+      "hits": 1
+     },
+     {
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "confidence": 62.0,
+      "hits": 2
+     },
+     {
+      "title": "Blinding Lights",
+      "artist": "Charly Anthony",
+      "confidence": 36.0,
+      "hits": 1
+     }
+    ]
+   }
+  ],
+  "timing": {
+   "total_s": 27.632,
+   "processing_s": 1.5573794059455395
+  }
+ }
+}

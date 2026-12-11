@@ -1,0 +1,512 @@
+{
+ "key": "GET /v1/isrc/USUG11904206",
+ "data": {
+  "credits_id": "3c42c366-dcf9-581a-b742-2fe526915d28",
+  "isrc": "USUG11904206",
+  "recording_title": "Blinding Lights",
+  "song_title": "Blinding Lights",
+  "artist_names": [
+   "The Weeknd"
+  ],
+  "recording_artists": [
+   {
+    "name": "The Weeknd",
+    "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+    "isnis": [
+     "0000000382556637"
+    ],
+    "ipis": [
+     "00574514146"
+    ]
+   }
+  ],
+  "iswc": "T-929744911-7",
+  "release_date": "2019-11-28",
+  "match_status": "matched",
+  "songwriters": [
+   {
+    "name": "MARIO MENDELL WINANS",
+    "ipi": "00351156388",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "MARSKY MUSIC",
+      "ipi": "00403801106",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "SONY/ATV SONGS LLC",
+      "ipi": "00187062752",
+      "role": "RightsAdministrator"
+     }
+    ]
+   },
+   {
+    "name": "AHMAD BALSHE",
+    "ipi": "00443089947",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "WC MUSIC CORP.",
+      "ipi": "00392888203",
+      "role": "OriginalPublisher"
+     }
+    ]
+   },
+   {
+    "name": "JASON MATTHEW QUENNEVILLE",
+    "ipi": "00541020803",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "UNIVERSAL MUSIC CORP.",
+      "ipi": "00031312147",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "UNIVERSAL MUSIC CORP.",
+      "ipi": "00031312147",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "SAL AND CO LP",
+      "ipi": "00815037558",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "UNIVERSAL MUSIC CORP.",
+      "ipi": "00031312147",
+      "role": "RightsAdministrator"
+     },
+     {
+      "name": "SAL AND CO LP",
+      "ipi": "00815037558",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "UNIVERSAL MUSIC CORP.",
+      "ipi": "00031312147",
+      "role": "RightsAdministrator"
+     }
+    ]
+   },
+   {
+    "name": "ABEL TESFAYE",
+    "ipi": "00574514146",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "UNIVERSAL MUSIC WORKS",
+      "ipi": "00832425062",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "UNIVERSAL MUSIC WORKS",
+      "ipi": "00832425062",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "ABEL TESFAYE",
+      "ipi": "01136465069",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "UNIVERSAL MUSIC WORKS",
+      "ipi": "00832425062",
+      "role": "RightsAdministrator"
+     },
+     {
+      "name": "ABEL TESFAYE",
+      "ipi": "01136465069",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "UNIVERSAL MUSIC WORKS",
+      "ipi": "00832425062",
+      "role": "RightsAdministrator"
+     },
+     {
+      "name": "HI FI ASSET ACQUISITION CO LP GMR",
+      "ipi": "01252104404",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "UNIVERSAL MUSIC WORKS",
+      "ipi": "00832425062",
+      "role": "RightsAdministrator"
+     }
+    ]
+   },
+   {
+    "name": "CARLO MONTAGNESE",
+    "ipi": "00647864302",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "SONY/ATV BALLAD",
+      "ipi": "00691061940",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "SONGS OF HEAR THE ART",
+      "ipi": "00728848693",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "SONY/ATV BALLAD",
+      "ipi": "00691061940",
+      "role": "RightsAdministrator"
+     }
+    ]
+   }
+  ],
+  "performers": [
+   {
+    "name": "Cory Bice",
+    "mbid": "bf10c9c1-603b-4133-bd62-dca940e317a2",
+    "role": "engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Jeremy Lertola",
+    "mbid": "e7f594eb-f293-44c6-b42d-67230690204d",
+    "role": "engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "John Hanes",
+    "mbid": "8cb2b8cd-34e5-4197-8a51-7eaf795b65c1",
+    "role": "mixing engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Max Martin",
+    "mbid": "6622a50e-5206-44d0-9ad5-96047a726dcf",
+    "role": "bass",
+    "attributes": [
+     "bass",
+     "drums",
+     "guitar",
+     "keyboards",
+     "performer"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Max Martin",
+    "mbid": "6622a50e-5206-44d0-9ad5-96047a726dcf",
+    "role": "producer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Oscar Holter",
+    "mbid": "c956a6b7-59bd-4155-9fbd-3f3278d0c276",
+    "role": "bass",
+    "attributes": [
+     "bass",
+     "drums",
+     "guitar",
+     "keyboards",
+     "performer"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Oscar Holter",
+    "mbid": "c956a6b7-59bd-4155-9fbd-3f3278d0c276",
+    "role": "producer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Sean Klein",
+    "mbid": "b19987fa-d3eb-48d0-8cd1-7ee879d7a219",
+    "role": "engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Serban Ghenea",
+    "mbid": "d1f01df7-fcac-4c64-a530-0f49aacf98bb",
+    "role": "mixing engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Shin Kamiyama",
+    "mbid": "ae300db3-6636-43a3-aa35-5804e77fd4e3",
+    "role": "engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "The Weeknd",
+    "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+    "role": "background vocals",
+    "attributes": [
+     "background vocals",
+     "bass",
+     "drums",
+     "guitar",
+     "keyboards",
+     "performer",
+     "vocals"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "mb",
+     "discogs"
+    ],
+    "verified": true
+   },
+   {
+    "name": "The Weeknd",
+    "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+    "role": "producer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Dave Kutch",
+    "mbid": "f426c1ef-0405-4e88-8e67-aad41897ce0f",
+    "role": "mastering engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "John Hanes",
+    "mbid": "8cb2b8cd-34e5-4197-8a51-7eaf795b65c1",
+    "role": "engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Kevin Peterson",
+    "mbid": "b86cc4a7-4838-4781-a14c-ce61e7200de3",
+    "role": "mastering engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Kevin Peterson",
+    "mbid": "b86cc4a7-4838-4781-a14c-ce61e7200de3",
+    "role": "musical assistance",
+    "attributes": [
+     "musical assistance"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Max Martin",
+    "mbid": "6622a50e-5206-44d0-9ad5-96047a726dcf",
+    "role": "engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Oscar Holter",
+    "mbid": "c956a6b7-59bd-4155-9fbd-3f3278d0c276",
+    "role": "engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "The Weeknd",
+    "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+    "role": "engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   }
+  ],
+  "platforms": [],
+  "mlc_song_code": "AA4HUX",
+  "mlc_portal_url": "https://portal.themlc.com/catalog/work/AA4HUX",
+  "sources": [
+   "credits_db",
+   "musicbrainz"
+  ],
+  "updated_at": "2026-12-11T11:56:43.221+00:00",
+  "upcs": [
+   "00600753917893",
+   "00602435248820",
+   "00602435781396",
+   "00602435781464",
+   "00602435781624",
+   "00602435781693",
+   "00602435781716",
+   "00602435781730",
+   "00602435781754",
+   "00602445748891",
+   "00602445749003",
+   "00602455198600",
+   "00602465226027",
+   "00602465232981",
+   "00602508575167",
+   "0060250874665",
+   "00602508818424",
+   "00602508831041",
+   "00602508831119",
+   "00602508883408"
+  ],
+  "codes": {
+   "isrc": "USUG11904206",
+   "iswc": {
+    "code": "T-929744911-7",
+    "organizations": [
+     "MusicBrainz"
+    ],
+    "verified": false
+   },
+   "mlc_song_code": {
+    "code": "AA4HUX",
+    "organizations": [],
+    "verified": false
+   },
+   "upcs": [
+    "00600753917893",
+    "00602435248820",
+    "00602435781396",
+    "00602435781464",
+    "00602435781624",
+    "00602435781693",
+    "00602435781716",
+    "00602435781730",
+    "00602435781754",
+    "00602445748891",
+    "00602445749003",
+    "00602455198600",
+    "00602465226027",
+    "00602465232981",
+    "00602508575167",
+    "0060250874665",
+    "00602508818424",
+    "00602508831041",
+    "00602508831119",
+    "00602508883408"
+   ]
+  },
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "free",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "cover_art_url",
+     "hint": "Artwork URLs are retained only for internal provenance and are not emitted in the public CC-BY API.",
+     "value_example": "\"https://coverartarchive.org/release/<mbid>/front-500.jpg\"",
+     "risk_level": "low",
+     "contribution_type": "fill_null"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "isrc",
+       "id": "USUG11904206",
+       "field": "cover_art_url",
+       "value": null,
+       "type": "fill_null"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}

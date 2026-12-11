@@ -1,0 +1,11 @@
+{
+ "key": "GET /v1/isrc/USUG11904206/relationships",
+ "data": {
+  "isrc": "USUG11904206",
+  "type": "all",
+  "direction": "both",
+  "count": 0,
+  "relationships": [],
+  "edges": []
+ }
+}

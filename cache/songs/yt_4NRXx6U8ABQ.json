@@ -1,0 +1,970 @@
+{
+ "song_id": "yt_4NRXx6U8ABQ",
+ "input": {
+  "kind": "youtube",
+  "label": "YouTube 4NRXx6U8ABQ",
+  "youtube_id": "4NRXx6U8ABQ"
+ },
+ "status": "matched",
+ "message": null,
+ "bmat": {
+  "request_id": "3136a6f35537",
+  "confidence": 90.0,
+  "start": 10,
+  "end": 50,
+  "preset": "hendu",
+  "matches_in_clip": 1,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 3136a6f35537",
+   "verified": true
+  }
+ },
+ "is_cover": false,
+ "cover_note": null,
+ "work": {
+  "title": "Blinding Lights",
+  "iswc": "T-929744911-7",
+  "mlc_url": "https://portal.themlc.com/catalog/work/AA4HUX",
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  }
+ },
+ "recording": {
+  "title": "Blinding Lights",
+  "artist": "The Weeknd",
+  "isrc": "USUG11904206",
+  "release_date": "2019-11-28",
+  "spotify_popularity": 99,
+  "vericast_popularity": 20046,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "top_recording (most representative recording of the work)",
+   "verified": true
+  }
+ },
+ "closest": {
+  "title": "Blinding Lights",
+  "artist": "The Weeknd",
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "closest_recording (what your audio sounds most like)",
+   "verified": true
+  }
+ },
+ "master_artist": "The Weeknd",
+ "writers": [
+  {
+   "name": "AHMAD BALSHE",
+   "ipi": "00443089947",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "SAL AND CO LP",
+     "ipi": "00815037558",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "UNIVERSAL MUSIC CORP.",
+     "ipi": "00031312147",
+     "role": "RightsAdministrator"
+    },
+    {
+     "name": "WC MUSIC CORP.",
+     "ipi": "00392888203",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "BOTA MUSIC PUBLISHING",
+     "ipi": "00818483414",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "WC MUSIC CORP.",
+     "ipi": "00392888203",
+     "role": "RightsAdministrator"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.2,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "JASON MATTHEW QUENNEVILLE",
+   "ipi": "00541020803",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "UNIVERSAL MUSIC CORP.",
+     "ipi": "00031312147",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "SAL AND CO LP",
+     "ipi": "00815037558",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "UNIVERSAL MUSIC CORP.",
+     "ipi": "00031312147",
+     "role": "RightsAdministrator"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.2,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "ABEL TESFAYE",
+   "ipi": "00574514146",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "UNIVERSAL MUSIC WORKS",
+     "ipi": "00832425062",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "HI FI ASSET ACQUISITION CO LP GMR",
+     "ipi": "01252104404",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "UNIVERSAL MUSIC WORKS",
+     "ipi": "00832425062",
+     "role": "RightsAdministrator"
+    },
+    {
+     "name": "ABEL TESFAYE",
+     "ipi": "01136465069",
+     "role": "OriginalPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.2,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "OSCAR THOMAS HOLTER",
+   "ipi": "00469351232",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "SONGS OF WOLF COUSINS",
+     "ipi": "00376246049",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "WC MUSIC CORP.",
+     "ipi": "00392888203",
+     "role": "SubPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.2,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "MARTIN MAX SANDBERG",
+   "ipi": "00293094253",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "MXM MUSIC AB",
+     "ipi": "00657349509",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "KOBALT MUSIC PUB AMERICA INC",
+     "ipi": "00503659557",
+     "role": "SubPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.2,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  }
+ ],
+ "publishers": [
+  {
+   "name": "SAL AND CO LP",
+   "ipi": "00815037558",
+   "role": "OriginalPublisher",
+   "writers": [
+    "AHMAD BALSHE",
+    "JASON MATTHEW QUENNEVILLE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "UNIVERSAL MUSIC CORP.",
+   "ipi": "00031312147",
+   "role": "RightsAdministrator",
+   "writers": [
+    "AHMAD BALSHE",
+    "JASON MATTHEW QUENNEVILLE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "WC MUSIC CORP.",
+   "ipi": "00392888203",
+   "role": "OriginalPublisher",
+   "writers": [
+    "AHMAD BALSHE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "BOTA MUSIC PUBLISHING",
+   "ipi": "00818483414",
+   "role": "OriginalPublisher",
+   "writers": [
+    "AHMAD BALSHE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "WC MUSIC CORP.",
+   "ipi": "00392888203",
+   "role": "RightsAdministrator",
+   "writers": [
+    "AHMAD BALSHE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "UNIVERSAL MUSIC CORP.",
+   "ipi": "00031312147",
+   "role": "OriginalPublisher",
+   "writers": [
+    "JASON MATTHEW QUENNEVILLE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "UNIVERSAL MUSIC WORKS",
+   "ipi": "00832425062",
+   "role": "OriginalPublisher",
+   "writers": [
+    "ABEL TESFAYE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "HI FI ASSET ACQUISITION CO LP GMR",
+   "ipi": "01252104404",
+   "role": "OriginalPublisher",
+   "writers": [
+    "ABEL TESFAYE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "UNIVERSAL MUSIC WORKS",
+   "ipi": "00832425062",
+   "role": "RightsAdministrator",
+   "writers": [
+    "ABEL TESFAYE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "ABEL TESFAYE",
+   "ipi": "01136465069",
+   "role": "OriginalPublisher",
+   "writers": [
+    "ABEL TESFAYE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "SONGS OF WOLF COUSINS",
+   "ipi": "00376246049",
+   "role": "OriginalPublisher",
+   "writers": [
+    "OSCAR THOMAS HOLTER"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "WC MUSIC CORP.",
+   "ipi": "00392888203",
+   "role": "SubPublisher",
+   "writers": [
+    "OSCAR THOMAS HOLTER"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "MXM MUSIC AB",
+   "ipi": "00657349509",
+   "role": "OriginalPublisher",
+   "writers": [
+    "MARTIN MAX SANDBERG"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "KOBALT MUSIC PUB AMERICA INC",
+   "ipi": "00503659557",
+   "role": "SubPublisher",
+   "writers": [
+    "MARTIN MAX SANDBERG"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  }
+ ],
+ "covers": {
+  "bmat_count": 5,
+  "cover_count": 1,
+  "same_artist_count": 4,
+  "original_artist": "The Weeknd",
+  "items": [
+   {
+    "title": "Blinding Lights (Live)",
+    "artist": "The Weeknd",
+    "confidence": 64.0,
+    "hits": 1,
+    "same_artist": true
+   },
+   {
+    "title": "Blinding Lights (Live)",
+    "artist": "The Weeknd",
+    "confidence": 64.0,
+    "hits": 1,
+    "same_artist": true
+   },
+   {
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "confidence": 64.0,
+    "hits": 1,
+    "same_artist": true
+   },
+   {
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "confidence": 62.0,
+    "hits": 2,
+    "same_artist": true
+   },
+   {
+    "title": "Blinding Lights",
+    "artist": "Charly Anthony",
+    "confidence": 36.0,
+    "hits": 1,
+    "same_artist": false
+   }
+  ],
+  "creditsfm_recording_count": 202,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+   "verified": true
+  }
+ },
+ "samples": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "work",
+    "type": "work",
+    "label": "Blinding Lights",
+    "sub": "ISWC T-929744911-7",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "recording",
+    "type": "recording",
+    "label": "Blinding Lights",
+    "sub": "ISRC USUG11904206 - original / best-known recording",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "artist:The Weeknd",
+    "type": "artist",
+    "label": "The Weeknd",
+    "sub": "recording artist",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "label",
+    "type": "label",
+    "label": "Record label: unknown",
+    "sub": "not in BMAT or credits.fm - use Research",
+    "source": {
+     "name": "credits.fm",
+     "url": null,
+     "detail": "credits.fm has no label data",
+     "verified": false
+    }
+   },
+   {
+    "id": "writer:AHMAD BALSHE",
+    "type": "writer",
+    "label": "AHMAD BALSHE",
+    "sub": "IPI 00443089947 - 20.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:salandcolp:OriginalPublisher",
+    "type": "publisher",
+    "label": "SAL AND CO LP",
+    "sub": "OriginalPublisher - IPI 00815037558",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:wcmusiccorp:OriginalPublisher",
+    "type": "publisher",
+    "label": "WC MUSIC CORP.",
+    "sub": "OriginalPublisher - IPI 00392888203",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:botamusicpublishing:OriginalPublisher",
+    "type": "publisher",
+    "label": "BOTA MUSIC PUBLISHING",
+    "sub": "OriginalPublisher - IPI 00818483414",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:universalmusiccorp:RightsAdministrator",
+    "type": "administrator",
+    "label": "UNIVERSAL MUSIC CORP.",
+    "sub": "RightsAdministrator - IPI 00031312147",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:wcmusiccorp:RightsAdministrator",
+    "type": "administrator",
+    "label": "WC MUSIC CORP.",
+    "sub": "RightsAdministrator - IPI 00392888203",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:JASON MATTHEW QUENNEVILLE",
+    "type": "writer",
+    "label": "JASON MATTHEW QUENNEVILLE",
+    "sub": "IPI 00541020803 - 20.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:universalmusiccorp:OriginalPublisher",
+    "type": "publisher",
+    "label": "UNIVERSAL MUSIC CORP.",
+    "sub": "OriginalPublisher - IPI 00031312147",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:ABEL TESFAYE",
+    "type": "writer",
+    "label": "ABEL TESFAYE",
+    "sub": "IPI 00574514146 - 20.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:universalmusicworks:OriginalPublisher",
+    "type": "publisher",
+    "label": "UNIVERSAL MUSIC WORKS",
+    "sub": "OriginalPublisher - IPI 00832425062",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:hifiassetacquisitioncolpgmr:OriginalPublisher",
+    "type": "publisher",
+    "label": "HI FI ASSET ACQUISITION CO LP GMR",
+    "sub": "OriginalPublisher - IPI 01252104404",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:abeltesfaye:OriginalPublisher",
+    "type": "publisher",
+    "label": "ABEL TESFAYE",
+    "sub": "OriginalPublisher - IPI 01136465069",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:universalmusicworks:RightsAdministrator",
+    "type": "administrator",
+    "label": "UNIVERSAL MUSIC WORKS",
+    "sub": "RightsAdministrator - IPI 00832425062",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:OSCAR THOMAS HOLTER",
+    "type": "writer",
+    "label": "OSCAR THOMAS HOLTER",
+    "sub": "IPI 00469351232 - 20.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:songsofwolfcousins:OriginalPublisher",
+    "type": "publisher",
+    "label": "SONGS OF WOLF COUSINS",
+    "sub": "OriginalPublisher - IPI 00376246049",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:wcmusiccorp:SubPublisher",
+    "type": "subpublisher",
+    "label": "WC MUSIC CORP.",
+    "sub": "SubPublisher - IPI 00392888203",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:MARTIN MAX SANDBERG",
+    "type": "writer",
+    "label": "MARTIN MAX SANDBERG",
+    "sub": "IPI 00293094253 - 20.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:mxmmusicab:OriginalPublisher",
+    "type": "publisher",
+    "label": "MXM MUSIC AB",
+    "sub": "OriginalPublisher - IPI 00657349509",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:kobaltmusicpubamericainc:SubPublisher",
+    "type": "subpublisher",
+    "label": "KOBALT MUSIC PUB AMERICA INC",
+    "sub": "SubPublisher - IPI 00503659557",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:0",
+    "type": "cover",
+    "label": "Charly Anthony",
+    "sub": "\"Blinding Lights\" - conf 36.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "same_artist_versions",
+    "type": "covers_more",
+    "label": "4 other versions by The Weeknd",
+    "sub": "remasters / live / mixes - not covers (BMAT other_matches)",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   }
+  ],
+  "links": [
+   {
+    "source": "artist:The Weeknd",
+    "target": "recording",
+    "label": "performs"
+   },
+   {
+    "source": "recording",
+    "target": "work",
+    "label": "recording of"
+   },
+   {
+    "source": "label",
+    "target": "recording",
+    "label": "owns master (?)"
+   },
+   {
+    "source": "writer:AHMAD BALSHE",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:AHMAD BALSHE",
+    "target": "pub:salandcolp:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "writer:AHMAD BALSHE",
+    "target": "pub:wcmusiccorp:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "writer:AHMAD BALSHE",
+    "target": "pub:botamusicpublishing:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:salandcolp:OriginalPublisher",
+    "target": "pub:universalmusiccorp:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "pub:wcmusiccorp:OriginalPublisher",
+    "target": "pub:universalmusiccorp:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "pub:botamusicpublishing:OriginalPublisher",
+    "target": "pub:universalmusiccorp:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "pub:salandcolp:OriginalPublisher",
+    "target": "pub:wcmusiccorp:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "pub:wcmusiccorp:OriginalPublisher",
+    "target": "pub:wcmusiccorp:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "pub:botamusicpublishing:OriginalPublisher",
+    "target": "pub:wcmusiccorp:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "writer:JASON MATTHEW QUENNEVILLE",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:JASON MATTHEW QUENNEVILLE",
+    "target": "pub:universalmusiccorp:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "writer:JASON MATTHEW QUENNEVILLE",
+    "target": "pub:salandcolp:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:universalmusiccorp:OriginalPublisher",
+    "target": "pub:universalmusiccorp:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "pub:salandcolp:OriginalPublisher",
+    "target": "pub:universalmusiccorp:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "writer:ABEL TESFAYE",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:ABEL TESFAYE",
+    "target": "pub:universalmusicworks:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "writer:ABEL TESFAYE",
+    "target": "pub:hifiassetacquisitioncolpgmr:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "writer:ABEL TESFAYE",
+    "target": "pub:abeltesfaye:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:universalmusicworks:OriginalPublisher",
+    "target": "pub:universalmusicworks:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "pub:hifiassetacquisitioncolpgmr:OriginalPublisher",
+    "target": "pub:universalmusicworks:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "pub:abeltesfaye:OriginalPublisher",
+    "target": "pub:universalmusicworks:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "writer:OSCAR THOMAS HOLTER",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:OSCAR THOMAS HOLTER",
+    "target": "pub:songsofwolfcousins:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:songsofwolfcousins:OriginalPublisher",
+    "target": "pub:wcmusiccorp:SubPublisher",
+    "label": "sub-published by"
+   },
+   {
+    "source": "writer:MARTIN MAX SANDBERG",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:MARTIN MAX SANDBERG",
+    "target": "pub:mxmmusicab:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:mxmmusicab:OriginalPublisher",
+    "target": "pub:kobaltmusicpubamericainc:SubPublisher",
+    "label": "sub-published by"
+   },
+   {
+    "source": "cover:0",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "same_artist_versions",
+    "target": "work",
+    "label": "versions of"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 3136a6f35537",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-929744911-7",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/USUG11904206",
+   "detail": "recording credits",
+   "verified": true
+  }
+ ],
+ "relationships_checked": {
+  "count": 0,
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/USUG11904206/relationships",
+   "detail": null,
+   "verified": true
+  }
+ }
+}
