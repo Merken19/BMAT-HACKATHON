@@ -1,0 +1,470 @@
+{
+  "_label": "Typical rate, not this song's contract",
+  "currency": "USD",
+  "default_streams": 1000000,
+  "global": {
+    "gross_per_stream": {
+      "value": 0.005,
+      "basis": "Industry estimate: worldwide average DSP gross revenue per on-demand stream before the platform's cut, typically US$0.003-0.007 (premium-heavy markets higher, ad-supported/emerging markets lower).",
+      "source_url": null
+    },
+    "platform_share": {
+      "value": 0.30,
+      "basis": "Spotify says it pays out about two-thirds of music revenue, 'almost 70% of what we take in', to rightsholders, so the DSP keeps ~30% (typical range 0.30-0.35).",
+      "source_url": "https://newsroom.spotify.com/2026-01-28/2025-music-industry-payouts-whats-next-for-artists/"
+    },
+    "master_share": {
+      "value": 0.56,
+      "basis": "Spotify royalties guide: about four-fifths of the rightsholder payout goes to recordings. 0.70 x 0.8 = 0.56 of gross (typical range 0.52-0.58).",
+      "source_url": "https://artists.spotify.com/royalties-guide"
+    },
+    "publishing_share": {
+      "value": 0.14,
+      "basis": "Spotify royalties guide: about one-fifth of the rightsholder payout goes to publishing. 0.70 x 0.2 = 0.14 of gross (typical range 0.12-0.155; the US Phonorecords IV all-in headline rate is 15.1-15.35% of service revenue).",
+      "source_url": "https://artists.spotify.com/royalties-guide"
+    },
+    "artist_royalty": {
+      "value": 0.20,
+      "basis": "Industry estimate: a traditional record deal pays the artist ~15-25% of label receipts. Distribution or profit-share deals can pay 50% or more.",
+      "source_url": null
+    },
+    "mechanical_share_of_publishing": {
+      "value": 0.5,
+      "basis": "Industry estimate: on-demand streaming publishing money is commonly split ~50/50 between mechanical/reproduction and performance/making-available (UK PRS/MCPS uses 50/50). Range 0.4-0.75 depending on the market.",
+      "source_url": null
+    },
+    "society_commission_performance": {
+      "value": 0.12,
+      "basis": "Industry estimate: performance-society cost ratios typically run 8-15% (e.g. PRS 9.6% in 2024, ASCAP ~10%, SACEM 10.8%, GEMA 14.1-14.9%; see country entries).",
+      "source_url": null
+    },
+    "society_commission_mechanical": {
+      "value": 0.08,
+      "basis": "Industry estimate: mechanical commission on streaming typically runs 0-15% (The MLC in the US takes 0%; European mechanical societies take ~7-15%).",
+      "source_url": null
+    },
+    "publisher_share_of_performance": {
+      "value": 0.5,
+      "basis": "Industry convention: the society splits performance royalties into a writer's share and a publisher's share, typically 50/50. The writer's share is paid direct to the writer.",
+      "source_url": null
+    },
+    "publisher_retention_mechanical": {
+      "value": 0.5,
+      "basis": "Industry estimate for a traditional publishing deal: the publisher keeps 50% of mechanicals. Typical ranges: co-publishing ~25%, administration 10-20%.",
+      "source_url": null
+    },
+    "publisher_retention_performance_share": {
+      "value": 1.0,
+      "basis": "Industry estimate for a traditional deal: the publisher keeps the whole publisher's share of performance. In a co-publishing deal it keeps ~0.5; in an administration deal ~0.1-0.2.",
+      "source_url": null
+    },
+    "subpublisher_fee": {
+      "value": 0.20,
+      "basis": "Industry estimate: a sub-publisher keeps ~15-25% of income collected in its territory, more for locally generated covers.",
+      "source_url": null
+    },
+    "administrator_fee": {
+      "value": 0.15,
+      "basis": "Industry estimate: an administration deal or rights administrator typically takes 10-20% of collected royalties.",
+      "source_url": null
+    }
+  },
+  "countries": {
+    "US": {
+      "name": "United States",
+      "iso_numeric": "840",
+      "gross_per_stream": {
+        "value": 0.006,
+        "basis": "Industry estimate: high-ARPU, premium-heavy market. Typically US$0.005-0.008 gross per stream.",
+        "source_url": null
+      },
+      "mechanical_share_of_publishing": {
+        "value": 0.5,
+        "basis": "Under CRB Phonorecords IV, the mechanical is the all-in rate (15.1% in 2023 rising to 15.35% in 2027) minus performance royalties paid to the PROs. The ~50/50 split is an industry estimate (range 0.45-0.55); the URL documents the mechanism.",
+        "source_url": "https://www.musicbusinessworldwide.com/crb-officially-accepts-settlement-that-will-see-songwriters-paid-more-in-the-us-over-the-next-5-years/"
+      },
+      "performance_society": {
+        "name": "ASCAP / BMI (writer's PRO)",
+        "commission": {
+          "value": 0.10,
+          "basis": "ASCAP reports ~10% overhead (2024: $1.835bn revenue, $1.696bn distributed). BMI is assumed similar (not verified). Range 0.08-0.12.",
+          "source_url": "https://musicbusinessworldwide.com/ascaps-payouts-to-songwriters-and-publishers-rose-6-5-to-1-7bn-in-2024-as-membership-soared-past-1m-mark"
+        },
+        "url": "https://www.ascap.com"
+      },
+      "mechanical_society": {
+        "name": "The MLC",
+        "commission": {
+          "value": 0.0,
+          "basis": "The MLC takes no commission: DSPs fund its costs through the CRB administrative assessment, and it distributes 100% of the mechanicals it collects.",
+          "source_url": "https://blog.themlc.com/resources/does-the-mlc-keep-a-portion-of-royalties-to-cover-its-operating-costs"
+        },
+        "url": "https://www.themlc.com"
+      },
+      "notes": "Mechanicals are paid by DSPs to The MLC under the statutory blanket licence. Performance is licensed by ASCAP, BMI, SESAC and GMR; the writer collects through his or her own PRO."
+    },
+    "GB": {
+      "name": "United Kingdom",
+      "iso_numeric": "826",
+      "gross_per_stream": {
+        "value": 0.0055,
+        "basis": "Industry estimate: mature premium market. Typically US$0.005-0.007 gross per stream.",
+        "source_url": null
+      },
+      "mechanical_share_of_publishing": {
+        "value": 0.5,
+        "basis": "PRS for Music splits on-demand streaming 50% MCPS (mechanical) / 50% PRS (performing right). Downloads are 75/25 and webcasting 25/75.",
+        "source_url": "https://www.prsformusic.com/royalties/online-royalties"
+      },
+      "performance_society": {
+        "name": "PRS for Music (PRS)",
+        "commission": {
+          "value": 0.096,
+          "basis": "PRS cost:income ratio was 9.6% in 2024 (8.1% in 2025; the transparency report shows 11.98% total costs over gross income). Range 0.08-0.12.",
+          "source_url": "https://www.prsformusic.com/-/media/files/prs-for-music/corporate/financials/2024/prs-annual-report-and-financial-statements-2024.pdf"
+        },
+        "url": "https://www.prsformusic.com"
+      },
+      "mechanical_society": {
+        "name": "MCPS",
+        "commission": {
+          "value": 0.10,
+          "basis": "Industry estimate: MCPS online commission varies by licence, typically ~7-12%. PRS publishes the rates on its admin-rates page (not verified here).",
+          "source_url": null
+        },
+        "url": "https://www.prsformusic.com/what-we-do/prs-and-mcps"
+      },
+      "notes": "PRS and MCPS license DSPs jointly through PRS for Music. Many major publishers license their Anglo-American repertoire directly through pan-European hubs."
+    },
+    "DE": {
+      "name": "Germany",
+      "iso_numeric": "276",
+      "gross_per_stream": {
+        "value": 0.005,
+        "basis": "Industry estimate: large premium market with lower ARPU than the US. Typically US$0.004-0.006 gross per stream.",
+        "source_url": null
+      },
+      "mechanical_share_of_publishing": {
+        "value": 0.5,
+        "basis": "Industry estimate: GEMA licenses reproduction and making-available together for on-demand streaming, and the split varies by tariff. Range 0.5-0.75.",
+        "source_url": null
+      },
+      "performance_society": {
+        "name": "GEMA",
+        "commission": {
+          "value": 0.141,
+          "basis": "GEMA's total cost ratio (Kostensatz) was 14.1% in 2025 and 14.9% in 2024. This is the society-wide ratio, not an online-specific rate.",
+          "source_url": "https://www.gema.de/documents/d/guest/gema_pm_geschaeftsjahr_2025-1-pdf"
+        },
+        "url": "https://www.gema.de"
+      },
+      "mechanical_society": {
+        "name": "GEMA",
+        "commission": {
+          "value": 0.141,
+          "basis": "GEMA administers both rights. Its total cost ratio was 14.1% in 2025 and 14.9% in 2024 (society-wide).",
+          "source_url": "https://www.gema.de/documents/d/guest/gema_pm_geschaeftsjahr_2025-1-pdf"
+        },
+        "url": "https://www.gema.de"
+      },
+      "notes": "A single society, GEMA, administers both the performance and the mechanical rights."
+    },
+    "FR": {
+      "name": "France",
+      "iso_numeric": "250",
+      "gross_per_stream": {
+        "value": 0.005,
+        "basis": "Industry estimate: mature premium market. Typically US$0.004-0.006 gross per stream.",
+        "source_url": null
+      },
+      "mechanical_share_of_publishing": {
+        "value": 0.5,
+        "basis": "Industry estimate: on-demand streaming is split between SDRM (reproduction) and SACEM (performance). Range 0.5-0.75.",
+        "source_url": null
+      },
+      "performance_society": {
+        "name": "SACEM",
+        "commission": {
+          "value": 0.108,
+          "basis": "SACEM operating-expense ratio was 10.8% in 2024, as reported by Music Business Worldwide (a secondary source). This is society-wide, not online-specific.",
+          "source_url": "https://www.musicbusinessworldwide.com/sacems-payouts-to-composers-and-publishers-rose-12-to-nearly-1-5bn-in-2024-on-strong-collections-outside-france"
+        },
+        "url": "https://www.sacem.fr"
+      },
+      "mechanical_society": {
+        "name": "SDRM",
+        "commission": {
+          "value": 0.108,
+          "basis": "Industry estimate: SACEM manages SDRM, so SACEM's 10.8% operating-expense ratio is assumed. The actual SDRM rate is not verified.",
+          "source_url": null
+        },
+        "url": "https://www.sacem.fr"
+      },
+      "notes": "SACEM collects for SDRM. The two rights are split per SACEM's online distribution rules."
+    },
+    "ES": {
+      "name": "Spain",
+      "iso_numeric": "724",
+      "gross_per_stream": {
+        "value": 0.0045,
+        "basis": "Industry estimate: lower ARPU than DE/FR and a larger ad-supported share. Typically US$0.003-0.005 gross per stream.",
+        "source_url": null
+      },
+      "mechanical_share_of_publishing": {
+        "value": 0.5,
+        "basis": "Industry estimate: SGAE splits on-demand streaming between reproduction and communication to the public. Range 0.5-0.75.",
+        "source_url": null
+      },
+      "performance_society": {
+        "name": "SGAE",
+        "commission": {
+          "value": 0.15,
+          "basis": "Industry estimate: SGAE administration discount, typically ~12-18%. Not verified against SGAE's published rates.",
+          "source_url": null
+        },
+        "url": "https://www.sgae.es"
+      },
+      "mechanical_society": {
+        "name": "SGAE",
+        "commission": {
+          "value": 0.15,
+          "basis": "Industry estimate: SGAE administers both rights. Typically ~12-18%; not verified.",
+          "source_url": null
+        },
+        "url": "https://www.sgae.es"
+      },
+      "notes": "A single society, SGAE, administers both the communication-to-the-public and the reproduction rights for streaming in Spain."
+    },
+    "JP": {
+      "name": "Japan",
+      "iso_numeric": "392",
+      "gross_per_stream": {
+        "value": 0.006,
+        "basis": "Industry estimate: high-ARPU market with a smaller streaming share. Typically US$0.005-0.007 gross per stream.",
+        "source_url": null
+      },
+      "mechanical_share_of_publishing": {
+        "value": 0.5,
+        "basis": "Industry estimate: Japan licenses streaming as a single 'interactive transmission' right (reproduction plus making-available), so a 50/50 split is assumed for display only.",
+        "source_url": null
+      },
+      "performance_society": {
+        "name": "JASRAC",
+        "commission": {
+          "value": 0.095,
+          "basis": "JASRAC's standard commission on interactive distribution is reported at 9.5% (temporarily cut to 7.5% for the March 2026 distribution). Secondary source, not checked against JASRAC's own tariff.",
+          "source_url": "https://interspacemusic.com/blog/?p=19355"
+        },
+        "url": "https://www.jasrac.or.jp"
+      },
+      "mechanical_society": {
+        "name": "JASRAC",
+        "commission": {
+          "value": 0.095,
+          "basis": "JASRAC administers both rights. The reported standard interactive-distribution commission is 9.5% (secondary source).",
+          "source_url": "https://interspacemusic.com/blog/?p=19355"
+        },
+        "url": "https://www.jasrac.or.jp"
+      },
+      "notes": "JASRAC administers both rights. NexTone is a competing manager for some repertoire."
+    },
+    "KR": {
+      "name": "South Korea",
+      "iso_numeric": "410",
+      "gross_per_stream": {
+        "value": 0.003,
+        "basis": "Industry estimate: local DSPs (Melon, Genie) price low and their tariffs are set by government-approved rules. Typically US$0.002-0.004 gross per stream.",
+        "source_url": null
+      },
+      "mechanical_share_of_publishing": {
+        "value": 0.5,
+        "basis": "Industry estimate: split between reproduction and transmission rights. Not verified.",
+        "source_url": null
+      },
+      "performance_society": {
+        "name": "KOMCA",
+        "commission": {
+          "value": 0.10,
+          "basis": "Industry estimate: KOMCA administration fee, typically ~8-15%. Not verified.",
+          "source_url": null
+        },
+        "url": "https://www.komca.or.kr"
+      },
+      "mechanical_society": {
+        "name": "KOMCA",
+        "commission": {
+          "value": 0.10,
+          "basis": "Industry estimate: KOMCA administers both rights, typically ~8-15%. Not verified.",
+          "source_url": null
+        },
+        "url": "https://www.komca.or.kr"
+      },
+      "notes": "KOMCA is the main society. KOSCAP is a smaller competing society."
+    },
+    "CN": {
+      "name": "China",
+      "iso_numeric": "156",
+      "gross_per_stream": {
+        "value": 0.001,
+        "basis": "Industry estimate: low ARPU and a mostly free or ad-supported audience. Typically US$0.0005-0.0015 gross per stream.",
+        "source_url": null
+      },
+      "mechanical_share_of_publishing": {
+        "value": 0.5,
+        "basis": "Industry estimate: digital publishing is largely licensed directly by publishers to TME/NetEase, so the split is conventional only.",
+        "source_url": null
+      },
+      "performance_society": {
+        "name": "MCSC",
+        "commission": {
+          "value": 0.15,
+          "basis": "Industry estimate: MCSC administration fee, ~10-20%. Not verified.",
+          "source_url": null
+        },
+        "url": "http://www.mcsc.com.cn"
+      },
+      "mechanical_society": {
+        "name": "MCSC",
+        "commission": {
+          "value": 0.15,
+          "basis": "Industry estimate: MCSC administers both rights, ~10-20%. Not verified.",
+          "source_url": null
+        },
+        "url": "http://www.mcsc.com.cn"
+      },
+      "notes": "MCSC is the collective society, but much digital income is licensed directly by major publishers to the DSPs."
+    },
+    "BR": {
+      "name": "Brazil",
+      "iso_numeric": "076",
+      "gross_per_stream": {
+        "value": 0.0015,
+        "basis": "Industry estimate: emerging market with low BRL pricing. Typically US$0.001-0.002 gross per stream.",
+        "source_url": null
+      },
+      "mechanical_share_of_publishing": {
+        "value": 0.5,
+        "basis": "Industry estimate: ECAD collects the public-performance part of streaming; the reproduction part is licensed by publishers (UBEM). Not verified.",
+        "source_url": null
+      },
+      "performance_society": {
+        "name": "ECAD (via UBC, ABRAMUS etc.)",
+        "commission": {
+          "value": 0.15,
+          "basis": "Industry estimate: combined ECAD plus member-association administration, typically ~12-18%. Not verified.",
+          "source_url": null
+        },
+        "url": "https://www4.ecad.org.br"
+      },
+      "mechanical_society": {
+        "name": "UBEM (publishers' union)",
+        "commission": {
+          "value": 0.10,
+          "basis": "Industry estimate: administration on digital reproduction rights, typically ~5-15%. Not verified.",
+          "source_url": null
+        },
+        "url": null
+      },
+      "notes": "ECAD is the central performance collector, and the writer is paid via his or her association (UBC, ABRAMUS, etc.). Mechanicals are mostly licensed by publishers through UBEM. All Brazil values are estimates."
+    },
+    "CA": {
+      "name": "Canada",
+      "iso_numeric": "124",
+      "gross_per_stream": {
+        "value": 0.005,
+        "basis": "Industry estimate: mature premium market priced in CAD. Typically US$0.004-0.006 gross per stream.",
+        "source_url": null
+      },
+      "mechanical_share_of_publishing": {
+        "value": 0.5,
+        "basis": "Industry estimate: split between performance (SOCAN) and reproduction (CMRRA / SOCAN reproduction). Not verified.",
+        "source_url": null
+      },
+      "performance_society": {
+        "name": "SOCAN",
+        "commission": {
+          "value": 0.12,
+          "basis": "Industry estimate: SOCAN administration, typically ~10-15%. Not verified.",
+          "source_url": null
+        },
+        "url": "https://www.socan.com"
+      },
+      "mechanical_society": {
+        "name": "CMRRA",
+        "commission": {
+          "value": 0.08,
+          "basis": "Industry estimate: CMRRA commission, typically ~5-10%. Not verified.",
+          "source_url": null
+        },
+        "url": "https://www.cmrra.ca"
+      },
+      "notes": "SOCAN administers performance. Reproduction is handled by CMRRA or by SOCAN's reproduction arm."
+    },
+    "AU": {
+      "name": "Australia",
+      "iso_numeric": "036",
+      "gross_per_stream": {
+        "value": 0.005,
+        "basis": "Industry estimate: mature premium market priced in AUD. Typically US$0.004-0.006 gross per stream.",
+        "source_url": null
+      },
+      "mechanical_share_of_publishing": {
+        "value": 0.5,
+        "basis": "Industry estimate: APRA AMCOS licenses streaming jointly and splits it between performance and reproduction. Not verified.",
+        "source_url": null
+      },
+      "performance_society": {
+        "name": "APRA",
+        "commission": {
+          "value": 0.12,
+          "basis": "Industry estimate: APRA AMCOS cost-to-revenue, typically ~10-14%. Derivable from the APRA AMCOS transparency report, but not computed here.",
+          "source_url": null
+        },
+        "url": "https://www.apraamcos.com.au"
+      },
+      "mechanical_society": {
+        "name": "AMCOS",
+        "commission": {
+          "value": 0.12,
+          "basis": "Industry estimate: APRA AMCOS cost-to-revenue, typically ~10-14%. Not verified.",
+          "source_url": null
+        },
+        "url": "https://www.apraamcos.com.au"
+      },
+      "notes": "APRA (performance) and AMCOS (mechanical) operate jointly as APRA AMCOS. All Australia values are estimates."
+    }
+  },
+  "default_country": {
+    "name": "Other market (not yet in rate table)",
+    "iso_numeric": null,
+    "gross_per_stream": {
+      "value": 0.005,
+      "basis": "Global average used for markets not yet in the rate table. Industry estimate, US$0.003-0.007 gross per stream.",
+      "source_url": null
+    },
+    "mechanical_share_of_publishing": {
+      "value": 0.5,
+      "basis": "Global default used for markets not yet in the rate table. Industry estimate, range 0.4-0.75.",
+      "source_url": null
+    },
+    "performance_society": {
+      "name": "Local performance society",
+      "commission": {
+        "value": 0.12,
+        "basis": "Global default used for markets not yet in the rate table. Industry estimate, typically 8-15%.",
+        "source_url": null
+      },
+      "url": null
+    },
+    "mechanical_society": {
+      "name": "Local mechanical society",
+      "commission": {
+        "value": 0.08,
+        "basis": "Global default used for markets not yet in the rate table. Industry estimate, typically 0-15%.",
+        "source_url": null
+      },
+      "url": null
+    },
+    "notes": "This market is not yet in the rate table, so global average rates apply. To add a market, add an ISO alpha-2 key under 'countries' with the same shape."
+  }
+}
