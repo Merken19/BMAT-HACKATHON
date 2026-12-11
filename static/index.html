@@ -7,7 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-<script src="money.js"></script>
+<script src="/static/money.js"></script>
 <style>
   :root { --bg:#0f1420; --panel:#171e2e; --panel2:#1e2739; --ink:#e8ecf4; --muted:#93a0b8; --line:#2c3850; --accent:#4cc3ff; --warn:#ffb347; --bad:#ff6b6b; --ok:#5ad19a; }
   * { box-sizing: border-box; }
@@ -99,6 +99,7 @@
       <div id="sankeyA"></div>
       <h3>Who pockets the most</h3>
       <div id="tableA"></div>
+      <div id="ratesA"></div>
     </div>
     <div class="panel hidden" id="viewB">
       <div class="grid2b">
@@ -109,13 +110,18 @@
       <div id="sankeyB"></div>
       <h3>Who pockets the most</h3>
       <div id="tableB"></div>
+      <div id="ratesB"></div>
     </div>
   </section>
 </main>
 <footer id="footer"></footer>
 <div id="tip"></div>
 
+<div id="errBanner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#c62828;color:#fff;font:bold 16px sans-serif;padding:10px 14px;white-space:pre-wrap"></div>
 <script>
+(function(){const show=m=>{const b=document.getElementById('errBanner');if(!b)return;b.style.display='block';b.textContent+=(b.textContent?'\n':'')+'JS ERROR: '+m;};
+window.onerror=(msg,src,line,col,err)=>{show((err&&err.stack)||(msg+' @'+src+':'+line));};
+window.addEventListener('unhandledrejection',e=>{const r=e.reason;show('unhandled rejection: '+((r&&(r.stack||r.message))||JSON.stringify(r)));});})();
 'use strict';
 const FIXTURE = new URLSearchParams(location.search).get('fixture') === '1';
 const S = { song: null, rates: null, research: null, streams: 1000000, country: null, countryLabel: null, world: null, busy: false };
@@ -169,7 +175,7 @@ async function api(method, path, body) {
   return data;
 }
 async function fixtureApi(method, path) {
-  const get = async f => (await fetch('fixtures/' + f)).json();
+  const get = async f => (await fetch("/static/fixtures/" + f)).json();
   if (path === '/api/rates') return get('rates_example.json');
   if (path === '/api/demos') return [{ song_id: 'example', label: 'Yesterday (Casadilego cover) - fixture', kind: 'cover' }];
   if (path === '/api/identify' || path.startsWith('/api/song/')) { await new Promise(r => setTimeout(r, 1200)); return get('song_example.json'); }
@@ -264,7 +270,13 @@ function renderSongCard() {
   if (s.is_cover && s.closest) h += fact('Your audio sounds like', s.closest.title + ' - ' + s.closest.artist, s.closest.source);
   h += fact('Master side earned by', s.master_artist, s.is_cover ? (s.closest || {}).source : r.source);
   h += '</div>';
-  h += `<div style="margin-top:10px;font-size:17px"><b>How much it is covered:</b> ${fmtInt(c.bmat_count)} versions matched by BMAT (other matches) <span class="src">BMAT</span> &nbsp;+&nbsp; ${fmtInt(c.creditsfm_recording_count)} recordings on credits.fm <span class="src">credits.fm</span></div>`;
+  { const items = c.items || [], orig = String(s.master_artist || (r.artist) || '').trim().toLowerCase();
+    let cc = c.cover_count, sa = c.same_artist_count;
+    if (cc == null && items.length) { const same = items.filter(i => i.same_artist === true || (i.same_artist == null && orig && String(i.artist || '').trim().toLowerCase() === orig)).length; sa = same; cc = items.length - same + (s.is_cover ? 1 : 0); }
+    h += `<div style="margin-top:10px;font-size:17px"><b>Covered ${cc == null ? 'n/a' : fmtInt(cc)} times</b> <span class="muted">(recordings by other artists, BMAT other_matches)</span> <span class="src">BMAT</span>`
+      + (sa != null ? ` &nbsp;|&nbsp; <b>${fmtInt(sa)}</b> other versions by the original artist <span class="src">BMAT</span>` : '')
+      + (c.creditsfm_recording_count != null ? ` &nbsp;|&nbsp; <b>${fmtInt(c.creditsfm_recording_count)}</b> recordings on credits.fm <span class="src">credits.fm</span>` : '')
+      + (c.cover_count == null && items.length ? ' <span class="muted small">(counts derived in browser from BMAT items)</span>' : '') + '</div>'; }
   $('songCard').innerHTML = h;
 }
 
@@ -334,6 +346,12 @@ function graphData() {
       const sid = 'rsample:' + i + ':' + sm.title;
       if (!ids.has(sid)) { nodes.push({ id: sid, type: 'sample_recording', label: sm.title, sub: sm.artist, source: src }); ids.add(sid); }
       if (anchor) links.push({ source: anchor, target: sid, label: 'samples' });
+      if (sm.owners && (sm.owners.writers || []).length) {
+        const osrc = Object.assign({ name: 'credits.fm', url: null, verified: true }, sm.owners.source || {}, { detail: 'sampled work owners' + (sm.owners.iswc ? ' (ISWC ' + sm.owners.iswc + ')' : '') });
+        sm.owners.writers.forEach(w => { const id = 'rsw:' + w.name; if (!ids.has(id)) { nodes.push({ id, type: 'sample_writer', label: w.name, sub: 'writer of sampled work' + (w.ipi ? ' IPI ' + w.ipi : ''), source: osrc }); ids.add(id); } links.push({ source: id, target: sid, label: 'wrote' });
+          (w.publishers || []).forEach(p => { const pid = 'rsp:' + p.name; if (!ids.has(pid)) { nodes.push({ id: pid, type: 'sample_publisher', label: p.name, sub: (p.role || 'publisher') + ' of sampled work', source: osrc }); ids.add(pid); } links.push({ source: pid, target: id, label: p.role || 'publishes' }); }); });
+        return;
+      }
       (sm.writers || []).forEach(w => { const id = 'rsw:' + w; if (!ids.has(id)) { nodes.push({ id, type: 'sample_writer', label: w, sub: 'writer of sampled work', source: src }); ids.add(id); } links.push({ source: id, target: sid, label: 'wrote' }); });
       (sm.publishers || []).forEach(p => { const id = 'rsp:' + p; if (!ids.has(id)) { nodes.push({ id, type: 'sample_publisher', label: p, sub: 'publisher of sampled work', source: src }); ids.add(id); } links.push({ source: id, target: sid, label: 'publishes' }); });
     });
@@ -370,6 +388,9 @@ function renderGraph() {
     .force('center', d3.forceCenter(W / 2, H / 2))
     .force('x', d3.forceX(W / 2).strength(0.04)).force('y', d3.forceY(H / 2).strength(0.06))
     .force('collide', d3.forceCollide(d => (TYPE_R[d.type] || 10) + (d.type === 'cover' ? 8 : 30)))
+    .stop();
+  for (let i = 0; i < 300; i++) sim.tick();
+  sim.alpha(0.05).restart()
     .on('tick', () => {
       link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
       linkLbl.attr('x', d => (d.source.x + d.target.x) / 2).attr('y', d => (d.source.y + d.target.y) / 2);
@@ -419,22 +440,33 @@ function renderSankey(el, flow) {
     .attr('text-anchor', d => d.x0 < W / 2 ? 'start' : 'end').attr('fill', '#e8ecf4').attr('font-size', 13).style('pointer-events', 'none')
     .text(d => { const v = d.id === 'gross' ? flow.gross : d.value_in; return `${d.name}: ${fmtUSD(v)} (${fmtPct(v / flow.gross)})`; });
 }
+function ratesUsed(flow) {
+  const seen = new Map();
+  const add = src => { if (!src || src.name !== 'rate table' || !src.detail) return; if (!seen.has(src.detail)) seen.set(src.detail, src); };
+  flow.nodes.forEach(n => add(n.source)); flow.links.forEach(l => add(l.source_tag));
+  return [...seen.values()].map(src => { const m = /^(.*?)[:\s]\s*(-?[\d.]+%)\s*-\s*([\s\S]*)$/.exec(src.detail) || /^([^:]+):\s*([^ ]+)\s*-\s*([\s\S]*)$/.exec(src.detail) || [null, src.detail, '', '']; return { name: m[1], value: m[2], basis: m[3], url: src.url }; });
+}
+function renderRates(el, flow) {
+  const rows = ratesUsed(flow);
+  el.innerHTML = '<h3>Rates used <span class="muted small">(typical rate table, not this song\'s contract)</span></h3><table class="rates"><tr><th>Rate</th><th class="num">Value</th><th>Basis</th><th>Source</th></tr>' +
+    rows.map(r => `<tr><td><b>${esc(r.name)}</b></td><td class="num">${esc(r.value)}</td><td class="small">${esc(r.basis)}</td><td class="small">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, '').slice(0, 48))}</a>` : 'industry estimate'}</td></tr>`).join('') + '</table>';
+}
 function renderTable(el, flow) {
   const max = Math.max(...flow.retained.map(r => r.amount), 1e-9);
   el.innerHTML = '<table><tr><th>#</th><th>Party</th><th>Role</th><th class="num">Keeps</th><th class="num">% of gross</th><th style="width:22%"></th><th>Source</th></tr>' +
-    flow.retained.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r.name)}</b></td><td class="muted">${esc(r.kind)}</td><td class="num">${fmtUSD(r.amount)}</td><td class="num">${fmtPct(r.share)}</td><td><div class="bar" style="width:${Math.max(0.5, 100 * r.amount / max)}%;background:${KIND_COLORS[r.kind] || '#888'}"></div></td><td>${srcTag(r.source)}</td></tr>`).join('') +
+    flow.retained.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r.name)}</b></td><td class="muted">${esc(r.kind)}</td><td class="num">${fmtUSD(r.amount)}</td><td class="num">${fmtPct(r.share)}</td><td><div class="bar" style="width:${Math.max(0.5, 100 * r.amount / max)}%;background:${KIND_COLORS[r.kind] || '#888'}"></div></td><td><span class="small">${esc((r.source || {}).name || 'n/a')}</span> ${srcTag(r.source)}</td></tr>`).join('') +
     `<tr><td></td><td><b>Total</b></td><td></td><td class="num"><b>${fmtUSD(flow.retained.reduce((a, r) => a + r.amount, 0))}</b></td><td class="num">100%</td><td></td><td></td></tr></table>`;
 }
 function renderAll() {
   if (!S.song || !S.rates || S.song.status !== 'matched') return;
   try {
     const fa = computeFlow(S.song, S.rates, null, S.streams, S.research);
-    renderSankey($('sankeyA'), fa); renderTable($('tableA'), fa);
+    renderSankey($('sankeyA'), fa); renderTable($('tableA'), fa); renderRates($('ratesA'), fa);
     if (S.country) {
       const fb = computeFlow(S.song, S.rates, S.country, S.streams, S.research);
       const notIn = !S.rates.countries[S.country];
       $('sankeyBTitle').textContent = `Money line - ${S.countryLabel}${notIn ? ' (not yet in rate table - using default rates)' : ''}`;
-      renderSankey($('sankeyB'), fb); renderTable($('tableB'), fb); renderChain(fb);
+      renderSankey($('sankeyB'), fb); renderTable($('tableB'), fb); renderRates($('ratesB'), fb); renderChain(fb);
     }
   } catch (e) { console.error(e); showError($('status'), { error: 'money_model', message: e.message }); }
 }
@@ -517,6 +549,16 @@ addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { i
     });
   } catch (e) { $('demos').innerHTML = '<span class="muted small">(demos unavailable)</span>'; }
   renderFooter();
+  const q = new URLSearchParams(location.search);
+  if (q.get('song')) {
+    await loadDemo(q.get('song'));
+    if (q.get('view') === 'map') {
+      const t = document.querySelector('.tab[data-tab="B"]');
+      const cc = (q.get('country') || '').toUpperCase();
+      if (cc && S.rates) { const c = (S.rates.countries || {})[cc]; S.country = c ? cc : '__DEFAULT__'; S.countryLabel = c ? c.name : cc; }
+      if (t) t.click();
+    } else if (q.get('country') && S.rates) { const cc = q.get('country').toUpperCase(), c = (S.rates.countries || {})[cc]; S.country = c ? cc : '__DEFAULT__'; S.countryLabel = c ? c.name : cc; renderAll(); }
+  }
 })();
 </script>
 </body>
