@@ -1,0 +1,602 @@
+{
+ "song_id": "yt_otCpCn0l4Wo",
+ "input": {
+  "kind": "youtube",
+  "label": "YouTube otCpCn0l4Wo",
+  "youtube_id": "otCpCn0l4Wo"
+ },
+ "status": "matched",
+ "message": null,
+ "bmat": {
+  "request_id": "9825cb6a64c8",
+  "confidence": 87.0,
+  "start": 10,
+  "end": 50,
+  "preset": "hendu",
+  "matches_in_clip": 1,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 9825cb6a64c8",
+   "verified": true
+  }
+ },
+ "is_cover": false,
+ "cover_note": null,
+ "work": {
+  "title": "U CAN'T TOUCH THIS",
+  "iswc": "T-070194256-4",
+  "mlc_url": "https://portal.themlc.com/catalog/work/U00683",
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  }
+ },
+ "recording": {
+  "title": "U Can't Touch This",
+  "artist": "MC Hammer",
+  "isrc": "USCA29000294",
+  "release_date": "1990-01-01",
+  "spotify_popularity": 74,
+  "vericast_popularity": 2730,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "top_recording (most representative recording of the work)",
+   "verified": true
+  }
+ },
+ "closest": {
+  "title": "U Can't Touch This",
+  "artist": "MC Hammer",
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "closest_recording (what your audio sounds most like)",
+   "verified": true
+  }
+ },
+ "master_artist": "MC Hammer",
+ "writers": [
+  {
+   "name": "MC HAMMER",
+   "ipi": "00048188555",
+   "role": "Composer",
+   "publishers": [],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.2,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "RICK JAMES",
+   "ipi": null,
+   "role": "Composer",
+   "publishers": [],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.2,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "JAMES A. JOHNSON",
+   "ipi": "00125629673",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "JOBETE MUSIC CO INC",
+     "ipi": "00015357991",
+     "role": "OriginalPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.2,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "STANLEY KIRK BURRELL",
+   "ipi": null,
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "BUST IT PUB",
+     "ipi": "00217842369",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "BMG PLATINUM SONGS",
+     "ipi": "00595808890",
+     "role": "RightsAdministrator"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.2,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "ALONZO MILLER",
+   "ipi": "00050690493",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "STONE DIAMOND MUSIC CORP",
+     "ipi": "00218351681",
+     "role": "OriginalPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.2,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  }
+ ],
+ "publishers": [
+  {
+   "name": "JOBETE MUSIC CO INC",
+   "ipi": "00015357991",
+   "role": "OriginalPublisher",
+   "writers": [
+    "JAMES A. JOHNSON"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "BUST IT PUB",
+   "ipi": "00217842369",
+   "role": "OriginalPublisher",
+   "writers": [
+    "STANLEY KIRK BURRELL"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "BMG PLATINUM SONGS",
+   "ipi": "00595808890",
+   "role": "RightsAdministrator",
+   "writers": [
+    "STANLEY KIRK BURRELL"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "STONE DIAMOND MUSIC CORP",
+   "ipi": "00218351681",
+   "role": "OriginalPublisher",
+   "writers": [
+    "ALONZO MILLER"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  }
+ ],
+ "covers": {
+  "bmat_count": 5,
+  "cover_count": 4,
+  "same_artist_count": 1,
+  "original_artist": "MC Hammer",
+  "items": [
+   {
+    "title": "U Can't Touch This",
+    "artist": "MC Hammer",
+    "confidence": 87.0,
+    "hits": 6,
+    "same_artist": true
+   },
+   {
+    "title": "U Can't Touch This",
+    "artist": "Rick James, Alonzo H Miller, M C Hammer",
+    "confidence": 82.0,
+    "hits": 7,
+    "same_artist": false
+   },
+   {
+    "title": "U Can't Touch This",
+    "artist": "You Can'T Touch This",
+    "confidence": 65.0,
+    "hits": 3,
+    "same_artist": false
+   },
+   {
+    "title": "U Can't Touch This",
+    "artist": "Fresh Beat Mcs",
+    "confidence": 63.0,
+    "hits": 1,
+    "same_artist": false
+   },
+   {
+    "title": "You Can\"T Touch This",
+    "artist": "DJ Duke",
+    "confidence": 38.0,
+    "hits": 1,
+    "same_artist": false
+   }
+  ],
+  "creditsfm_recording_count": 181,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+   "verified": true
+  }
+ },
+ "samples": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "work",
+    "type": "work",
+    "label": "U CAN'T TOUCH THIS",
+    "sub": "ISWC T-070194256-4",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "recording",
+    "type": "recording",
+    "label": "U Can't Touch This",
+    "sub": "ISRC USCA29000294 - original / best-known recording",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "artist:MC Hammer",
+    "type": "artist",
+    "label": "MC Hammer",
+    "sub": "recording artist",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "label",
+    "type": "label",
+    "label": "Record label: unknown",
+    "sub": "not in BMAT or credits.fm - use Research",
+    "source": {
+     "name": "credits.fm",
+     "url": null,
+     "detail": "credits.fm has no label data",
+     "verified": false
+    }
+   },
+   {
+    "id": "writer:MC HAMMER",
+    "type": "writer",
+    "label": "MC HAMMER",
+    "sub": "IPI 00048188555 - 20.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:RICK JAMES",
+    "type": "writer",
+    "label": "RICK JAMES",
+    "sub": "IPI n/a - 20.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:JAMES A. JOHNSON",
+    "type": "writer",
+    "label": "JAMES A. JOHNSON",
+    "sub": "IPI 00125629673 - 20.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:jobetemusiccoinc:OriginalPublisher",
+    "type": "publisher",
+    "label": "JOBETE MUSIC CO INC",
+    "sub": "OriginalPublisher - IPI 00015357991",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:STANLEY KIRK BURRELL",
+    "type": "writer",
+    "label": "STANLEY KIRK BURRELL",
+    "sub": "IPI n/a - 20.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:bustitpub:OriginalPublisher",
+    "type": "publisher",
+    "label": "BUST IT PUB",
+    "sub": "OriginalPublisher - IPI 00217842369",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:bmgplatinumsongs:RightsAdministrator",
+    "type": "administrator",
+    "label": "BMG PLATINUM SONGS",
+    "sub": "RightsAdministrator - IPI 00595808890",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:ALONZO MILLER",
+    "type": "writer",
+    "label": "ALONZO MILLER",
+    "sub": "IPI 00050690493 - 20.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:stonediamondmusiccorp:OriginalPublisher",
+    "type": "publisher",
+    "label": "STONE DIAMOND MUSIC CORP",
+    "sub": "OriginalPublisher - IPI 00218351681",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:0",
+    "type": "cover",
+    "label": "Rick James, Alonzo H Miller, M C Hammer",
+    "sub": "\"U Can't Touch This\" - conf 82.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:1",
+    "type": "cover",
+    "label": "You Can'T Touch This",
+    "sub": "\"U Can't Touch This\" - conf 65.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:2",
+    "type": "cover",
+    "label": "Fresh Beat Mcs",
+    "sub": "\"U Can't Touch This\" - conf 63.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:3",
+    "type": "cover",
+    "label": "DJ Duke",
+    "sub": "\"You Can\"T Touch This\" - conf 38.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "same_artist_versions",
+    "type": "covers_more",
+    "label": "1 other version by MC Hammer",
+    "sub": "remasters / live / mixes - not covers (BMAT other_matches)",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   }
+  ],
+  "links": [
+   {
+    "source": "artist:MC Hammer",
+    "target": "recording",
+    "label": "performs"
+   },
+   {
+    "source": "recording",
+    "target": "work",
+    "label": "recording of"
+   },
+   {
+    "source": "label",
+    "target": "recording",
+    "label": "owns master (?)"
+   },
+   {
+    "source": "writer:MC HAMMER",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:RICK JAMES",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:JAMES A. JOHNSON",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:JAMES A. JOHNSON",
+    "target": "pub:jobetemusiccoinc:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "writer:STANLEY KIRK BURRELL",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:STANLEY KIRK BURRELL",
+    "target": "pub:bustitpub:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:bustitpub:OriginalPublisher",
+    "target": "pub:bmgplatinumsongs:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "writer:ALONZO MILLER",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:ALONZO MILLER",
+    "target": "pub:stonediamondmusiccorp:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "cover:0",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "cover:1",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "cover:2",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "cover:3",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "same_artist_versions",
+    "target": "work",
+    "label": "versions of"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 9825cb6a64c8",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-070194256-4",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/USCA29000294",
+   "detail": "recording credits",
+   "verified": true
+  }
+ ],
+ "relationships_checked": {
+  "count": 0,
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/USCA29000294/relationships",
+   "detail": null,
+   "verified": true
+  }
+ }
+}

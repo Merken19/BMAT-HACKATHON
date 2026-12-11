@@ -1,0 +1,262 @@
+{
+ "key": "GET /v1/isrc/USCA29000294",
+ "data": {
+  "credits_id": "688cd06c-fd0c-5078-8bb3-bf4114530093",
+  "isrc": "USCA29000294",
+  "recording_title": "U Can’t Touch This",
+  "song_title": "U Can’t Touch This",
+  "artist_names": [
+   "MC Hammer"
+  ],
+  "recording_artists": [
+   {
+    "name": "MC Hammer",
+    "mbid": "cba94150-9113-4017-acc2-a8cc0313a084",
+    "isnis": [
+     "0000000107963991"
+    ],
+    "ipis": [
+     "00215959253"
+    ]
+   }
+  ],
+  "iswc": "T-070194256-4",
+  "release_date": "1990-01-01",
+  "match_status": "matched",
+  "songwriters": [],
+  "performers": [
+   {
+    "name": "Felton C. Pilate II",
+    "mbid": "b40d32ff-99c0-44d5-8ef2-08643c7f20e7",
+    "role": "producer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "James Earley",
+    "mbid": "24cda832-a520-4706-9942-338f9065744e",
+    "role": "producer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "MC Hammer",
+    "mbid": "cba94150-9113-4017-acc2-a8cc0313a084",
+    "role": "producer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Felton C. Pilate II",
+    "mbid": "b40d32ff-99c0-44d5-8ef2-08643c7f20e7",
+    "role": "mixing engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "mb"
+    ],
+    "verified": false
+   },
+   {
+    "name": "James Earley",
+    "mbid": "24cda832-a520-4706-9942-338f9065744e",
+    "role": "mixing engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "mb"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Louis K. Burrell",
+    "mbid": "63cd7dcb-c683-4521-9e1f-fb8384200ca8",
+    "role": "producer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "MC Hammer",
+    "mbid": "cba94150-9113-4017-acc2-a8cc0313a084",
+    "role": "mixing engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "mb"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Paul du Gré",
+    "mbid": "ed960b43-04ea-4438-baed-a361bc6bc5dd",
+    "role": "mastering engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Scott Folks",
+    "mbid": "df17f346-b171-45fa-92ca-010e3cf6df97",
+    "role": "producer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Special Generation",
+    "mbid": "",
+    "role": "vocals",
+    "attributes": [
+     "vocals"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   }
+  ],
+  "platforms": [],
+  "mlc_song_code": "U00683",
+  "mlc_portal_url": "https://portal.themlc.com/catalog/work/U00683",
+  "sources": [
+   "credits_db",
+   "musicbrainz"
+  ],
+  "updated_at": "2026-11-19T16:40:02.827+00:00",
+  "upcs": [
+   "00199957762595",
+   "00600753904848",
+   "00602435195018",
+   "00602448711069",
+   "00602458332094",
+   "00602458438321",
+   "00602475477716",
+   "00602507117863",
+   "00602507327385",
+   "00602507346379",
+   "00602507413996",
+   "0077779285723",
+   "0077779285747",
+   "0077779620821",
+   "0081227570729",
+   "0094631165023",
+   "0094633482920",
+   "0094637371626",
+   "011301102126",
+   "050086064274"
+  ],
+  "codes": {
+   "isrc": "USCA29000294",
+   "iswc": {
+    "code": "T-070194256-4",
+    "organizations": [
+     "MLC"
+    ],
+    "verified": false
+   },
+   "mlc_song_code": {
+    "code": "U00683",
+    "organizations": [],
+    "verified": false
+   },
+   "upcs": [
+    "00199957762595",
+    "00600753904848",
+    "00602435195018",
+    "00602448711069",
+    "00602458332094",
+    "00602458438321",
+    "00602475477716",
+    "00602507117863",
+    "00602507327385",
+    "00602507346379",
+    "00602507413996",
+    "0077779285723",
+    "0077779285747",
+    "0077779620821",
+    "0081227570729",
+    "0094631165023",
+    "0094633482920",
+    "0094637371626",
+    "011301102126",
+    "050086064274"
+   ]
+  },
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "free",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "cover_art_url",
+     "hint": "Artwork URLs are retained only for internal provenance and are not emitted in the public CC-BY API.",
+     "value_example": "\"https://coverartarchive.org/release/<mbid>/front-500.jpg\"",
+     "risk_level": "low",
+     "contribution_type": "fill_null"
+    },
+    {
+     "field": "songwriters",
+     "hint": "Songwriter credits with name, IPI, role (Composer/Author/Arranger), and share %. From MLC, CISAC, or the publisher.",
+     "value_example": "[{\"name\":\"Abel Tesfaye\",\"ipi\":\"00574836298\",\"role\":\"Composer\",\"sharePercentage\":\"50\"}]",
+     "risk_level": "high",
+     "contribution_type": "fill_null"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "isrc",
+       "id": "USCA29000294",
+       "field": "cover_art_url",
+       "value": null,
+       "type": "fill_null"
+      },
+      {
+       "target": "isrc",
+       "id": "USCA29000294",
+       "field": "songwriters",
+       "value": null,
+       "type": "fill_null"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}

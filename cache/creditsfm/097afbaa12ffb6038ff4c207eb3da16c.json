@@ -1,0 +1,444 @@
+{
+ "key": "GET /v1/search?q=under+pressure+queen+%26+david+bowie",
+ "data": {
+  "artists": {
+   "items": [
+    {
+     "credits_id": "5e4c0afa-a7d7-5ebe-939e-1eb2f6b3c215",
+     "isni": "0000000115253922",
+     "name": "Under Byen",
+     "entity_type": "group",
+     "isrc_count": 10,
+     "source": "notes"
+    },
+    {
+     "credits_id": "b152e0c5-c991-5890-83c4-c6a9a8603e0d",
+     "isni": "0000000083740768",
+     "name": "Marie Under",
+     "entity_type": "person",
+     "isrc_count": 0,
+     "source": "notes"
+    },
+    {
+     "credits_id": "d95f9e80-d0f6-5bbc-b4a2-416bb7341332",
+     "isni": "0000000121817368",
+     "name": "Six Feet Under",
+     "entity_type": "group",
+     "isrc_count": 172,
+     "source": "notes"
+    },
+    {
+     "credits_id": "4b80ed42-99de-57e4-b8a8-d6e91e1283f2",
+     "isni": "0000000096739985",
+     "name": "Under Neath What",
+     "entity_type": "group",
+     "isrc_count": 0,
+     "source": "notes"
+    },
+    {
+     "credits_id": "70a53ec3-98e7-5f59-8be6-f35c90b4b897",
+     "isni": "0000000508923958",
+     "name": "Under the Reefs Orchestra",
+     "entity_type": "group",
+     "isrc_count": 0,
+     "source": "notes"
+    }
+   ],
+   "pagination": {
+    "total": 5,
+    "limit": 8,
+    "offset": 0,
+    "count": 5,
+    "has_more": false
+   }
+  },
+  "songs": {
+   "items": [
+    {
+     "credits_id": "eaaae8b4-2cba-5fd1-bb10-5030f55a9570",
+     "iswc": "T-010475727-8",
+     "title": "PERCY'S PRESSURE",
+     "isrc_count": 68,
+     "source": "notes"
+    },
+    {
+     "credits_id": "e7af8dd8-a9c7-57bf-995a-c873f2560ecc",
+     "iswc": "T-060826083-8",
+     "title": "UNDER PRESSURE",
+     "isrc_count": 24,
+     "source": "notes"
+    },
+    {
+     "credits_id": "3269f439-79a4-50e8-b36d-3cea4eacc2c6",
+     "iswc": "T3096277582",
+     "title": "UNDER PRESSURE",
+     "isrc_count": 22,
+     "source": "notes"
+    },
+    {
+     "credits_id": "10bc21f5-9f2d-57f0-910a-0aeb9d34ccae",
+     "iswc": "T3109056197",
+     "title": "UNDER PRESSURE",
+     "isrc_count": 18,
+     "source": "notes"
+    },
+    {
+     "credits_id": "1f32d2a8-1fa9-5b15-8ed7-c1e2d1cedbd1",
+     "iswc": "T7021472197",
+     "title": "UNDER PRESSURE",
+     "isrc_count": 14,
+     "source": "notes"
+    },
+    {
+     "credits_id": "d09d3ffe-819f-5ce4-9973-5d7b4ddf0288",
+     "iswc": "T3299039791",
+     "title": "UNDER PRESSURE",
+     "isrc_count": 7,
+     "source": "notes"
+    },
+    {
+     "credits_id": "9a8b0de9-7a5a-5853-ac85-238939d7b756",
+     "iswc": "T-302975693-8",
+     "title": "UNDER PRESSURE",
+     "isrc_count": 4,
+     "source": "notes"
+    }
+   ],
+   "pagination": {
+    "total": 7,
+    "limit": 8,
+    "offset": 0,
+    "count": 7,
+    "has_more": false
+   }
+  },
+  "recordings": {
+   "items": [
+    {
+     "credits_id": "6aa80ae6-9431-53ab-9c66-6fa08dc07c39",
+     "isrc": "GBCEG9400046",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen",
+      "David Bowie"
+     ],
+     "cover_art_url": null,
+     "source": "notes",
+     "sources": [
+      "notes"
+     ]
+    },
+    {
+     "credits_id": "9928aeb2-0c95-5aae-94a5-568eec84baf6",
+     "isrc": "GBUM71029622",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen",
+      "David Bowie"
+     ],
+     "cover_art_url": null,
+     "source": "notes",
+     "sources": [
+      "notes"
+     ]
+    },
+    {
+     "credits_id": "cf826b81-cb41-5724-a14a-7287446c071f",
+     "isrc": "GBCEG8100001",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen",
+      "David Bowie"
+     ],
+     "cover_art_url": null,
+     "source": "notes",
+     "sources": [
+      "notes"
+     ]
+    },
+    {
+     "credits_id": "84135558-ebd9-503c-863a-9247b361b9fa",
+     "isrc": "GBUM71404523",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen",
+      "David Bowie"
+     ],
+     "cover_art_url": null,
+     "source": "notes",
+     "sources": [
+      "notes"
+     ]
+    },
+    {
+     "credits_id": "3956aa71-0446-5c33-bf1d-7aaa4d05869d",
+     "isrc": "CBCEG8100001",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen",
+      "David Bowie"
+     ],
+     "cover_art_url": null,
+     "source": "notes",
+     "sources": [
+      "notes"
+     ]
+    },
+    {
+     "credits_id": "6d6e2fd0-63d6-503c-b73a-10dd5e59117e",
+     "isrc": "GBCEG0100041",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen",
+      "David Bowie"
+     ],
+     "cover_art_url": null,
+     "source": "notes",
+     "sources": [
+      "notes"
+     ]
+    },
+    {
+     "credits_id": "daaed627-05a1-51c7-8f26-a972e20fc051",
+     "isrc": "GBCEE0900136",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen",
+      "David Bowie"
+     ],
+     "cover_art_url": null,
+     "source": "notes",
+     "sources": [
+      "notes"
+     ]
+    },
+    {
+     "credits_id": "1216226d-5dd7-51e0-b7cc-4b4ad9eb11d7",
+     "isrc": "GBCEE8600023",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen"
+     ],
+     "cover_art_url": null,
+     "source": "notes",
+     "sources": [
+      "notes"
+     ]
+    }
+   ],
+   "pagination": {
+    "total": null,
+    "limit": 8,
+    "offset": 0,
+    "count": 8,
+    "has_more": true
+   }
+  },
+  "releases": {
+   "items": [
+    {
+     "credits_id": "0d455653-f962-5ed4-85c3-b89e2b033405",
+     "upc": "724388803328",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen",
+      "David Bowie"
+     ],
+     "isrc_count": 13,
+     "cover_art_url": null,
+     "source": "notes"
+    },
+    {
+     "credits_id": "28491e3f-631d-5b03-be82-729cb458b14b",
+     "upc": "5099920305833",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen",
+      "David Bowie"
+     ],
+     "isrc_count": 12,
+     "cover_art_url": null,
+     "source": "notes"
+    },
+    {
+     "credits_id": "a7dcbca3-fe79-5cc7-b076-14c5a2a1d320",
+     "upc": "724388803373",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen",
+      "David Bowie"
+     ],
+     "isrc_count": 7,
+     "cover_art_url": null,
+     "source": "notes"
+    },
+    {
+     "credits_id": "d4ee8dc6-fd46-5732-b959-6fb5a57a18b6",
+     "upc": "724388812221",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen",
+      "David Bowie"
+     ],
+     "isrc_count": 3,
+     "cover_art_url": null,
+     "source": "notes"
+    },
+    {
+     "credits_id": "7f89f23f-b288-5fd2-8d8c-32b38fa020b5",
+     "upc": "724388803304",
+     "title": "Under Pressure",
+     "artist_names": [
+      "Queen",
+      "David Bowie"
+     ],
+     "isrc_count": 0,
+     "cover_art_url": null,
+     "source": "notes"
+    }
+   ],
+   "pagination": {
+    "total": 5,
+    "limit": 8,
+    "offset": 0,
+    "count": 5,
+    "has_more": false
+   }
+  },
+  "musicians": {
+   "items": [
+    {
+     "type": "songwriter",
+     "credits_id": "c8140e92-2ecb-5235-97d1-838a23cec231",
+     "ipi": "00554643538",
+     "name": "UNDER SERIOUS PRESSURE RECORDS",
+     "isrc_count": 0,
+     "other_ipis": [],
+     "source": "notes"
+    },
+    {
+     "type": "songwriter",
+     "credits_id": "52828e86-4ef6-5ed1-b10e-e27c3d43559a",
+     "ipi": "00077406269",
+     "name": "FREDDIE MERCURY",
+     "isrc_count": 711,
+     "other_ipis": [],
+     "source": null
+    },
+    {
+     "type": "songwriter",
+     "credits_id": "6ba8ebc8-35f4-5c10-96ed-48dd92dc016d",
+     "ipi": "00087029069",
+     "name": "John Deacon",
+     "isrc_count": 219,
+     "other_ipis": [],
+     "source": null
+    },
+    {
+     "type": "songwriter",
+     "credits_id": "4a387ddd-a7a9-55ab-8d28-e1f690737360",
+     "ipi": "00003960406",
+     "name": "DAVID BOWIE",
+     "isrc_count": 31,
+     "other_ipis": [],
+     "source": null
+    },
+    {
+     "type": "musician",
+     "credits_id": "89bc0358-bb31-57df-97c2-f70de7ef999c",
+     "mbid": "62c08bb3-1a57-4a34-9acb-0e2d4f110682",
+     "name": "Under Pressure",
+     "type_label": "Group",
+     "begin_year": null,
+     "end_year": null,
+     "groups": [],
+     "song_count": 2,
+     "image_url": null,
+     "other_ipis": []
+    },
+    {
+     "type": "musician",
+     "credits_id": "0ac1f534-3dd3-517a-aa47-a59539846689",
+     "mbid": "80771cb3-ba04-4242-b52f-25bc6366502b",
+     "name": "Under Pressure",
+     "type_label": "Group",
+     "begin_year": null,
+     "end_year": null,
+     "groups": [],
+     "song_count": 1,
+     "image_url": null,
+     "other_ipis": []
+    },
+    {
+     "type": "musician",
+     "credits_id": "69e268f9-69f0-57a3-8f1b-ec7f2400ca38",
+     "mbid": "0e0eba7f-36a5-4ae4-857d-8f89ef1f56bb",
+     "name": "Under Pressure",
+     "type_label": "Group",
+     "begin_year": null,
+     "end_year": null,
+     "groups": [],
+     "song_count": 0,
+     "image_url": null,
+     "other_ipis": []
+    },
+    {
+     "type": "musician",
+     "credits_id": "e372b5a5-1895-5972-95a2-0ce426c15401",
+     "mbid": "be175358-0bc1-4291-b7ef-b4c46296ed88",
+     "name": "Grace Under Pressure",
+     "type_label": "Group",
+     "begin_year": null,
+     "end_year": null,
+     "groups": [],
+     "song_count": 1,
+     "image_url": null,
+     "other_ipis": []
+    },
+    {
+     "type": "musician",
+     "credits_id": "fda1cba1-e1a9-574d-9bcb-0967afddf6ef",
+     "mbid": "5a5e12de-b54d-44d2-92c0-c72f88a28dd8",
+     "name": "Grace Under Pressure",
+     "type_label": "Group",
+     "begin_year": 2011,
+     "end_year": null,
+     "groups": [],
+     "song_count": 1,
+     "image_url": null,
+     "other_ipis": []
+    },
+    {
+     "type": "musician",
+     "credits_id": "dc6b94f9-4da7-582e-8c4e-b70b85777761",
+     "mbid": "18ceef71-e1f6-4942-a605-218027984356",
+     "name": "Lovers Under Pressure",
+     "type_label": "Group",
+     "begin_year": null,
+     "end_year": null,
+     "groups": [],
+     "song_count": 0,
+     "image_url": null,
+     "other_ipis": []
+    }
+   ],
+   "pagination": {
+    "total": 6,
+    "limit": 8,
+    "offset": 0,
+    "count": 6,
+    "has_more": false
+   }
+  },
+  "publishers": {
+   "items": [],
+   "pagination": {
+    "total": 4,
+    "limit": 8,
+    "offset": 0,
+    "count": 4,
+    "has_more": false
+   }
+  }
+ }
+}

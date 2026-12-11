@@ -1,0 +1,212 @@
+{
+ "key": "GET /v1/isrc/USCA29001716",
+ "data": {
+  "credits_id": "735680d1-f0bf-559d-9f0d-84eb90a7e7d6",
+  "isrc": "USCA29001716",
+  "recording_title": "Ice Ice Baby",
+  "song_title": "Ice Ice Baby",
+  "artist_names": [
+   "Vanilla Ice"
+  ],
+  "recording_artists": [
+   {
+    "name": "Vanilla Ice",
+    "mbid": "2d5583be-aafd-41ec-addd-df85913855ef",
+    "isnis": [
+     "0000000079814197"
+    ],
+    "ipis": [
+     "00228718453"
+    ]
+   }
+  ],
+  "iswc": "T-900245079-5",
+  "release_date": "1990-01-01",
+  "match_status": "matched",
+  "songwriters": [],
+  "performers": [
+   {
+    "name": "Vanilla Ice",
+    "mbid": "2d5583be-aafd-41ec-addd-df85913855ef",
+    "role": "producer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Brian May",
+    "mbid": "6d24f102-5c43-453a-8664-4ee092f441cf",
+    "role": "arranger",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Freddie Mercury",
+    "mbid": "022589ac-7177-460d-a178-9976cf70e29f",
+    "role": "arranger",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Robert Van Winkle",
+    "mbid": "2d5583be-aafd-41ec-addd-df85913855ef",
+    "role": "arranger",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Roger Taylor",
+    "mbid": "558302b1-07ae-4be1-9edb-2a2b1f036313",
+    "role": "arranger",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Vanilla Ice",
+    "mbid": "2d5583be-aafd-41ec-addd-df85913855ef",
+    "role": "vocals",
+    "attributes": [
+     "vocals"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "mb"
+    ],
+    "verified": false
+   }
+  ],
+  "platforms": [],
+  "mlc_song_code": "M98358",
+  "mlc_portal_url": "https://portal.themlc.com/catalog/work/M98358",
+  "sources": [
+   "credits_db",
+   "musicbrainz"
+  ],
+  "updated_at": "2026-11-19T20:39:07.615+00:00",
+  "upcs": [
+   "0035627494741",
+   "0035627495724",
+   "00602435011639",
+   "00602435195018",
+   "00602448711069",
+   "00602458332094",
+   "00602508930584",
+   "0077779532520",
+   "0077779620821",
+   "011301102126",
+   "019011401928",
+   "042284077026",
+   "042284077040",
+   "044006964423",
+   "0600753126417",
+   "0600753248928",
+   "0600753331750",
+   "886977216329"
+  ],
+  "codes": {
+   "isrc": "USCA29001716",
+   "iswc": {
+    "code": "T-900245079-5",
+    "organizations": [
+     "MLC"
+    ],
+    "verified": false
+   },
+   "mlc_song_code": {
+    "code": "M98358",
+    "organizations": [],
+    "verified": false
+   },
+   "upcs": [
+    "0035627494741",
+    "0035627495724",
+    "00602435011639",
+    "00602435195018",
+    "00602448711069",
+    "00602458332094",
+    "00602508930584",
+    "0077779532520",
+    "0077779620821",
+    "011301102126",
+    "019011401928",
+    "042284077026",
+    "042284077040",
+    "044006964423",
+    "0600753126417",
+    "0600753248928",
+    "0600753331750",
+    "886977216329"
+   ]
+  },
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "free",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "cover_art_url",
+     "hint": "Artwork URLs are retained only for internal provenance and are not emitted in the public CC-BY API.",
+     "value_example": "\"https://coverartarchive.org/release/<mbid>/front-500.jpg\"",
+     "risk_level": "low",
+     "contribution_type": "fill_null"
+    },
+    {
+     "field": "songwriters",
+     "hint": "Songwriter credits with name, IPI, role (Composer/Author/Arranger), and share %. From MLC, CISAC, or the publisher.",
+     "value_example": "[{\"name\":\"Abel Tesfaye\",\"ipi\":\"00574836298\",\"role\":\"Composer\",\"sharePercentage\":\"50\"}]",
+     "risk_level": "high",
+     "contribution_type": "fill_null"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "isrc",
+       "id": "USCA29001716",
+       "field": "cover_art_url",
+       "value": null,
+       "type": "fill_null"
+      },
+      {
+       "target": "isrc",
+       "id": "USCA29001716",
+       "field": "songwriters",
+       "value": null,
+       "type": "fill_null"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}

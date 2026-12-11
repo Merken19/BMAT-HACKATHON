@@ -1,0 +1,335 @@
+{
+ "key": "research|claude-opus-5-5|yt_rog8ou-ZepE",
+ "data": {
+  "song_id": "yt_rog8ou-ZepE",
+  "model": "claude-opus-5-5",
+  "summary": "The best-documented Spotify version of 'Ice Ice Baby' by Vanilla Ice has about 437.5M streams on Kworb; the 'Radio Edit' has about 25.3M. The master now carries ℗ 1990 Capitol Records, LLC. It was first released by SBK in the US and on EMI and Ultrax in Europe and the UK. The song samples Queen and David Bowie's 'Under Pressure', and they got songwriting credits after a private settlement. I found no published percentage splits and no sourced current publishing deals, so those fields are left empty.",
+  "global_streams": {
+   "value": 437467882,
+   "platform": "Spotify (via Kworb)",
+   "as_of": "2026-11-27",
+   "url": "https://kworb.net/spotify/artist/7GXXMm3DB1VswVcuGyInUd_songs.html",
+   "note": "This is the top 'Ice Ice Baby' track by Vanilla Ice on Kworb's songs page, which shows 'Last updated 2026/11/27'. Kworb does not say which release this track is on. The 'Ice Ice Baby - Radio Edit' (likely the ISRC given) has 25,305,315 streams, and a second 'Ice Ice Baby' track has 146,547,372. A Spotify page that was not dated showed about 439.05M for the top track.",
+   "verified": true
+  },
+  "label": {
+   "name": "Capitol Records, LLC (Universal Music Group); originally SBK Records / EMI",
+   "url": "https://open.spotify.com/album/1LHacvoBTd7o2d7wwQ9EZD",
+   "note": "The To The Extreme album on Spotify shows '℗ 1990 Capitol Records, LLC', and Apple Music and Qobuz show the same. The 1990 single came out on SBK Records in the US and on EMI Records in the UK, with Ultrax/Ultra Records logos on European pressings (Wikipedia, Discogs).",
+   "verified": true
+  },
+  "artist_royalty": null,
+  "writer_shares": [],
+  "publisher_deals": [],
+  "writer_societies": [
+   {
+    "writer": "Robert Matthew Van Winkle (Vanilla Ice)",
+    "society": "BMI",
+    "url": "https://www.letras.com/crazy-frogs/1547997/",
+    "verified": true
+   },
+   {
+    "writer": "Floyd Brown (Earthquake)",
+    "society": "BMI",
+    "url": "https://www.letras.com/crazy-frogs/1547997/",
+    "verified": true
+   },
+   {
+    "writer": "Mario La Vell Johnson (Emcee Smooth)",
+    "society": "BMI",
+    "url": "https://www.letras.com/crazy-frogs/1547997/",
+    "verified": true
+   },
+   {
+    "writer": "Freddie Mercury (Frederick Bulsara)",
+    "society": "PRS",
+    "url": "https://www.letras.com/crazy-frogs/1547997/",
+    "verified": true
+   },
+   {
+    "writer": "Brian Harold May",
+    "society": "PRS",
+    "url": "https://www.letras.com/crazy-frogs/1547997/",
+    "verified": true
+   },
+   {
+    "writer": "Roger Meddows Taylor",
+    "society": "PRS",
+    "url": "https://www.letras.com/crazy-frogs/1547997/",
+    "verified": true
+   },
+   {
+    "writer": "John Richard Deacon",
+    "society": "PRS",
+    "url": "https://www.letras.com/crazy-frogs/1547997/",
+    "verified": true
+   },
+   {
+    "writer": "David Bowie (David Robert Jones)",
+    "society": "PRS",
+    "url": "https://www.letras.com/crazy-frogs/1547997/",
+    "verified": true
+   }
+  ],
+  "samples": [
+   {
+    "title": "Under Pressure",
+    "artist": "Queen & David Bowie",
+    "writers": [
+     "Freddie Mercury",
+     "Brian May",
+     "Roger Taylor",
+     "John Deacon",
+     "David Bowie"
+    ],
+    "publishers": [],
+    "url": "https://en.wikipedia.org/wiki/Under_Pressure",
+    "note": "The track samples the 'Under Pressure' bassline. Queen and Bowie got songwriting credits through a private settlement, and American Songwriter reports a $4M payment. Vanilla Ice has said he bought the rights to 'Under Pressure' (Exclaim!), but no other source confirms this. I could not source the current publishers of 'Under Pressure', so that field is empty.",
+    "verified": true,
+    "owners": null
+   }
+  ],
+  "corrections": [
+   {
+    "field": "label",
+    "old": "unknown",
+    "new": "Capitol Records, LLC (originally SBK Records in the US and EMI Records in the UK)",
+    "why": "Streaming DSPs show '℗ 1990 Capitol Records, LLC' on the To The Extreme album, which contains the original recording. The 1990 single came out on SBK/EMI.",
+    "url": "https://open.spotify.com/album/1LHacvoBTd7o2d7wwQ9EZD",
+    "verified": true
+   },
+   {
+    "field": "writer name (Mario Johnson)",
+    "old": "MARIO JOHNSON",
+    "new": "Mario La Vell Johnson (aka Emcee Smooth / M. Smooth)",
+    "why": "Letras and Shazam list his full name and alias, and the album liner notes credit him as M. Smooth.",
+    "url": "https://www.letras.com/crazy-frogs/1547997/",
+    "verified": true
+   },
+   {
+    "field": "writer name (Floyd Brown)",
+    "old": "FLOYD BROWN",
+    "new": "Floyd Brown (aka Earthquake)",
+    "why": "The original single label credits 'Vanilla Ice and Earthquake', which is Floyd Brown's alias.",
+    "url": "https://www.songfacts.com/facts/vanilla-ice/ice-ice-baby",
+    "verified": true
+   }
+  ],
+  "sources": [
+   {
+    "title": "Kworb - Vanilla Ice Spotify Top Songs",
+    "url": "https://kworb.net/spotify/artist/7GXXMm3DB1VswVcuGyInUd_songs.html"
+   },
+   {
+    "title": "Spotify - To The Extreme",
+    "url": "https://open.spotify.com/album/1LHacvoBTd7o2d7wwQ9EZD"
+   },
+   {
+    "title": "Apple Music - To the Extreme",
+    "url": "https://music.apple.com/us/album/to-the-extreme/716691386"
+   },
+   {
+    "title": "Wikipedia - Ice Ice Baby",
+    "url": "https://en.wikipedia.org/wiki/Ice_Ice_Baby"
+   },
+   {
+    "title": "Discogs - Ice Ice Baby (SBK/EMI/Ultrax)",
+    "url": "https://www.discogs.com/release/210032-Vanilla-Ice-Ice-Ice-Baby"
+   },
+   {
+    "title": "Wikipedia - Under Pressure",
+    "url": "https://en.wikipedia.org/wiki/Under_Pressure"
+   },
+   {
+    "title": "American Songwriter - Ice Ice Baby legal battle",
+    "url": "https://americansongwriter.com/ice-ice-baby-and-the-david-bowie-queen-legal-battle-that-tainted-vanilla-ices-career/"
+   },
+   {
+    "title": "GWU MCIR - Queen & David Bowie v. Vanilla Ice",
+    "url": "https://blogs.law.gwu.edu/mcir/case/queen-david-bowie-v-vanilla-ice/"
+   },
+   {
+    "title": "Songfacts - Ice Ice Baby",
+    "url": "https://www.songfacts.com/facts/vanilla-ice/ice-ice-baby"
+   },
+   {
+    "title": "Letras - Ice Ice Baby credits",
+    "url": "https://www.letras.com/crazy-frogs/1547997/"
+   },
+   {
+    "title": "Exclaim! - Vanilla Ice owns rights to Under Pressure",
+    "url": "https://exclaim.ca/music/article/apparently_vanilla_ice_owns_the_rights_to_under_pressure"
+   }
+  ],
+  "search_results_seen": [
+   {
+    "title": "Vanilla Ice",
+    "url": "https://www.discogs.com/master/104427-Vanilla-Ice-Ice-Ice-Baby"
+   },
+   {
+    "title": "Ice Ice Baby",
+    "url": "https://en.wikipedia.org/wiki/Ice_Ice_Baby"
+   },
+   {
+    "title": "Vanilla Ice",
+    "url": "https://www.discogs.com/release/210032-Vanilla-Ice-Ice-Ice-Baby"
+   },
+   {
+    "title": "Vanilla Ice",
+    "url": "https://discogs.com/Vanilla-Ice-Ice-Ice-Baby/release/309497"
+   },
+   {
+    "title": "Vanilla Ice",
+    "url": "https://www.discogs.com/Vanilla-Ice-Ice-Ice-Baby/release/600717"
+   },
+   {
+    "title": "Vanilla Ice",
+    "url": "https://discogs.com/Vanilla-Ice-Ice-Ice-Baby/release/682821"
+   },
+   {
+    "title": "To the Extreme",
+    "url": "https://en.wikipedia.org/wiki/To_the_Extreme"
+   },
+   {
+    "title": "Ice Ice Baby - Wikidata",
+    "url": "https://www.wikidata.org/wiki/Q2389029"
+   },
+   {
+    "title": "Vanilla Ice discography",
+    "url": "https://en.wikipedia.org/wiki/Vanilla_Ice_discography"
+   },
+   {
+    "title": "Ice Ice Baby - song and lyrics by Vanilla Ice",
+    "url": "https://open.spotify.com/track/66AiuTr5v9tw6B8gXau2aU"
+   },
+   {
+    "title": "Ice Ice Baby - song and lyrics by Vanilla Ice",
+    "url": "https://open.spotify.com/track/2TZB6hqHg8Fx9VnZ0TljLp"
+   },
+   {
+    "title": "Ice Ice Baby - song and lyrics by Vanilla Ice",
+    "url": "https://open.spotify.com/track/5fnEdLtRta4L1UBreHLvD6"
+   },
+   {
+    "title": "Ice Ice Baby - song and lyrics by Vanilla Ice",
+    "url": "https://open.spotify.com/track/0dhekWWux6NYUNDA7yXVZe"
+   },
+   {
+    "title": "Vanilla Ice - Spotify Top Songs",
+    "url": "https://kworb.net/spotify/artist/7GXXMm3DB1VswVcuGyInUd_songs.html"
+   },
+   {
+    "title": "Ice Ice Baby - song and lyrics by Vanilla Ice",
+    "url": "https://open.spotify.com/track/3T2ISzQrJwX6GQsF9Kyj9u"
+   },
+   {
+    "title": "Ice Ice Baby - Radio Edit - song and lyrics by Vanilla Ice",
+    "url": "https://open.spotify.com/track/3sy0rren2cVFNfkDxa0q2e"
+   },
+   {
+    "title": "Ice Ice Baby by Vanilla Ice - Spotify Stream Count",
+    "url": "https://www.mystreamcount.com/track/3XVozq1aeqsJwpXrEZrDJ9"
+   },
+   {
+    "title": "Ice Ice Baby by Vanilla Ice - Spotify Stream Count",
+    "url": "https://www.mystreamcount.com/track/11d9oUiwHuYt216EFA2tiz"
+   },
+   {
+    "title": "Vanilla Ice - Ice Ice Baby - Spotify Chart History",
+    "url": "https://kworb.net/spotify/track/3XVozq1aeqsJwpXrEZrDJ9.html"
+   },
+   {
+    "title": "Vanilla Ice YouTube Statistics and History",
+    "url": "https://kworb.net/youtube/artist/vanillaice.html"
+   },
+   {
+    "title": "Vanilla Ice Chart Positions on Spotify, Apple Music and Other Streaming Services",
+    "url": "https://kworb.net/itunes/artist/vanillaice.html"
+   },
+   {
+    "title": "Vanilla Ice - Spotify Chart History",
+    "url": "https://kworb.net/spotify/artist/7GXXMm3DB1VswVcuGyInUd.html"
+   },
+   {
+    "title": "Ice Ice Baby - song and lyrics by Vanilla Ice",
+    "url": "https://open.spotify.com/track/11d9oUiwHuYt216EFA2tiz"
+   },
+   {
+    "title": "Ice Ice Baby - song and lyrics by Vanilla Ice",
+    "url": "https://open.spotify.com/track/3XVozq1aeqsJwpXrEZrDJ9"
+   },
+   {
+    "title": "Vanilla Ice",
+    "url": "https://en.wikipedia.org/wiki/Vanilla_Ice"
+   },
+   {
+    "title": "Ice Ice Baby by Vanilla Ice - Songfacts",
+    "url": "https://www.songfacts.com/facts/vanilla-ice/ice-ice-baby"
+   },
+   {
+    "title": "Queen & David Bowie v. Vanilla Ice",
+    "url": "https://blogs.law.gwu.edu/mcir/case/queen-david-bowie-v-vanilla-ice/"
+   },
+   {
+    "title": "Under Pressure",
+    "url": "https://en.wikipedia.org/wiki/Under_Pressure"
+   },
+   {
+    "title": "“Ice Ice Baby” and the David Bowie-Queen Legal Battle That Tainted Vanilla Ice’s Career - American Songwriter",
+    "url": "https://americansongwriter.com/ice-ice-baby-and-the-david-bowie-queen-legal-battle-that-tainted-vanilla-ices-career/"
+   },
+   {
+    "title": "Queen's Brian May recalls Vanilla Ice 'Ice Ice Baby' controversy",
+    "url": "https://www.hellorayo.co.uk/greatest-hits/entertainment/music/queen-brian-may-ice-ice-baby-2"
+   },
+   {
+    "title": "\"Ice Ice Baby\": How Vanilla Ice Tried to Steal Queen & David Bowie's Bass Line (And Failed Spectacularly)",
+    "url": "https://youngcoconutmusic.com/ice-ice-baby-how-vanilla-ice-tried-to-steal-queen-david-bowies-bass-line-and-failed-spectacularly/"
+   },
+   {
+    "title": "How David Bowie & Queen Protected Their Famous Collaboration",
+    "url": "https://garcia-zamor.com/2024/01/31/david-bowie-queen-protecting-ip/"
+   },
+   {
+    "title": "Ice Ice Baby — Grokipedia",
+    "url": "https://grokipedia.com/page/Ice_Ice_Baby"
+   },
+   {
+    "title": "Listen to To The Extreme - Album by Vanilla Ice",
+    "url": "https://open.spotify.com/album/1LHacvoBTd7o2d7wwQ9EZD"
+   },
+   {
+    "title": "Yo Vanilla - song and lyrics by Vanilla Ice",
+    "url": "https://open.spotify.com/track/1OH43YMmE9yLwUpHXIx8QN"
+   },
+   {
+    "title": "‎To the Extreme - Album by Vanilla Ice - Apple Music",
+    "url": "https://music.apple.com/us/album/to-the-extreme/716691386?at=11l64h&uo=4"
+   },
+   {
+    "title": "To the Extreme - Album by Vanilla Ice",
+    "url": "https://music.apple.com/gb/album/to-the-extreme/716691386"
+   },
+   {
+    "title": "To The Extreme, Vanilla Ice - Qobuz",
+    "url": "https://www.qobuz.com/us-en/album/to-the-extreme-vanilla-ice/g8ud4t3dkbxnc"
+   },
+   {
+    "title": "Vanilla Ice - To the Extreme - Reviews - Album of The Year",
+    "url": "https://www.albumoftheyear.org/album/27900-vanilla-ice-to-the-extreme.php"
+   },
+   {
+    "title": "Play To The Extreme by Vanilla Ice on Amazon Music Unlimited",
+    "url": "https://music.amazon.com/albums/B0026FEG7U"
+   }
+  ],
+  "usage": {
+   "input_tokens": 134536,
+   "output_tokens": 5355,
+   "web_searches": 8,
+   "estimated_cost_usd": 0.7252,
+   "structured_output": true,
+   "continuations": 0
+  }
+ }
+}

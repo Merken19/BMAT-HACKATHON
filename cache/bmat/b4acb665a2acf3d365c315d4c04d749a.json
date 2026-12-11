@@ -1,0 +1,73 @@
+{
+ "key": "match|hendu|start=0|other_matches=true|sha256:860ca47ab47eb1a22ce262f28c2573f883ab1869cee26f8f4c4c8b813c31bc10",
+ "data": {
+  "request_id": "4cd9e0054e82",
+  "preset": "hendu",
+  "audio": {
+   "filename": "audio_example.mp3",
+   "duration": 60.029,
+   "analyzed": {
+    "start": 0.0,
+    "duration": 60.0
+   },
+   "truncated": true
+  },
+  "matches": [
+   {
+    "start": 10,
+    "end": 50,
+    "confidence": 173.0,
+    "work": {
+     "iswc": "T0101629860",
+     "writers": [
+      "Lennon John Winston",
+      "Mccartney Paul James"
+     ]
+    },
+    "top_recording": {
+     "title": "Yesterday",
+     "artist": "The Beatles",
+     "isrc": "GBAYE0601477",
+     "spotify_popularity": 79,
+     "vericast_popularity": 837
+    },
+    "closest_recording": {
+     "title": "Yesterday (2023 Mix)",
+     "artist": "The Beatles"
+    },
+    "reference_start": 20.0,
+    "reference_end": 60.0,
+    "other_matches": [
+     {
+      "title": "Yesterday",
+      "artist": "The Beatles",
+      "confidence": 173.0,
+      "hits": 5
+     },
+     {
+      "title": "Yesterday",
+      "artist": "Renate Wanninger",
+      "confidence": 156.0,
+      "hits": 2
+     },
+     {
+      "title": "Yesterday (Remastered 2015)",
+      "artist": "The Beatles",
+      "confidence": 121.0,
+      "hits": 4
+     },
+     {
+      "title": "YESTERDAY",
+      "artist": "ビートルズ",
+      "confidence": 121.0,
+      "hits": 4
+     }
+    ]
+   }
+  ],
+  "timing": {
+   "total_s": 2.504,
+   "processing_s": 1.6249241381883621
+  }
+ }
+}

@@ -1,0 +1,870 @@
+{
+ "song_id": "yt_rog8ou-ZepE",
+ "input": {
+  "kind": "youtube",
+  "label": "YouTube rog8ou-ZepE",
+  "youtube_id": "rog8ou-ZepE"
+ },
+ "status": "matched",
+ "message": null,
+ "bmat": {
+  "request_id": "1f07931d4e5b",
+  "confidence": 99.0,
+  "start": 10,
+  "end": 50,
+  "preset": "hendu",
+  "matches_in_clip": 1,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 1f07931d4e5b",
+   "verified": true
+  }
+ },
+ "is_cover": false,
+ "cover_note": null,
+ "work": {
+  "title": "Ice Ice Baby",
+  "iswc": "T-900245079-5",
+  "mlc_url": "https://portal.themlc.com/catalog/work/M98358",
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  }
+ },
+ "recording": {
+  "title": "Ice Ice Baby (Radio Edit)",
+  "artist": "Vanilla Ice",
+  "isrc": "USCA29001716",
+  "release_date": "1990-01-01",
+  "spotify_popularity": 32,
+  "vericast_popularity": 1034,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "top_recording (most representative recording of the work)",
+   "verified": true
+  }
+ },
+ "closest": {
+  "title": "Ice Ice Baby (Radio Edit)",
+  "artist": "Vanilla Ice",
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "closest_recording (what your audio sounds most like)",
+   "verified": true
+  }
+ },
+ "master_artist": "Vanilla Ice",
+ "writers": [
+  {
+   "name": "ROBERT VAN WINKLE",
+   "ipi": "00228718453",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "ICE BABY MUSIC",
+     "ipi": "00231305518",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "ANTHEM MUSIC PUBLISHING I",
+     "ipi": "00397974383",
+     "role": "RightsAdministrator"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.125,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "FREDDIE MERCURY",
+   "ipi": "00077406269",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "QUEEN MUSIC LTD",
+     "ipi": "00046593362",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "BEECHWOOD MUSIC CORP.",
+     "ipi": "00002497012",
+     "role": "SubPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.125,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "FLOYD BROWN",
+   "ipi": "00231019321",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "QPM MUSIC INC",
+     "ipi": "00231305714",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "ANTHEM MUSIC PUBLISHING I",
+     "ipi": "00397974383",
+     "role": "RightsAdministrator"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.125,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "MARIO JOHNSON",
+   "ipi": "00231733789",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "QPM MUSIC INC",
+     "ipi": "00231305714",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "ANTHEM MUSIC PUBLISHING I",
+     "ipi": "00397974383",
+     "role": "RightsAdministrator"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.125,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "BRIAN MAY",
+   "ipi": null,
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "QUEEN MUSIC LTD",
+     "ipi": "00046593362",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "BEECHWOOD MUSIC CORP.",
+     "ipi": "00002497012",
+     "role": "SubPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.125,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "DAVID BOWIE",
+   "ipi": "00003960406",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "EMI MUSIC PUBLISHING LTD",
+     "ipi": "00087019563",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "EMI BLACKWOOD MUSIC INC",
+     "ipi": "00223437493",
+     "role": "SubPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.125,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "ROGER TAYLOR",
+   "ipi": null,
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "QUEEN MUSIC LTD",
+     "ipi": "00046593362",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "BEECHWOOD MUSIC CORP.",
+     "ipi": "00002497012",
+     "role": "SubPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.125,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "JOHN RICHARD DEACON",
+   "ipi": "00087029069",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "QUEEN MUSIC LTD",
+     "ipi": "00046593362",
+     "role": "OriginalPublisher"
+    },
+    {
+     "name": "BEECHWOOD MUSIC CORP.",
+     "ipi": "00002497012",
+     "role": "SubPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.125,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  }
+ ],
+ "publishers": [
+  {
+   "name": "ICE BABY MUSIC",
+   "ipi": "00231305518",
+   "role": "OriginalPublisher",
+   "writers": [
+    "ROBERT VAN WINKLE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "ANTHEM MUSIC PUBLISHING I",
+   "ipi": "00397974383",
+   "role": "RightsAdministrator",
+   "writers": [
+    "ROBERT VAN WINKLE",
+    "FLOYD BROWN",
+    "MARIO JOHNSON"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "QUEEN MUSIC LTD",
+   "ipi": "00046593362",
+   "role": "OriginalPublisher",
+   "writers": [
+    "FREDDIE MERCURY",
+    "BRIAN MAY",
+    "ROGER TAYLOR",
+    "JOHN RICHARD DEACON"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "BEECHWOOD MUSIC CORP.",
+   "ipi": "00002497012",
+   "role": "SubPublisher",
+   "writers": [
+    "FREDDIE MERCURY",
+    "BRIAN MAY",
+    "ROGER TAYLOR",
+    "JOHN RICHARD DEACON"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "QPM MUSIC INC",
+   "ipi": "00231305714",
+   "role": "OriginalPublisher",
+   "writers": [
+    "FLOYD BROWN",
+    "MARIO JOHNSON"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "EMI MUSIC PUBLISHING LTD",
+   "ipi": "00087019563",
+   "role": "OriginalPublisher",
+   "writers": [
+    "DAVID BOWIE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  },
+  {
+   "name": "EMI BLACKWOOD MUSIC INC",
+   "ipi": "00223437493",
+   "role": "SubPublisher",
+   "writers": [
+    "DAVID BOWIE"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  }
+ ],
+ "covers": {
+  "bmat_count": 7,
+  "cover_count": 1,
+  "same_artist_count": 6,
+  "original_artist": "Vanilla Ice",
+  "items": [
+   {
+    "title": "Ice Ice Baby (Edit)",
+    "artist": "Vanilla Ice",
+    "confidence": 99.0,
+    "hits": 4,
+    "same_artist": true
+   },
+   {
+    "title": "Ice Ice Baby",
+    "artist": "Vanilla Ice",
+    "confidence": 98.0,
+    "hits": 4,
+    "same_artist": true
+   },
+   {
+    "title": "Ice Ice Baby",
+    "artist": "Vanilla Ice",
+    "confidence": 88.0,
+    "hits": 5,
+    "same_artist": true
+   },
+   {
+    "title": "Ice Ice Baby",
+    "artist": "Vanilla Ice",
+    "confidence": 71.0,
+    "hits": 5,
+    "same_artist": true
+   },
+   {
+    "title": "Ice Ice Baby (Re-Recorded / Remastered)",
+    "artist": "Vanilla Ice",
+    "confidence": 44.0,
+    "hits": 1,
+    "same_artist": true
+   },
+   {
+    "title": "Ice Ice Baby",
+    "artist": "ヴァニラ・アイス",
+    "confidence": 44.0,
+    "hits": 1,
+    "same_artist": true
+   },
+   {
+    "title": "Ice Ice Baby",
+    "artist": "The Hit Crew",
+    "confidence": 44.0,
+    "hits": 1,
+    "same_artist": false
+   }
+  ],
+  "creditsfm_recording_count": 212,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+   "verified": true
+  }
+ },
+ "samples": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "work",
+    "type": "work",
+    "label": "Ice Ice Baby",
+    "sub": "ISWC T-900245079-5",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "recording",
+    "type": "recording",
+    "label": "Ice Ice Baby (Radio Edit)",
+    "sub": "ISRC USCA29001716 - original / best-known recording",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "artist:Vanilla Ice",
+    "type": "artist",
+    "label": "Vanilla Ice",
+    "sub": "recording artist",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "label",
+    "type": "label",
+    "label": "Record label: unknown",
+    "sub": "not in BMAT or credits.fm - use Research",
+    "source": {
+     "name": "credits.fm",
+     "url": null,
+     "detail": "credits.fm has no label data",
+     "verified": false
+    }
+   },
+   {
+    "id": "writer:ROBERT VAN WINKLE",
+    "type": "writer",
+    "label": "ROBERT VAN WINKLE",
+    "sub": "IPI 00228718453 - 12.5% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:icebabymusic:OriginalPublisher",
+    "type": "publisher",
+    "label": "ICE BABY MUSIC",
+    "sub": "OriginalPublisher - IPI 00231305518",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:anthemmusicpublishingi:RightsAdministrator",
+    "type": "administrator",
+    "label": "ANTHEM MUSIC PUBLISHING I",
+    "sub": "RightsAdministrator - IPI 00397974383",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:FREDDIE MERCURY",
+    "type": "writer",
+    "label": "FREDDIE MERCURY",
+    "sub": "IPI 00077406269 - 12.5% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:queenmusicltd:OriginalPublisher",
+    "type": "publisher",
+    "label": "QUEEN MUSIC LTD",
+    "sub": "OriginalPublisher - IPI 00046593362",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:beechwoodmusiccorp:SubPublisher",
+    "type": "subpublisher",
+    "label": "BEECHWOOD MUSIC CORP.",
+    "sub": "SubPublisher - IPI 00002497012",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:FLOYD BROWN",
+    "type": "writer",
+    "label": "FLOYD BROWN",
+    "sub": "IPI 00231019321 - 12.5% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:qpmmusicinc:OriginalPublisher",
+    "type": "publisher",
+    "label": "QPM MUSIC INC",
+    "sub": "OriginalPublisher - IPI 00231305714",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:MARIO JOHNSON",
+    "type": "writer",
+    "label": "MARIO JOHNSON",
+    "sub": "IPI 00231733789 - 12.5% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:BRIAN MAY",
+    "type": "writer",
+    "label": "BRIAN MAY",
+    "sub": "IPI n/a - 12.5% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:DAVID BOWIE",
+    "type": "writer",
+    "label": "DAVID BOWIE",
+    "sub": "IPI 00003960406 - 12.5% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:emimusicpublishingltd:OriginalPublisher",
+    "type": "publisher",
+    "label": "EMI MUSIC PUBLISHING LTD",
+    "sub": "OriginalPublisher - IPI 00087019563",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:emiblackwoodmusicinc:SubPublisher",
+    "type": "subpublisher",
+    "label": "EMI BLACKWOOD MUSIC INC",
+    "sub": "SubPublisher - IPI 00223437493",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:ROGER TAYLOR",
+    "type": "writer",
+    "label": "ROGER TAYLOR",
+    "sub": "IPI n/a - 12.5% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:JOHN RICHARD DEACON",
+    "type": "writer",
+    "label": "JOHN RICHARD DEACON",
+    "sub": "IPI 00087029069 - 12.5% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:0",
+    "type": "cover",
+    "label": "The Hit Crew",
+    "sub": "\"Ice Ice Baby\" - conf 44.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "same_artist_versions",
+    "type": "covers_more",
+    "label": "6 other versions by Vanilla Ice",
+    "sub": "remasters / live / mixes - not covers (BMAT other_matches)",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   }
+  ],
+  "links": [
+   {
+    "source": "artist:Vanilla Ice",
+    "target": "recording",
+    "label": "performs"
+   },
+   {
+    "source": "recording",
+    "target": "work",
+    "label": "recording of"
+   },
+   {
+    "source": "label",
+    "target": "recording",
+    "label": "owns master (?)"
+   },
+   {
+    "source": "writer:ROBERT VAN WINKLE",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:ROBERT VAN WINKLE",
+    "target": "pub:icebabymusic:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:icebabymusic:OriginalPublisher",
+    "target": "pub:anthemmusicpublishingi:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "writer:FREDDIE MERCURY",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:FREDDIE MERCURY",
+    "target": "pub:queenmusicltd:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:queenmusicltd:OriginalPublisher",
+    "target": "pub:beechwoodmusiccorp:SubPublisher",
+    "label": "sub-published by"
+   },
+   {
+    "source": "writer:FLOYD BROWN",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:FLOYD BROWN",
+    "target": "pub:qpmmusicinc:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:qpmmusicinc:OriginalPublisher",
+    "target": "pub:anthemmusicpublishingi:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "writer:MARIO JOHNSON",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:MARIO JOHNSON",
+    "target": "pub:qpmmusicinc:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:qpmmusicinc:OriginalPublisher",
+    "target": "pub:anthemmusicpublishingi:RightsAdministrator",
+    "label": "administered by"
+   },
+   {
+    "source": "writer:BRIAN MAY",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:BRIAN MAY",
+    "target": "pub:queenmusicltd:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:queenmusicltd:OriginalPublisher",
+    "target": "pub:beechwoodmusiccorp:SubPublisher",
+    "label": "sub-published by"
+   },
+   {
+    "source": "writer:DAVID BOWIE",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:DAVID BOWIE",
+    "target": "pub:emimusicpublishingltd:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:emimusicpublishingltd:OriginalPublisher",
+    "target": "pub:emiblackwoodmusicinc:SubPublisher",
+    "label": "sub-published by"
+   },
+   {
+    "source": "writer:ROGER TAYLOR",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:ROGER TAYLOR",
+    "target": "pub:queenmusicltd:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:queenmusicltd:OriginalPublisher",
+    "target": "pub:beechwoodmusiccorp:SubPublisher",
+    "label": "sub-published by"
+   },
+   {
+    "source": "writer:JOHN RICHARD DEACON",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:JOHN RICHARD DEACON",
+    "target": "pub:queenmusicltd:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "pub:queenmusicltd:OriginalPublisher",
+    "target": "pub:beechwoodmusiccorp:SubPublisher",
+    "label": "sub-published by"
+   },
+   {
+    "source": "cover:0",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "same_artist_versions",
+    "target": "work",
+    "label": "versions of"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 1f07931d4e5b",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-900245079-5",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/USCA29001716",
+   "detail": "recording credits",
+   "verified": true
+  }
+ ],
+ "relationships_checked": {
+  "count": 0,
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/USCA29001716/relationships",
+   "detail": null,
+   "verified": true
+  }
+ }
+}

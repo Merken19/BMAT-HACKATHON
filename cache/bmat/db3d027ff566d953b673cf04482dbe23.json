@@ -1,0 +1,87 @@
+{
+ "key": "match|hendu|start=0|other_matches=true|yt:NKMtZm2YuBE",
+ "data": {
+  "request_id": "48b008523753",
+  "preset": "hendu",
+  "audio": {
+   "youtube_id": "NKMtZm2YuBE",
+   "download_attempts": 1,
+   "duration": 271.804,
+   "analyzed": {
+    "start": 0.0,
+    "duration": 60.0
+   },
+   "truncated": true
+  },
+  "matches": [
+   {
+    "start": 20,
+    "end": 50,
+    "confidence": 96.0,
+    "work": {
+     "iswc": "T9173509609",
+     "writers": [
+      "Faith Evans",
+      "Gordon Matthew Sumner",
+      "Todd Eric Gaither"
+     ]
+    },
+    "top_recording": {
+     "title": "I'll Be Missing You (feat. Faith Evans & 112)",
+     "artist": "Puff Daddy",
+     "isrc": "USBB41400049",
+     "spotify_popularity": 76,
+     "vericast_popularity": 207
+    },
+    "closest_recording": {
+     "title": "I Ll Be Missing You (Ft. Faith Evans)",
+     "artist": "Puff Daddy"
+    },
+    "reference_start": 150.0,
+    "reference_end": 180.0,
+    "other_matches": [
+     {
+      "title": "I'll be missing you - (every breath you take)",
+      "artist": "Puff Daddy",
+      "confidence": 96.0,
+      "hits": 4
+     },
+     {
+      "title": "I'll Be Missing You",
+      "artist": "Puff Daddy & Faith Evans (Featuring 112)",
+      "confidence": 71.0,
+      "hits": 3
+     },
+     {
+      "title": "I'll Be Missing You (feat. Faith Evans & 112)",
+      "artist": "Puff Daddy",
+      "confidence": 71.0,
+      "hits": 2
+     },
+     {
+      "title": "I'll Be Missing You",
+      "artist": "Puff Daddy & The Family",
+      "confidence": 70.0,
+      "hits": 2
+     },
+     {
+      "title": "I'll Be Missing You",
+      "artist": "Faith Evans, Puff Daddy",
+      "confidence": 68.0,
+      "hits": 2
+     },
+     {
+      "title": "I'll Be Missing You",
+      "artist": "Puff Daddy, Faith Evans, 112",
+      "confidence": 59.0,
+      "hits": 2
+     }
+    ]
+   }
+  ],
+  "timing": {
+   "total_s": 35.946,
+   "processing_s": 1.559332236647606
+  }
+ }
+}

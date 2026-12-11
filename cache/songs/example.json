@@ -1,0 +1,352 @@
+{
+ "song_id": "example",
+ "input": {
+  "kind": "example",
+  "label": "BMAT audio example (60 s of \"Yesterday\")"
+ },
+ "status": "matched",
+ "message": null,
+ "bmat": {
+  "request_id": "4cd9e0054e82",
+  "confidence": 173.0,
+  "start": 10,
+  "end": 50,
+  "preset": "hendu",
+  "matches_in_clip": 1,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 4cd9e0054e82",
+   "verified": true
+  }
+ },
+ "is_cover": false,
+ "cover_note": null,
+ "work": {
+  "title": "Yesterday",
+  "iswc": "T-010162986-0",
+  "mlc_url": "https://portal.themlc.com/catalog/work/YD5TIH",
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-010162986-0",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  }
+ },
+ "recording": {
+  "title": "Yesterday",
+  "artist": "The Beatles",
+  "isrc": "GBAYE0601477",
+  "release_date": "1987-01-01",
+  "spotify_popularity": 79,
+  "vericast_popularity": 837,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "top_recording (most representative recording of the work)",
+   "verified": true
+  }
+ },
+ "closest": {
+  "title": "Yesterday (2023 Mix)",
+  "artist": "The Beatles",
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "closest_recording (what your audio sounds most like)",
+   "verified": true
+  }
+ },
+ "master_artist": "The Beatles",
+ "writers": [
+  {
+   "name": "JOHN LENNON",
+   "ipi": "00017798450",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "SONY/ATV TUNES LLC",
+     "ipi": "00338164558",
+     "role": "OriginalPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-010162986-0",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.5,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  },
+  {
+   "name": "PAUL JAMES MCCARTNEY",
+   "ipi": "00018873266",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "SONY/ATV TUNES LLC",
+     "ipi": "00338164558",
+     "role": "OriginalPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-010162986-0",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 0.5,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  }
+ ],
+ "publishers": [
+  {
+   "name": "SONY/ATV TUNES LLC",
+   "ipi": "00338164558",
+   "role": "OriginalPublisher",
+   "writers": [
+    "JOHN LENNON",
+    "PAUL JAMES MCCARTNEY"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-010162986-0",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  }
+ ],
+ "covers": {
+  "bmat_count": 4,
+  "cover_count": 1,
+  "same_artist_count": 3,
+  "original_artist": "The Beatles",
+  "items": [
+   {
+    "title": "Yesterday",
+    "artist": "The Beatles",
+    "confidence": 173.0,
+    "hits": 5,
+    "same_artist": true
+   },
+   {
+    "title": "Yesterday",
+    "artist": "Renate Wanninger",
+    "confidence": 156.0,
+    "hits": 2,
+    "same_artist": false
+   },
+   {
+    "title": "Yesterday (Remastered 2015)",
+    "artist": "The Beatles",
+    "confidence": 121.0,
+    "hits": 4,
+    "same_artist": true
+   },
+   {
+    "title": "YESTERDAY",
+    "artist": "ビートルズ",
+    "confidence": 121.0,
+    "hits": 4,
+    "same_artist": true
+   }
+  ],
+  "creditsfm_recording_count": 202,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+   "verified": true
+  }
+ },
+ "samples": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "work",
+    "type": "work",
+    "label": "Yesterday",
+    "sub": "ISWC T-010162986-0",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-010162986-0",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "recording",
+    "type": "recording",
+    "label": "Yesterday",
+    "sub": "ISRC GBAYE0601477 - original / best-known recording",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "artist:The Beatles",
+    "type": "artist",
+    "label": "The Beatles",
+    "sub": "recording artist",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "label",
+    "type": "label",
+    "label": "Record label: unknown",
+    "sub": "not in BMAT or credits.fm - use Research",
+    "source": {
+     "name": "credits.fm",
+     "url": null,
+     "detail": "credits.fm has no label data",
+     "verified": false
+    }
+   },
+   {
+    "id": "writer:JOHN LENNON",
+    "type": "writer",
+    "label": "JOHN LENNON",
+    "sub": "IPI 00017798450 - 50.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-010162986-0",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:sonyatvtunesllc:OriginalPublisher",
+    "type": "publisher",
+    "label": "SONY/ATV TUNES LLC",
+    "sub": "OriginalPublisher - IPI 00338164558",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-010162986-0",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "writer:PAUL JAMES MCCARTNEY",
+    "type": "writer",
+    "label": "PAUL JAMES MCCARTNEY",
+    "sub": "IPI 00018873266 - 50.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-010162986-0",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:0",
+    "type": "cover",
+    "label": "Renate Wanninger",
+    "sub": "\"Yesterday\" - conf 156.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "same_artist_versions",
+    "type": "covers_more",
+    "label": "3 other versions by The Beatles",
+    "sub": "remasters / live / mixes - not covers (BMAT other_matches)",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   }
+  ],
+  "links": [
+   {
+    "source": "artist:The Beatles",
+    "target": "recording",
+    "label": "performs"
+   },
+   {
+    "source": "recording",
+    "target": "work",
+    "label": "recording of"
+   },
+   {
+    "source": "label",
+    "target": "recording",
+    "label": "owns master (?)"
+   },
+   {
+    "source": "writer:JOHN LENNON",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:JOHN LENNON",
+    "target": "pub:sonyatvtunesllc:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "writer:PAUL JAMES MCCARTNEY",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:PAUL JAMES MCCARTNEY",
+    "target": "pub:sonyatvtunesllc:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "cover:0",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "same_artist_versions",
+    "target": "work",
+    "label": "versions of"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 4cd9e0054e82",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-010162986-0",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/GBAYE0601477",
+   "detail": "recording credits",
+   "verified": true
+  }
+ ],
+ "relationships_checked": {
+  "count": 0,
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/GBAYE0601477/relationships",
+   "detail": null,
+   "verified": true
+  }
+ }
+}

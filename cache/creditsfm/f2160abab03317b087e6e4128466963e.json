@@ -1,0 +1,153 @@
+{
+ "key": "GET /v1/iswc/T3109056197",
+ "data": {
+  "credits_id": "5f596601-f665-527b-89f4-01f6bac9b97c",
+  "iswc": "T-310905619-7",
+  "song_title": "UNDER PRESSURE",
+  "alternative_titles": [],
+  "isrc_count": 18,
+  "isrcs": [
+   "GBEWA2302715",
+   "GBKQU2366395",
+   "NLD682303322",
+   "GBEWA2302260",
+   "GBEWA2205021",
+   "GBEWA2205146",
+   "NLF712307886",
+   "GBEWA2203466",
+   "GBKQU2352822",
+   "NLF712304951",
+   "GBEWA2206093",
+   "NLF712307917",
+   "NLF712304877",
+   "NLD682302245",
+   "NLF712304917",
+   "NLF712304848",
+   "GBEWA2307062",
+   "GBEWA2302261"
+  ],
+  "songwriters": [
+   {
+    "name": "LUZANA FLORES",
+    "ipi": "00755060155",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "INVOLVED PUBLISHING LIMITED",
+      "ipi": "00441335682",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "KOBALT MUSIC PUB AMERICA INC",
+      "ipi": "00503659557",
+      "role": "SubPublisher"
+     },
+     {
+      "name": "INVOLVED PUBLISHING LIMITED",
+      "ipi": "00441335682",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "KOBALT MUSIC PUB AMERICA INC",
+      "ipi": "00503659557",
+      "role": "SubPublisher"
+     }
+    ]
+   },
+   {
+    "name": "ANDREW BAYER",
+    "ipi": "00487099303",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "INVOLVED PUBLISHING LIMITED",
+      "ipi": "00441335682",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "KOBALT MUSIC PUB AMERICA INC",
+      "ipi": "00503659557",
+      "role": "SubPublisher"
+     },
+     {
+      "name": "BIGENUF MUSIC",
+      "ipi": "01328685814",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "KOBALT MUSIC PUB AMERICA INC",
+      "ipi": "00503659557",
+      "role": "SubPublisher"
+     }
+    ]
+   }
+  ],
+  "songwriter_count": 2,
+  "artist_names": [],
+  "updated_at": "2026-11-12T03:20:10.004+00:00",
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "free",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "alternative_titles",
+     "hint": "Alternative titles or translations of the composition.",
+     "value_example": "[\"Blinding Lights (Spanish version)\"]",
+     "risk_level": "low",
+     "contribution_type": "append"
+    },
+    {
+     "field": "songwriter_names",
+     "hint": "Songwriter names credited on this composition. From CISAC, MLC, or any PRO.",
+     "value_example": "[\"Abel Tesfaye\",\"Max Martin\",\"Oscar Holter\",\"Jason Quenneville\",\"Ahmad Balshe\"]",
+     "risk_level": "medium",
+     "contribution_type": "append"
+    },
+    {
+     "field": "artist_names",
+     "hint": "Performing artist names for the most prominent recordings of this work.",
+     "value_example": "[\"The Weeknd\"]",
+     "risk_level": "medium",
+     "contribution_type": "append"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "iswc",
+       "id": "T3109056197",
+       "field": "alternative_titles",
+       "value": null,
+       "type": "append"
+      },
+      {
+       "target": "iswc",
+       "id": "T3109056197",
+       "field": "songwriter_names",
+       "value": null,
+       "type": "append"
+      },
+      {
+       "target": "iswc",
+       "id": "T3109056197",
+       "field": "artist_names",
+       "value": null,
+       "type": "append"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}

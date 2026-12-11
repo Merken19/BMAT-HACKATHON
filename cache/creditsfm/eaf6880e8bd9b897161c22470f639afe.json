@@ -1,0 +1,11 @@
+{
+ "key": "GET /v1/isrc/USBB41400049/relationships",
+ "data": {
+  "isrc": "USBB41400049",
+  "type": "all",
+  "direction": "both",
+  "count": 0,
+  "relationships": [],
+  "edges": []
+ }
+}

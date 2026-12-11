@@ -1,0 +1,141 @@
+{
+ "key": "GET /v1/iswc/T-060826083-8",
+ "data": {
+  "credits_id": "e7af8dd8-a9c7-57bf-995a-c873f2560ecc",
+  "iswc": "T-060826083-8",
+  "song_title": "UNDER PRESSURE",
+  "alternative_titles": [],
+  "isrc_count": 24,
+  "isrcs": [
+   "USHM81069399",
+   "DEU241075542",
+   "FR48U0300010",
+   "AUEF00900650",
+   "TCABF1297652",
+   "DEEU40600099",
+   "NLRD51416482",
+   "USYBL1400194",
+   "HKB120638058",
+   "USA560573304",
+   "FRX201632529",
+   "QZES82189954",
+   "GBAJH0500629",
+   "AUEF00900435",
+   "TCABI1260111",
+   "USYBL0800811",
+   "CA76T1500002",
+   "GBQRF1101821",
+   "AUEF00500183",
+   "US5HG1100103",
+   "QZNN22174504",
+   "QZDA61877123",
+   "TCADD1700244",
+   "QZNMV2081378"
+  ],
+  "songwriters": [
+   {
+    "name": "DALE ANTHONY HARRISON",
+    "ipi": "00453003696",
+    "role": "Composer",
+    "publishers": []
+   },
+   {
+    "name": "TIMOTHY JAMES LEVINSON",
+    "ipi": "00403873565",
+    "role": "Composer",
+    "publishers": []
+   },
+   {
+    "name": "BYRON WILLIAMS",
+    "ipi": "00400348112",
+    "role": "Composer",
+    "publishers": []
+   },
+   {
+    "name": "SIMON LUKE FELLOWS",
+    "ipi": "00421383976",
+    "role": "Composer",
+    "publishers": []
+   },
+   {
+    "name": "JANE GERALDINE TYRELL",
+    "ipi": "00458203558",
+    "role": "Composer",
+    "publishers": []
+   },
+   {
+    "name": "SHANNON LEE KENNEDY",
+    "ipi": "00400213634",
+    "role": "Composer",
+    "publishers": []
+   }
+  ],
+  "songwriter_count": 6,
+  "artist_names": [],
+  "updated_at": "2026-12-06T10:08:06.402+00:00",
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "free",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "alternative_titles",
+     "hint": "Alternative titles or translations of the composition.",
+     "value_example": "[\"Blinding Lights (Spanish version)\"]",
+     "risk_level": "low",
+     "contribution_type": "append"
+    },
+    {
+     "field": "songwriter_names",
+     "hint": "Songwriter names credited on this composition. From CISAC, MLC, or any PRO.",
+     "value_example": "[\"Abel Tesfaye\",\"Max Martin\",\"Oscar Holter\",\"Jason Quenneville\",\"Ahmad Balshe\"]",
+     "risk_level": "medium",
+     "contribution_type": "append"
+    },
+    {
+     "field": "artist_names",
+     "hint": "Performing artist names for the most prominent recordings of this work.",
+     "value_example": "[\"The Weeknd\"]",
+     "risk_level": "medium",
+     "contribution_type": "append"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "iswc",
+       "id": "T-060826083-8",
+       "field": "alternative_titles",
+       "value": null,
+       "type": "append"
+      },
+      {
+       "target": "iswc",
+       "id": "T-060826083-8",
+       "field": "songwriter_names",
+       "value": null,
+       "type": "append"
+      },
+      {
+       "target": "iswc",
+       "id": "T-060826083-8",
+       "field": "artist_names",
+       "value": null,
+       "type": "append"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}

@@ -1,0 +1,241 @@
+{
+ "key": "research|claude-opus-5-5|yt_1oyOVUyNisQ",
+ "data": {
+  "song_id": "yt_1oyOVUyNisQ",
+  "model": "claude-opus-5-5",
+  "summary": "I found that the cover is Casadilego's \"Yesterday\", track 7 on her 2020 EP \"CASADILEGO\". The EP's master is released by RCA, and the phonographic copyright (℗) line names Sony Music Entertainment Italy S.p.A. The original Beatles recording (\"Yesterday - Remastered 2009\") has about 909M plays on Spotify according to Kworb, but the search result didn't show the date of that count. Publishing stays with Lennon–McCartney through Sony/ATV, which was renamed Sony Music Publishing in 2021. I found no published percentage splits, no stated deal type and no samples.",
+  "global_streams": {
+   "value": 908913581,
+   "platform": "Spotify (The Beatles - Yesterday - Remastered 2009, via Kworb)",
+   "as_of": "Kworb snapshot, exact date not shown in search result (the page was cached about 127 days before retrieval)",
+   "url": "https://kworb.net/spotify/artist/3WrFJ7ztbogyGnTHbHJFl2_songs.html",
+   "note": "This is the original Beatles master, not the cover. A dated figure from Ultimate Classic Rock gave 697,795,122 Spotify streams as of 18 Oct 2024. I did not find a play count for Casadilego's cover.",
+   "verified": true
+  },
+  "label": {
+   "name": "RCA Records Label / Sony Music Entertainment Italy S.p.A.",
+   "url": "https://music.apple.com/it/album/casadilego/1543450648?uo=2",
+   "note": "\"Yesterday\" is track 7 of the 2020 EP CASADILEGO. The ℗ line reads 'A RCA release (P) 2020 Sony Music Entertainment Italy S.p.A.', and Deezer lists the label as RCA Records Label (https://www.deezer.com/us/album/191082182).",
+   "verified": true
+  },
+  "artist_royalty": null,
+  "writer_shares": [],
+  "publisher_deals": [],
+  "writer_societies": [],
+  "samples": [],
+  "corrections": [
+   {
+    "field": "label",
+    "old": "unknown",
+    "new": "RCA Records Label / Sony Music Entertainment Italy S.p.A. (Casadilego cover, 2020)",
+    "why": "The Apple Music ℗ line and the Deezer label field for the CASADILEGO EP, which includes \"Yesterday\" (writers: Lennon - McCartney).",
+    "url": "https://music.apple.com/it/album/casadilego/1543450648?uo=2",
+    "verified": true
+   },
+   {
+    "field": "publisher name",
+    "old": "SONY/ATV TUNES LLC",
+    "new": "Sony Music Publishing (formerly Sony/ATV Music Publishing; the Northern Songs catalogue of Lennon–McCartney songs)",
+    "why": "Sony/ATV Music Publishing was renamed Sony Music Publishing in 2021, so the registered entity may still appear under its old name.",
+    "url": "https://en.wikipedia.org/wiki/Sony_Music_Publishing",
+    "verified": true
+   }
+  ],
+  "sources": [
+   {
+    "title": "CASADILEGO - Apple Music",
+    "url": "https://music.apple.com/it/album/casadilego/1543450648?uo=2"
+   },
+   {
+    "title": "Casadilego - CASADILEGO - Deezer",
+    "url": "https://www.deezer.com/us/album/191082182"
+   },
+   {
+    "title": "The Beatles - Spotify Top Songs (Kworb)",
+    "url": "https://kworb.net/spotify/artist/3WrFJ7ztbogyGnTHbHJFl2_songs.html"
+   },
+   {
+    "title": "The 20 Most-Streamed Beatles Songs (Ultimate Classic Rock)",
+    "url": "https://ultimateclassicrock.com/most-streamed-beatles-songs/"
+   },
+   {
+    "title": "Sony Music Publishing - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sony_Music_Publishing"
+   },
+   {
+    "title": "Casadilego - SecondHandSongs",
+    "url": "https://secondhandsongs.com/artist/187651"
+   }
+  ],
+  "search_results_seen": [
+   {
+    "title": "Casadilego - CASADILEGO: lyrics and songs",
+    "url": "https://www.deezer.com/us/album/191082182"
+   },
+   {
+    "title": "Yesterday (album)",
+    "url": "https://en.wikipedia.org/wiki/Yesterday_(album)"
+   },
+   {
+    "title": "CASADILEGO : Casadilego, Casadilego: Amazon.it: CDs & Vinyl}",
+    "url": "https://www.amazon.it/CASADILEGO-Esclusiva-Amazon-Casadilego/dp/B08PJN73QV"
+   },
+   {
+    "title": "Casadilego",
+    "url": "https://en.wikipedia.org/wiki/Casadilego"
+   },
+   {
+    "title": "Like Yesterday",
+    "url": "https://en.wikipedia.org/wiki/Like_Yesterday"
+   },
+   {
+    "title": "Yesterday Man",
+    "url": "https://en.wikipedia.org/wiki/Yesterday_Man"
+   },
+   {
+    "title": "Yesterday%27s Men",
+    "url": "https://en.wikipedia.org/wiki/Yesterday%27s_Men"
+   },
+   {
+    "title": "Yesterday Girl (song)",
+    "url": "https://en.wikipedia.org/wiki/Yesterday_Girl_(song)"
+   },
+   {
+    "title": "Ayer (Enrique Iglesias song)",
+    "url": "https://en.wikipedia.org/wiki/Ayer_(Enrique_Iglesias_song)"
+   },
+   {
+    "title": "Northern Songs",
+    "url": "https://en.wikipedia.org/wiki/Northern_Songs"
+   },
+   {
+    "title": "Sony Music Publishing",
+    "url": "https://en.wikipedia.org/wiki/Sony_Music_Publishing"
+   },
+   {
+    "title": "How the Beatles Formed Northern Songs Publishing Company",
+    "url": "https://ultimateclassicrock.com/beatles-northern-songs/"
+   },
+   {
+    "title": "A Brief History of the Ownership of the Beatles Catalog",
+    "url": "https://www.billboard.com/music/rock/beatles-catalog-paul-mccartney-brief-history-ownership-7662519/"
+   },
+   {
+    "title": "Who owns the Beatles Catalog?",
+    "url": "https://www.under30ceo.com/who-owns-the-beatles-catalog/"
+   },
+   {
+    "title": "How Paul McCartney and John Lennon Lost Ownership Of The Beatles Catalogue",
+    "url": "https://www.celebritynetworth.com/articles/entertainment-articles/how-michael-jackson-bought-the-beatles-catalogue-then-turned-it-into-a-billion-music-empire/"
+   },
+   {
+    "title": "MPL Communications",
+    "url": "https://en.wikipedia.org/wiki/MPL_Communications"
+   },
+   {
+    "title": "Only a Northern Song",
+    "url": "https://en.wikipedia.org/wiki/Only_a_Northern_Song"
+   },
+   {
+    "title": "Dick James",
+    "url": "https://en.wikipedia.org/wiki/Dick_James"
+   },
+   {
+    "title": "Who Owns The Beatles Catalog",
+    "url": "https://www.quantumrun.com/consulting/who-owns-the-beatles-catalog/"
+   },
+   {
+    "title": "X Factor, la cover di Casadilego è Yesterday dei Beatles. VIDEO - Flipboard",
+    "url": "https://flipboard.com/@SkyTG24/x-factor-la-cover-di-casadilego-yesterday-dei-beatles-video/a-v2--0i1-Td-JIn4JSYMLPw:a:2455081529-27f93120b4/sky.it"
+   },
+   {
+    "title": "Casadilego",
+    "url": "https://secondhandsongs.com/artist/187651"
+   },
+   {
+    "title": "Cover versions of Yesterday by The Beatles",
+    "url": "https://secondhandsongs.com/performance/1409/versions"
+   },
+   {
+    "title": "YouTube",
+    "url": "https://www.youtube.com/watch?v=2nTS5HeYyVM"
+   },
+   {
+    "title": "Yesterday and Today",
+    "url": "https://en.wikipedia.org/wiki/Yesterday_and_Today"
+   },
+   {
+    "title": "Yesterday (Beatles EP)",
+    "url": "https://en.wikipedia.org/wiki/Yesterday_(Beatles_EP)"
+   },
+   {
+    "title": "Lewis Capaldi - Yesterday (The Beatles cover) (Live Lounge Symphony) - YouTube",
+    "url": "https://www.youtube.com/watch?v=rlScpy6T1ZI"
+   },
+   {
+    "title": "The Head Shop",
+    "url": "https://en.wikipedia.org/wiki/The_Head_Shop"
+   },
+   {
+    "title": "friday music the beatles orchestral",
+    "url": "https://rolfnorfolk.substack.com/p/friday-music-the-beatles-orchestral"
+   },
+   {
+    "title": "CASADILEGO – Album von Casadilego – Apple Music",
+    "url": "https://music.apple.com/ch/album/casadilego/1543450648"
+   },
+   {
+    "title": "CASADILEGO - Album di Casadilego - Apple Music",
+    "url": "https://music.apple.com/it/album/casadilego/1543450648?uo=2"
+   },
+   {
+    "title": "CASADILEGO - Album by Casadilego - Apple Music",
+    "url": "https://music.apple.com/it/album/casadilego/1543450648?l=en-GB&at=10l9W2&ct=chart&uo=2"
+   },
+   {
+    "title": "CASADILEGO torna oggi con il nuovo singolo \"GIARDINO\" - Inside Music",
+    "url": "https://www.insidemusic.it/casadilego-giardino/"
+   },
+   {
+    "title": "IN ATTESA DI VEDERLA SUL GRANDE SCHERMO IN “MY SOUL SUMMER” CASADILEGO ESCE VENERDÌ 14 OTTOBRE “OCEANO DI COSE PERSE” UNA RELEASE DI DUE BRANI CHE L’ARTISTA INTERPRETA NEL FILM",
+    "url": "https://meiweb.it/2022/10/13/in-attesa-di-vederla-sul-grande-schermo-in-my-soul-summer-casadilego-esce-venerdi-14-ottobre-oceano-di-cose-perse-una-release-di-due-brani-che-larti/"
+   },
+   {
+    "title": "Casadilego - Wikiwand",
+    "url": "https://www.wikiwand.com/en/Casadilego"
+   },
+   {
+    "title": "Chi è Casadilego? La biografia della cantante - imusicfun",
+    "url": "https://www.imusicfun.it/biografie/chi-e-casadilego-la-biografia-della-cantante/"
+   },
+   {
+    "title": "CASADILEGO su Radio Airplay",
+    "url": "https://radioairplay.fm/artista/215792/casadilego/biografia/"
+   },
+   {
+    "title": "Casadilego, rivelazione del 2020, vince X Factor e lancia l'album d'esordio - The Walk of Fame",
+    "url": "https://www.thewalkoffame.it/blog/casadilego-rivelazione-del-2020-vince-x-factor-e-lancia-lalbum-desordio/"
+   },
+   {
+    "title": "Spotify Most Streamed Songs From The 60s",
+    "url": "https://kworb.net/spotify/songs_1960.html"
+   },
+   {
+    "title": "The Beatles - Spotify Top Songs",
+    "url": "https://kworb.net/spotify/artist/3WrFJ7ztbogyGnTHbHJFl2_songs.html"
+   },
+   {
+    "title": "The 20 Most-Streamed Beatles Songs",
+    "url": "https://ultimateclassicrock.com/most-streamed-beatles-songs/"
+   }
+  ],
+  "usage": {
+   "input_tokens": 76048,
+   "output_tokens": 2850,
+   "web_searches": 5,
+   "estimated_cost_usd": 0.4112,
+   "structured_output": true,
+   "continuations": 0
+  }
+ }
+}

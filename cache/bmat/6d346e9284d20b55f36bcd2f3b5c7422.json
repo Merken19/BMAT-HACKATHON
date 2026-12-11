@@ -1,0 +1,152 @@
+{
+ "key": "match|hendu|start=0|other_matches=true|yt:1oyOVUyNisQ",
+ "data": {
+  "request_id": "3dbb47584853",
+  "preset": "hendu",
+  "audio": {
+   "youtube_id": "1oyOVUyNisQ",
+   "download_attempts": 1,
+   "duration": 231.576,
+   "analyzed": {
+    "start": 0.0,
+    "duration": 60.0
+   },
+   "truncated": true
+  },
+  "matches": [
+   {
+    "start": 10,
+    "end": 50,
+    "confidence": 64.0,
+    "work": {
+     "iswc": "T0101629860",
+     "writers": [
+      "Lennon John Winston",
+      "Mccartney Paul James"
+     ]
+    },
+    "top_recording": {
+     "title": "Yesterday",
+     "artist": "The Beatles",
+     "isrc": "GBAYE0601477",
+     "spotify_popularity": 79,
+     "vericast_popularity": 837
+    },
+    "closest_recording": {
+     "title": "Yesterday",
+     "artist": "Casadilego"
+    },
+    "reference_start": 30.0,
+    "reference_end": 70.0,
+    "other_matches": [
+     {
+      "title": "Yesterday",
+      "artist": "Star Inc.",
+      "confidence": 64.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday",
+      "artist": "Banda  Andina del Perú",
+      "confidence": 64.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday",
+      "artist": "Romantic Flutes Orchestra",
+      "confidence": 64.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday",
+      "artist": "Keiko Lee",
+      "confidence": 63.0,
+      "hits": 2
+     },
+     {
+      "title": "Yesterday",
+      "artist": "Dinu Radu",
+      "confidence": 63.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday",
+      "artist": "The Liverpool Group",
+      "confidence": 63.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday - Kidz Version",
+      "artist": "Kidz",
+      "confidence": 60.0,
+      "hits": 2
+     },
+     {
+      "title": "Yesterday",
+      "artist": "Fausto Papetti",
+      "confidence": 50.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday",
+      "artist": "Boreas",
+      "confidence": 49.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday",
+      "artist": "Enigmatix",
+      "confidence": 48.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday",
+      "artist": "Simeon Shterev",
+      "confidence": 46.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday",
+      "artist": "Bizzi Dixon",
+      "confidence": 46.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday (feat. Sandro Gibellini Trio)",
+      "artist": "Marco Pasetto",
+      "confidence": 46.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday",
+      "artist": "NEIL DIAMOND",
+      "confidence": 46.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday (Instrumental)",
+      "artist": "Simone Del Freo",
+      "confidence": 35.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday",
+      "artist": "Earl Grant",
+      "confidence": 34.0,
+      "hits": 1
+     },
+     {
+      "title": "Yesterday (Tribute Version)",
+      "artist": "The Harmony Group",
+      "confidence": 33.0,
+      "hits": 1
+     }
+    ]
+   }
+  ],
+  "timing": {
+   "total_s": 33.22,
+   "processing_s": 1.832651000469923
+  }
+ }
+}

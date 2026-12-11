@@ -1,0 +1,5 @@
+[
+ {"song_id": "example", "label": "Original - \"Yesterday\", The Beatles (BMAT's 60 s example clip)", "kind": "original"},
+ {"song_id": "yt_1oyOVUyNisQ", "label": "Cover - \"Yesterday\" sung by Casadilego (YouTube): master is the cover's, publishing stays with Lennon/McCartney", "kind": "cover"},
+ {"song_id": "yt_rog8ou-ZepE", "label": "Sample - \"Ice Ice Baby\", Vanilla Ice (YouTube): samples Queen & David Bowie \"Under Pressure\" - Mercury, May, Taylor, Deacon, Bowie are co-writers", "kind": "sample"}
+]

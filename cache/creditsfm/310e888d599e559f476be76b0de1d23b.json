@@ -1,0 +1,88 @@
+{
+ "key": "GET /v1/iswc/T7021472197",
+ "data": {
+  "credits_id": "aa3cf7c3-7353-5907-b82e-2094cf135142",
+  "iswc": "T-702147219-7",
+  "song_title": "UNDER PRESSURE",
+  "alternative_titles": [],
+  "isrc_count": 8,
+  "isrcs": [
+   "BGA471805373",
+   "FR2X41605806",
+   "BGA471515594",
+   "FR10S1912744",
+   "GBBZH1400002",
+   "FR6V81002433",
+   "USQY51757822",
+   "FRZPA0702820"
+  ],
+  "songwriters": [],
+  "songwriter_count": 0,
+  "artist_names": [],
+  "updated_at": "2026-12-09T07:06:53.104+00:00",
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "free",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "alternative_titles",
+     "hint": "Alternative titles or translations of the composition.",
+     "value_example": "[\"Blinding Lights (Spanish version)\"]",
+     "risk_level": "low",
+     "contribution_type": "append"
+    },
+    {
+     "field": "songwriter_names",
+     "hint": "Songwriter names credited on this composition. From CISAC, MLC, or any PRO.",
+     "value_example": "[\"Abel Tesfaye\",\"Max Martin\",\"Oscar Holter\",\"Jason Quenneville\",\"Ahmad Balshe\"]",
+     "risk_level": "medium",
+     "contribution_type": "append"
+    },
+    {
+     "field": "artist_names",
+     "hint": "Performing artist names for the most prominent recordings of this work.",
+     "value_example": "[\"The Weeknd\"]",
+     "risk_level": "medium",
+     "contribution_type": "append"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "iswc",
+       "id": "T7021472197",
+       "field": "alternative_titles",
+       "value": null,
+       "type": "append"
+      },
+      {
+       "target": "iswc",
+       "id": "T7021472197",
+       "field": "songwriter_names",
+       "value": null,
+       "type": "append"
+      },
+      {
+       "target": "iswc",
+       "id": "T7021472197",
+       "field": "artist_names",
+       "value": null,
+       "type": "append"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}

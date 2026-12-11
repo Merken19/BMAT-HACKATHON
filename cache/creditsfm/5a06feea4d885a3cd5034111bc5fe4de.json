@@ -1,0 +1,254 @@
+{
+ "key": "GET /v1/isrc/USBB41400049",
+ "data": {
+  "credits_id": "71989583-0ed0-55a6-b20d-be4ca55a961f",
+  "isrc": "USBB41400049",
+  "recording_title": "I’ll Be Missing You",
+  "song_title": "I’ll Be Missing You",
+  "artist_names": [
+   "Puff Daddy & the Family",
+   "Faith Evans",
+   "112"
+  ],
+  "recording_artists": [
+   {
+    "name": "Puff Daddy & the Family",
+    "mbid": "2072f699-049a-4b78-b039-317a1c7cff94",
+    "isnis": [
+     "0000000098285956"
+    ],
+    "ipis": []
+   },
+   {
+    "name": "Faith Evans",
+    "mbid": "ebcd0bad-75ef-4203-b7b3-7af38a9ef198",
+    "isnis": [
+     "0000000078397707"
+    ],
+    "ipis": [
+     "00229509164"
+    ]
+   },
+   {
+    "name": "112",
+    "mbid": "9132d515-dc0e-4494-85ae-20f06eed14f9",
+    "isnis": [
+     "0000000115342845"
+    ],
+    "ipis": []
+   }
+  ],
+  "iswc": "T-917350960-9",
+  "release_date": "1997-07-28",
+  "match_status": "matched",
+  "songwriters": [
+   {
+    "name": "GORDON MATTHEW SUMNER",
+    "ipi": "00046741280",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "SONGS OF UNIVERSAL, INC.",
+      "ipi": "00353271280",
+      "role": "OriginalPublisher"
+     }
+    ]
+   }
+  ],
+  "performers": [
+   {
+    "name": "112",
+    "mbid": "9132d515-dc0e-4494-85ae-20f06eed14f9",
+    "role": "featured artist",
+    "attributes": [
+     "featured artist"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Faith Evans",
+    "mbid": "ebcd0bad-75ef-4203-b7b3-7af38a9ef198",
+    "role": "featured artist",
+    "attributes": [
+     "featured artist"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Michael Patterson",
+    "mbid": "7b854ae0-0ca5-4061-ba69-8d0e5a1b2288",
+    "role": "recording engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Michael Patterson",
+    "mbid": "7b854ae0-0ca5-4061-ba69-8d0e5a1b2288",
+    "role": "mixing engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Sean Combs",
+    "mbid": "cabb4fcf-4067-4ba5-908d-76ee66fcf0c6",
+    "role": "recording engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Sean Combs",
+    "mbid": "cabb4fcf-4067-4ba5-908d-76ee66fcf0c6",
+    "role": "mixing engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Sean Combs",
+    "mbid": "cabb4fcf-4067-4ba5-908d-76ee66fcf0c6",
+    "role": "producer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Stevie J",
+    "mbid": "4002a377-5446-49a8-8116-3ed6a9ea0eef",
+    "role": "producer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   }
+  ],
+  "platforms": [],
+  "mlc_song_code": "E64966",
+  "mlc_portal_url": "https://portal.themlc.com/catalog/work/E64966",
+  "sources": [
+   "credits_db",
+   "musicbrainz"
+  ],
+  "updated_at": "2026-12-02T09:52:12.201+00:00",
+  "upcs": [
+   "5059460135451",
+   "5059460136335",
+   "5059460145481",
+   "5059460157682",
+   "5059460162594",
+   "5059460164857",
+   "5059460203181",
+   "5059460323261",
+   "5059460396975",
+   "5059460455320",
+   "603497898749",
+   "786127301427",
+   "5059460199309",
+   "5059460247109",
+   "5059460174016",
+   "5059460075504",
+   "5059460259515",
+   "5059460409361",
+   "5059460278325"
+  ],
+  "codes": {
+   "isrc": "USBB41400049",
+   "iswc": {
+    "code": "T-917350960-9",
+    "organizations": [
+     "MusicBrainz"
+    ],
+    "verified": false
+   },
+   "mlc_song_code": {
+    "code": "E64966",
+    "organizations": [],
+    "verified": false
+   },
+   "upcs": [
+    "5059460135451",
+    "5059460136335",
+    "5059460145481",
+    "5059460157682",
+    "5059460162594",
+    "5059460164857",
+    "5059460203181",
+    "5059460323261",
+    "5059460396975",
+    "5059460455320",
+    "603497898749",
+    "786127301427",
+    "5059460199309",
+    "5059460247109",
+    "5059460174016",
+    "5059460075504",
+    "5059460259515",
+    "5059460409361",
+    "5059460278325"
+   ]
+  },
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "free",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "cover_art_url",
+     "hint": "Artwork URLs are retained only for internal provenance and are not emitted in the public CC-BY API.",
+     "value_example": "\"https://coverartarchive.org/release/<mbid>/front-500.jpg\"",
+     "risk_level": "low",
+     "contribution_type": "fill_null"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "isrc",
+       "id": "USBB41400049",
+       "field": "cover_art_url",
+       "value": null,
+       "type": "fill_null"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}

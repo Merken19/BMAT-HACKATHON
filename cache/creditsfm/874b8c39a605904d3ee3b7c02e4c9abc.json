@@ -1,0 +1,111 @@
+{
+ "key": "GET /v1/iswc/T3096277582",
+ "data": {
+  "credits_id": "775cb8ac-856f-5e97-b220-6ff40489761d",
+  "iswc": "T-309627758-2",
+  "song_title": "UNDER PRESSURE",
+  "alternative_titles": [],
+  "isrc_count": 12,
+  "isrcs": [
+   "ES50A1900651",
+   "BEY921298764",
+   "DEH742046305",
+   "USRE19700481",
+   "QM4TW1971818",
+   "DEKB71974194",
+   "DEAR41861496",
+   "DEH742034215",
+   "USUYG1336360",
+   "DEW872004154",
+   "ES50A1900650",
+   "GBULZ1501761"
+  ],
+  "songwriters": [
+   {
+    "name": "KEVIN GILLIAM",
+    "ipi": "00333892743",
+    "role": "ComposerLyricist",
+    "publishers": []
+   },
+   {
+    "name": "FRANKIE BEVERLY",
+    "ipi": "00064840766",
+    "role": "ComposerLyricist",
+    "publishers": []
+   },
+   {
+    "name": "RICARDO EMMANUEL BROWN",
+    "ipi": "00335948042",
+    "role": "ComposerLyricist",
+    "publishers": []
+   }
+  ],
+  "songwriter_count": 3,
+  "artist_names": [],
+  "updated_at": "2026-12-10T16:54:13.515+00:00",
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "free",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "alternative_titles",
+     "hint": "Alternative titles or translations of the composition.",
+     "value_example": "[\"Blinding Lights (Spanish version)\"]",
+     "risk_level": "low",
+     "contribution_type": "append"
+    },
+    {
+     "field": "songwriter_names",
+     "hint": "Songwriter names credited on this composition. From CISAC, MLC, or any PRO.",
+     "value_example": "[\"Abel Tesfaye\",\"Max Martin\",\"Oscar Holter\",\"Jason Quenneville\",\"Ahmad Balshe\"]",
+     "risk_level": "medium",
+     "contribution_type": "append"
+    },
+    {
+     "field": "artist_names",
+     "hint": "Performing artist names for the most prominent recordings of this work.",
+     "value_example": "[\"The Weeknd\"]",
+     "risk_level": "medium",
+     "contribution_type": "append"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "iswc",
+       "id": "T3096277582",
+       "field": "alternative_titles",
+       "value": null,
+       "type": "append"
+      },
+      {
+       "target": "iswc",
+       "id": "T3096277582",
+       "field": "songwriter_names",
+       "value": null,
+       "type": "append"
+      },
+      {
+       "target": "iswc",
+       "id": "T3096277582",
+       "field": "artist_names",
+       "value": null,
+       "type": "append"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}

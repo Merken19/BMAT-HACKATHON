@@ -1,0 +1,100 @@
+{
+ "key": "match|hendu|start=0|other_matches=true|yt:fPO76Jlnz6c",
+ "data": {
+  "request_id": "3347e33a7bcc",
+  "preset": "hendu",
+  "audio": {
+   "youtube_id": "fPO76Jlnz6c",
+   "download_attempts": 1,
+   "duration": 256.235,
+   "analyzed": {
+    "start": 0.0,
+    "duration": 60.0
+   },
+   "truncated": true
+  },
+  "matches": [
+   {
+    "start": 10,
+    "end": 50,
+    "confidence": 162.0,
+    "work": {
+     "iswc": "T0711828339",
+     "writers": [
+      "Ivey Artis L Jr",
+      "Rasheed Douglas B",
+      "Sanders Larry James",
+      "Wonder Stevie"
+     ]
+    },
+    "top_recording": {
+     "title": "Gangsta's Paradise (feat. L.V.)",
+     "artist": "Coolio",
+     "isrc": "USTB10250016",
+     "spotify_popularity": 32,
+     "vericast_popularity": 5934
+    },
+    "closest_recording": {
+     "title": "Gangsta's Paradise",
+     "artist": "Coolio"
+    },
+    "reference_start": 40.0,
+    "reference_end": 80.0,
+    "other_matches": [
+     {
+      "title": "Gangstas Paradise",
+      "artist": "Enisbrv, Zip, Yunusext.",
+      "confidence": 162.0,
+      "hits": 5
+     },
+     {
+      "title": "Gangsta's Paradise",
+      "artist": "Coolio feat. L.V.",
+      "confidence": 96.0,
+      "hits": 3
+     },
+     {
+      "title": "Gangsta's Paradise",
+      "artist": "Coolio + L.V.",
+      "confidence": 92.0,
+      "hits": 3
+     },
+     {
+      "title": "Gangsta S Paradise",
+      "artist": "Coolio",
+      "confidence": 92.0,
+      "hits": 2
+     },
+     {
+      "title": "Gangsta's Paradise",
+      "artist": "Coolio, L.V.",
+      "confidence": 88.0,
+      "hits": 3
+     },
+     {
+      "title": "Gangsta's Paradise (Extended Version)",
+      "artist": "Coolio, Holy Priest And 1 World",
+      "confidence": 47.0,
+      "hits": 1
+     },
+     {
+      "title": "Gangsta's Paradise (Alternative Sound Planet Remix)",
+      "artist": "Speedogang",
+      "confidence": 39.0,
+      "hits": 1
+     },
+     {
+      "title": "Gangsta's Paradise",
+      "artist": "Falling In Reverse",
+      "confidence": 38.0,
+      "hits": 1
+     }
+    ]
+   }
+  ],
+  "timing": {
+   "total_s": 44.219,
+   "processing_s": 1.7029405944049358
+  }
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "key": "research|claude-opus-5-5|example",
+ "data": {
+  "song_id": "example",
+  "model": "claude-opus-5-5",
+  "summary": "I found sources for the main money chain, but most percentages are still missing. The Beatles' \"Yesterday\" (2009 remaster) shows about 909.6M Spotify streams on Kworb. Its master is administered by Calderstone Productions, part of Universal Music Group, together with Apple Corps. The song is published by Sony/ATV, now Sony Music Publishing, which got the Lennon–McCartney songs through ATV/Northern Songs. I found no published writer splits, no stated deal type, no samples and no society for Lennon.",
+  "global_streams": {
+   "value": 909566567,
+   "platform": "Spotify (via Kworb), The Beatles - Yesterday (Remastered 2009)",
+   "as_of": "Kworb live page at research time (exact date not shown). Chartmasters showed 899,837,858 and Kworb's 1960s list showed 908,500,999 in earlier snapshots.",
+   "url": "https://www.kworb.net/spotify/songs.html",
+   "note": "This is the Spotify count for the main Beatles recording only. Chartmasters gives about 1.469B for all on-demand audio (AOD total) for the same track (https://chartmasters.org/artist/the-beatles/). Not checked: whether ISRC GBAYE0601477 is this exact Spotify track.",
+   "verified": true
+  },
+  "label": {
+   "name": "Calderstone Productions Limited (a division of Universal Music Group) / Apple Corps Ltd",
+   "url": "https://en.wikipedia.org/wiki/Calderstone_Productions",
+   "note": "Calderstone is the UMG/UMe subsidiary that administers the Beatles' recorded catalogue. The Beatles' releases carry the line ℗ Calderstone Productions Limited (a division of Universal Music Group) / Apple Corps Ltd (e.g. https://music.apple.com/us/album/1/1440833098).",
+   "verified": true
+  },
+  "artist_royalty": null,
+  "writer_shares": [],
+  "publisher_deals": [
+   {
+    "publisher": "Sony Music Publishing (formerly Sony/ATV Music Publishing)",
+    "writer": "John Lennon; Paul McCartney",
+    "deal_type": "unknown",
+    "publisher_retention_mechanical": 0,
+    "publisher_retention_performance_share": 0,
+    "url": "https://en.wikipedia.org/wiki/Sony_Music_Publishing",
+    "note": "ATV bought Northern Songs, the Lennon–McCartney publisher, in 1969. Michael Jackson bought ATV in 1985, and it was later merged into Sony/ATV, renamed Sony Music Publishing in 2021. No source states a writer deal type, so retentions are left at 0 (not applicable), not estimated. McCartney sued in 2017 to reclaim his US rights in songs including \"Yesterday\" and settled confidentially with Sony/ATV in June 2017 (https://fortune.com/2017/06/30/sony-beatles-copyright/).",
+    "verified": true
+   }
+  ],
+  "writer_societies": [
+   {
+    "writer": "Paul McCartney",
+    "society": "PRS for Music",
+    "url": "https://www.prsformusic.com/press/2013/prs-for-music-reaches-landmark-100000th-member",
+    "verified": true
+   }
+  ],
+  "samples": [],
+  "corrections": [
+   {
+    "field": "label",
+    "old": "unknown",
+    "new": "Calderstone Productions Limited (Universal Music Group) / Apple Corps Ltd",
+    "why": "The Beatles' recorded catalogue has been administered by UMG's Calderstone Productions since UMG acquired EMI, and releases carry the Calderstone/Apple Corps ℗ line.",
+    "url": "https://en.wikipedia.org/wiki/Calderstone_Productions",
+    "verified": true
+   },
+   {
+    "field": "publisher name",
+    "old": "SONY/ATV TUNES LLC",
+    "new": "Sony Music Publishing (formerly Sony/ATV Music Publishing)",
+    "why": "Sony/ATV Music Publishing was renamed Sony Music Publishing in 2021. Source: Wikipedia's Sony Music Publishing article (\"Formerly: Sony/ATV Music Publishing (1995–2021)\"). That source names the parent company; I did not confirm the current name of the specific SONY/ATV TUNES LLC entity.",
+    "url": "https://en.wikipedia.org/wiki/Sony_Music_Publishing",
+    "verified": true
+   }
+  ],
+  "sources": [
+   {
+    "title": "Kworb – Spotify most streamed songs",
+    "url": "https://www.kworb.net/spotify/songs.html"
+   },
+   {
+    "title": "Kworb – Spotify most streamed songs from the 60s",
+    "url": "https://kworb.net/spotify/songs_1960.html"
+   },
+   {
+    "title": "Chartmasters – The Beatles",
+    "url": "https://chartmasters.org/artist/the-beatles/"
+   },
+   {
+    "title": "Calderstone Productions – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Calderstone_Productions"
+   },
+   {
+    "title": "Apple Music – The Beatles 1 (℗ Calderstone/Apple Corps)",
+    "url": "https://music.apple.com/us/album/1/1440833098"
+   },
+   {
+    "title": "Sony Music Publishing – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sony_Music_Publishing"
+   },
+   {
+    "title": "Northern Songs – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Northern_Songs"
+   },
+   {
+    "title": "Fortune – Sony, McCartney settle Beatles copyright suit",
+    "url": "https://fortune.com/2017/06/30/sony-beatles-copyright/"
+   },
+   {
+    "title": "PRS for Music – 100,000th member press release",
+    "url": "https://www.prsformusic.com/press/2013/prs-for-music-reaches-landmark-100000th-member"
+   }
+  ],
+  "search_results_seen": [
+   {
+    "title": "Sony/ATV Music Publishing",
+    "url": "https://ideas.fandom.com/wiki/Sony/ATV_Music_Publishing"
+   },
+   {
+    "title": "Sony/ATV Music Publishing",
+    "url": "https://princesspictures.fandom.com/wiki/Sony/ATV_Music_Publishing"
+   },
+   {
+    "title": "Sony Music Publishing",
+    "url": "https://en.wikipedia.org/wiki/Sony_Music_Publishing"
+   },
+   {
+    "title": "How the Beatles Formed Northern Songs Publishing Company",
+    "url": "https://ultimateclassicrock.com/beatles-northern-songs/"
+   },
+   {
+    "title": "Northern Songs",
+    "url": "https://en.wikipedia.org/wiki/Northern_Songs"
+   },
+   {
+    "title": "Who Owns the Rights to The Beatles Music? Sony, UMG",
+    "url": "https://www.ownswho.com/articles/who-owns-the-rights-to-the-beatles-music"
+   },
+   {
+    "title": "Northern Songs — overview",
+    "url": "https://factrail.ai/organizations/northern-songs"
+   },
+   {
+    "title": "Who Owns The Rights To The Beatles Songs? A Friendly Guide To The Current Ownership",
+    "url": "https://richniches.com/who-owns-the-rights-to-the-beatles-songs/"
+   },
+   {
+    "title": "Sony Music Publishing — Grokipedia",
+    "url": "https://grokipedia.com/page/Sony_Music_Publishing"
+   },
+   {
+    "title": "Sony Music Publishing Explained",
+    "url": "https://everything.explained.today/Sony_Music_Publishing/"
+   },
+   {
+    "title": "The Beatles — Yesterday - Remastered 2009 - playlist by JOSH",
+    "url": "https://open.spotify.com/playlist/6vJXVNGVPVh6Ok7w8e6zpn"
+   },
+   {
+    "title": "The Beatles - Album Sales, Streaming & Chart Stats",
+    "url": "https://chartmasters.org/artist/the-beatles/"
+   },
+   {
+    "title": "5 of the Most-Streamed Beatles Songs and Why We Love Them - American Songwriter",
+    "url": "https://americansongwriter.com/5-of-the-most-streamed-beatles-songs-and-why-we-love-them/"
+   },
+   {
+    "title": "The Beatles Yesterday And Today (Remastered) - playlist by Rigsterr",
+    "url": "https://open.spotify.com/playlist/5SEmulcstPBrcqlo9vBUmw"
+   },
+   {
+    "title": "The Beatles: Yesterday and Today (The U.S. Album - 1966) - playlist by Nick Barré",
+    "url": "https://open.spotify.com/playlist/32ai0I078bmVXhJCYLkstV"
+   },
+   {
+    "title": "The Beatles - Spotify Top Songs",
+    "url": "https://kworb.net/spotify/artist/3WrFJ7ztbogyGnTHbHJFl2_songs.html"
+   },
+   {
+    "title": "Songs From Yesterday - The Movie: The Beatles’ Original Versions - playlist by The Beatles",
+    "url": "https://open.spotify.com/playlist/1FcR0bEB2uz3iOWhk7njJL"
+   },
+   {
+    "title": "Paul McCartney is a songwriter",
+    "url": "https://artists.spotify.com/songwriter/6ZJf7xu1I7CNQsO77AfoM6"
+   },
+   {
+    "title": "The Beatles Spotify Streams: Every Song Ranked, Totals and Daily Plays",
+    "url": "https://chartrank.app/artist/the-beatles/"
+   },
+   {
+    "title": "The Beatles - Spotify Statistics & Monthly Listeners",
+    "url": "https://www.musicmetricsvault.com/artists/the-beatles/3WrFJ7ztbogyGnTHbHJFl2"
+   },
+   {
+    "title": "Paul McCartney sues Sony over Beatles songs • The Paul McCartney Project",
+    "url": "https://www.the-paulmccartney-project.com/2017/01/paul-mccartney-sues-sony-over-beatles-songs/"
+   },
+   {
+    "title": "Paul McCartney settles with Sony over Beatles songs rights • The Paul McCartney Project",
+    "url": "https://www.the-paulmccartney-project.com/2017/06/paul-mccartney-settles-with-sony-over-beatles-songs-rights/"
+   },
+   {
+    "title": "A Paul McCartney / Sony-ATV Brief",
+    "url": "https://www.thembj.org/2017/08/a-paul-mccartney-sony-atv-brief/"
+   },
+   {
+    "title": "Paul McCartney Settles with Sony/ATV to Reclaim Beatles Copyright",
+    "url": "https://fortune.com/2017/06/30/sony-beatles-copyright/"
+   },
+   {
+    "title": "Paul McCartney Sues Sony Over Beatles Music",
+    "url": "https://www.rollingstone.com/music/music-news/paul-mccartney-sues-sony-over-beatles-music-191827/"
+   },
+   {
+    "title": "How Paul McCartney and John Lennon Lost Ownership Of The Beatles Catalogue",
+    "url": "https://www.celebritynetworth.com/articles/entertainment-articles/how-michael-jackson-bought-the-beatles-catalogue-then-turned-it-into-a-billion-music-empire/"
+   },
+   {
+    "title": "Paul McCartney Beatles Lawsuit (Updated December 2026)",
+    "url": "https://lawfold.com/paul-mccartney-beatles-lawsuit/"
+   },
+   {
+    "title": "sony beatles copyright",
+    "url": "https://dc.fortune.com/2017/06/30/sony-beatles-copyright"
+   },
+   {
+    "title": "Paul McCartney Sues Sony to Regain Rights to Beatles Songs",
+    "url": "https://tagteam.harvard.edu/hub_feeds/3415/feed_items/2213624"
+   },
+   {
+    "title": "PRS for Music reaches landmark 100,000th member",
+    "url": "https://www.prsformusic.com/press/2013/prs-for-music-reaches-landmark-100000th-member"
+   },
+   {
+    "title": "Paul McCartney, Elton John Challenge PRS' Songwriting Royalty System",
+    "url": "https://www.billboard.com/pro/paul-mccartney-elton-john-letters-prs-songwriters/"
+   },
+   {
+    "title": "High profile songwriters express concern about PRS transparency, accuracy and admin costs",
+    "url": "https://completemusicupdate.com/high-profile-songwriters-express-concern-about-prs-transparency-accuracy-and-admin-costs/"
+   },
+   {
+    "title": "Prominent songwriters grill PRS for Music about admin costs - Music Ally",
+    "url": "https://musically.com/2025/10/09/prominent-songwriters-grill-prs-for-music-about-admin-costs/"
+   },
+   {
+    "title": "Cover versions by Paul McCartney",
+    "url": "https://secondhandsongs.com/artist/588/covers"
+   },
+   {
+    "title": "Paul McCartney",
+    "url": "https://secondhandsongs.com/artist/588/summary"
+   },
+   {
+    "title": "Artist: Paul McCartney",
+    "url": "https://secondhandsongs.com/artist/588/all"
+   },
+   {
+    "title": "Songs written by Paul McCartney",
+    "url": "https://secondhandsongs.com/artist/588/works"
+   },
+   {
+    "title": "Paul McCartney",
+    "url": "https://secondhandsongs.com/artist/588"
+   },
+   {
+    "title": "PRS for Music — Grokipedia",
+    "url": "https://grokipedia.com/page/PRS_for_Music"
+   },
+   {
+    "title": "Spotify Most Streamed Songs From The 60s",
+    "url": "https://kworb.net/spotify/songs_1960.html"
+   }
+  ],
+  "usage": {
+   "input_tokens": 58510,
+   "output_tokens": 4226,
+   "web_searches": 6,
+   "estimated_cost_usd": 0.3786,
+   "structured_output": true,
+   "continuations": 0
+  }
+ }
+}

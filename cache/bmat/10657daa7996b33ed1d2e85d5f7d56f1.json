@@ -1,0 +1,98 @@
+{
+ "key": "match|hendu|start=0|other_matches=true|yt:rog8ou-ZepE",
+ "data": {
+  "request_id": "1f07931d4e5b",
+  "preset": "hendu",
+  "audio": {
+   "youtube_id": "rog8ou-ZepE",
+   "download_attempts": 1,
+   "duration": 237.113,
+   "analyzed": {
+    "start": 0.0,
+    "duration": 60.0
+   },
+   "truncated": true
+  },
+  "matches": [
+   {
+    "start": 10,
+    "end": 50,
+    "confidence": 99.0,
+    "work": {
+     "iswc": "T9002450795",
+     "writers": [
+      "A Brown",
+      "Brian May",
+      "David Jones",
+      "Frederick Mercury",
+      "John Deacon",
+      "Mario Johnson",
+      "Roger Taylor",
+      "Winkle Van"
+     ]
+    },
+    "top_recording": {
+     "title": "Ice Ice Baby (Radio Edit)",
+     "artist": "Vanilla Ice",
+     "isrc": "USCA29001716",
+     "spotify_popularity": 32,
+     "vericast_popularity": 1034
+    },
+    "closest_recording": {
+     "title": "Ice Ice Baby (Radio Edit)",
+     "artist": "Vanilla Ice"
+    },
+    "reference_start": 40.0,
+    "reference_end": 80.0,
+    "other_matches": [
+     {
+      "title": "Ice Ice Baby (Edit)",
+      "artist": "Vanilla Ice",
+      "confidence": 99.0,
+      "hits": 4
+     },
+     {
+      "title": "Ice Ice Baby",
+      "artist": "Vanilla Ice",
+      "confidence": 98.0,
+      "hits": 4
+     },
+     {
+      "title": "Ice Ice Baby",
+      "artist": "Vanilla Ice",
+      "confidence": 88.0,
+      "hits": 5
+     },
+     {
+      "title": "Ice Ice Baby",
+      "artist": "Vanilla Ice",
+      "confidence": 71.0,
+      "hits": 5
+     },
+     {
+      "title": "Ice Ice Baby (Re-Recorded / Remastered)",
+      "artist": "Vanilla Ice",
+      "confidence": 44.0,
+      "hits": 1
+     },
+     {
+      "title": "Ice Ice Baby",
+      "artist": "ヴァニラ・アイス",
+      "confidence": 44.0,
+      "hits": 1
+     },
+     {
+      "title": "Ice Ice Baby",
+      "artist": "The Hit Crew",
+      "confidence": 44.0,
+      "hits": 1
+     }
+    ]
+   }
+  ],
+  "timing": {
+   "total_s": 32.682,
+   "processing_s": 2.0666423104703426
+  }
+ }
+}

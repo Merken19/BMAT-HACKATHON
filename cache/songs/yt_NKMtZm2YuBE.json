@@ -1,0 +1,375 @@
+{
+ "song_id": "yt_NKMtZm2YuBE",
+ "input": {
+  "kind": "youtube",
+  "label": "YouTube NKMtZm2YuBE",
+  "youtube_id": "NKMtZm2YuBE"
+ },
+ "status": "matched",
+ "message": null,
+ "bmat": {
+  "request_id": "48b008523753",
+  "confidence": 96.0,
+  "start": 20,
+  "end": 50,
+  "preset": "hendu",
+  "matches_in_clip": 1,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 48b008523753",
+   "verified": true
+  }
+ },
+ "is_cover": false,
+ "cover_note": null,
+ "work": {
+  "title": "I’ll Be Missing You",
+  "iswc": "T-917350960-9",
+  "mlc_url": "https://portal.themlc.com/catalog/work/E64966",
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-917350960-9",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  }
+ },
+ "recording": {
+  "title": "I'll Be Missing You (feat. Faith Evans & 112)",
+  "artist": "Puff Daddy",
+  "isrc": "USBB41400049",
+  "release_date": "1997-07-28",
+  "spotify_popularity": 76,
+  "vericast_popularity": 207,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "top_recording (most representative recording of the work)",
+   "verified": true
+  }
+ },
+ "closest": {
+  "title": "I Ll Be Missing You (Ft. Faith Evans)",
+  "artist": "Puff Daddy",
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "closest_recording (what your audio sounds most like)",
+   "verified": true
+  }
+ },
+ "master_artist": "Puff Daddy",
+ "writers": [
+  {
+   "name": "GORDON MATTHEW SUMNER",
+   "ipi": "00046741280",
+   "role": "ComposerLyricist",
+   "publishers": [
+    {
+     "name": "SONGS OF UNIVERSAL, INC.",
+     "ipi": "00353271280",
+     "role": "OriginalPublisher"
+    }
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-917350960-9",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   },
+   "share": 1.0,
+   "share_basis": "equal split (assumed) - BMAT and credits.fm publish no split percentages"
+  }
+ ],
+ "publishers": [
+  {
+   "name": "SONGS OF UNIVERSAL, INC.",
+   "ipi": "00353271280",
+   "role": "OriginalPublisher",
+   "writers": [
+    "GORDON MATTHEW SUMNER"
+   ],
+   "source": {
+    "name": "credits.fm",
+    "url": "https://api.credits.fm/v1/iswc/T-917350960-9",
+    "detail": "songwriters, IPIs, publisher chain",
+    "verified": true
+   }
+  }
+ ],
+ "covers": {
+  "bmat_count": 6,
+  "cover_count": 4,
+  "same_artist_count": 2,
+  "original_artist": "Puff Daddy",
+  "items": [
+   {
+    "title": "I'll be missing you - (every breath you take)",
+    "artist": "Puff Daddy",
+    "confidence": 96.0,
+    "hits": 4,
+    "same_artist": true
+   },
+   {
+    "title": "I'll Be Missing You",
+    "artist": "Puff Daddy & Faith Evans (Featuring 112)",
+    "confidence": 71.0,
+    "hits": 3,
+    "same_artist": false
+   },
+   {
+    "title": "I'll Be Missing You (feat. Faith Evans & 112)",
+    "artist": "Puff Daddy",
+    "confidence": 71.0,
+    "hits": 2,
+    "same_artist": true
+   },
+   {
+    "title": "I'll Be Missing You",
+    "artist": "Puff Daddy & The Family",
+    "confidence": 70.0,
+    "hits": 2,
+    "same_artist": false
+   },
+   {
+    "title": "I'll Be Missing You",
+    "artist": "Faith Evans, Puff Daddy",
+    "confidence": 68.0,
+    "hits": 2,
+    "same_artist": false
+   },
+   {
+    "title": "I'll Be Missing You",
+    "artist": "Puff Daddy, Faith Evans, 112",
+    "confidence": 59.0,
+    "hits": 2,
+    "same_artist": false
+   }
+  ],
+  "creditsfm_recording_count": 6,
+  "source": {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+   "verified": true
+  }
+ },
+ "samples": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "work",
+    "type": "work",
+    "label": "I’ll Be Missing You",
+    "sub": "ISWC T-917350960-9",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-917350960-9",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "recording",
+    "type": "recording",
+    "label": "I'll Be Missing You (feat. Faith Evans & 112)",
+    "sub": "ISRC USBB41400049 - original / best-known recording",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "artist:Puff Daddy",
+    "type": "artist",
+    "label": "Puff Daddy",
+    "sub": "recording artist",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "top_recording (most representative recording of the work)",
+     "verified": true
+    }
+   },
+   {
+    "id": "label",
+    "type": "label",
+    "label": "Record label: unknown",
+    "sub": "not in BMAT or credits.fm - use Research",
+    "source": {
+     "name": "credits.fm",
+     "url": null,
+     "detail": "credits.fm has no label data",
+     "verified": false
+    }
+   },
+   {
+    "id": "writer:GORDON MATTHEW SUMNER",
+    "type": "writer",
+    "label": "GORDON MATTHEW SUMNER",
+    "sub": "IPI 00046741280 - 100.0% (assumed equal)",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-917350960-9",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "pub:songsofuniversalinc:OriginalPublisher",
+    "type": "publisher",
+    "label": "SONGS OF UNIVERSAL, INC.",
+    "sub": "OriginalPublisher - IPI 00353271280",
+    "source": {
+     "name": "credits.fm",
+     "url": "https://api.credits.fm/v1/iswc/T-917350960-9",
+     "detail": "songwriters, IPIs, publisher chain",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:0",
+    "type": "cover",
+    "label": "Puff Daddy & Faith Evans (Featuring 112)",
+    "sub": "\"I'll Be Missing You\" - conf 71.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:1",
+    "type": "cover",
+    "label": "Puff Daddy & The Family",
+    "sub": "\"I'll Be Missing You\" - conf 70.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:2",
+    "type": "cover",
+    "label": "Faith Evans, Puff Daddy",
+    "sub": "\"I'll Be Missing You\" - conf 68.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "cover:3",
+    "type": "cover",
+    "label": "Puff Daddy, Faith Evans, 112",
+    "sub": "\"I'll Be Missing You\" - conf 59.0",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   },
+   {
+    "id": "same_artist_versions",
+    "type": "covers_more",
+    "label": "2 other versions by Puff Daddy",
+    "sub": "remasters / live / mixes - not covers (BMAT other_matches)",
+    "source": {
+     "name": "BMAT",
+     "url": "https://hackathon-api.bmat.me/v1/match",
+     "detail": "other_matches: other recordings in the BMAT index that matched this audio",
+     "verified": true
+    }
+   }
+  ],
+  "links": [
+   {
+    "source": "artist:Puff Daddy",
+    "target": "recording",
+    "label": "performs"
+   },
+   {
+    "source": "recording",
+    "target": "work",
+    "label": "recording of"
+   },
+   {
+    "source": "label",
+    "target": "recording",
+    "label": "owns master (?)"
+   },
+   {
+    "source": "writer:GORDON MATTHEW SUMNER",
+    "target": "work",
+    "label": "wrote"
+   },
+   {
+    "source": "writer:GORDON MATTHEW SUMNER",
+    "target": "pub:songsofuniversalinc:OriginalPublisher",
+    "label": "published by"
+   },
+   {
+    "source": "cover:0",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "cover:1",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "cover:2",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "cover:3",
+    "target": "work",
+    "label": "cover of"
+   },
+   {
+    "source": "same_artist_versions",
+    "target": "work",
+    "label": "versions of"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "BMAT",
+   "url": "https://hackathon-api.bmat.me/v1/match",
+   "detail": "preset hendu, request_id 48b008523753",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/iswc/T-917350960-9",
+   "detail": "songwriters, IPIs, publisher chain",
+   "verified": true
+  },
+  {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/USBB41400049",
+   "detail": "recording credits",
+   "verified": true
+  }
+ ],
+ "relationships_checked": {
+  "count": 0,
+  "source": {
+   "name": "credits.fm",
+   "url": "https://api.credits.fm/v1/isrc/USBB41400049/relationships",
+   "detail": null,
+   "verified": true
+  }
+ }
+}

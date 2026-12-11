@@ -1,0 +1,11 @@
+{
+ "key": "GET /v1/isrc/GBAYE0601477/relationships",
+ "data": {
+  "isrc": "GBAYE0601477",
+  "type": "all",
+  "direction": "both",
+  "count": 0,
+  "relationships": [],
+  "edges": []
+ }
+}

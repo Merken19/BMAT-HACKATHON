@@ -1,0 +1,331 @@
+{
+ "key": "GET /v1/isrc/GBAYE0601477",
+ "data": {
+  "credits_id": "cdd174e3-c9a6-5149-8a87-cbe9dfb4a97d",
+  "isrc": "GBAYE0601477",
+  "recording_title": "Yesterday",
+  "song_title": "YESTERDAY",
+  "artist_names": [
+   "The Beatles"
+  ],
+  "recording_artists": [
+   {
+    "name": "The Beatles",
+    "mbid": "b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d",
+    "isnis": [
+     "0000000121707484"
+    ],
+    "ipis": []
+   }
+  ],
+  "iswc": "T-010162986-0",
+  "release_date": "1987-01-01",
+  "match_status": "matched",
+  "songwriters": [
+   {
+    "name": "JOHN LENNON",
+    "ipi": "00017798450",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "SONY/ATV TUNES LLC",
+      "ipi": "00338164558",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "SONY/ATV TUNES LLC",
+      "ipi": "00338164558",
+      "role": "OriginalPublisher"
+     }
+    ]
+   },
+   {
+    "name": "PAUL JAMES MCCARTNEY",
+    "ipi": "00018873266",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "SONY/ATV TUNES LLC",
+      "ipi": "00338164558",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "SONY/ATV TUNES LLC",
+      "ipi": "00338164558",
+      "role": "OriginalPublisher"
+     }
+    ]
+   }
+  ],
+  "performers": [
+   {
+    "name": "George Martin",
+    "mbid": "26fa8b67-6c7f-406c-ad64-a1d070092df2",
+    "role": "producer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Norman Smith",
+    "mbid": "3c4092d7-0b4b-4cc1-8098-eb2ebb43a1ca",
+    "role": "engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs",
+     "mb"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Paul McCartney",
+    "mbid": "ba550d0e-adac-4864-b88b-407cab5e76af",
+    "role": "acoustic guitar",
+    "attributes": [
+     "acoustic guitar",
+     "guitar",
+     "lead guitar",
+     "lead vocals",
+     "vocals"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "mb",
+     "discogs"
+    ],
+    "verified": true
+   },
+   {
+    "name": "Francisco Gabarro",
+    "mbid": "3da2cc91-a59e-4669-84a3-da196d86c2db",
+    "role": "cello",
+    "attributes": [
+     "cello"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "mb"
+    ],
+    "verified": false
+   },
+   {
+    "name": "George Harrison",
+    "mbid": "42a8f507-8412-4611-854f-926571049fa0",
+    "role": "lead guitar",
+    "attributes": [
+     "lead guitar"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "George Martin",
+    "mbid": "26fa8b67-6c7f-406c-ad64-a1d070092df2",
+    "role": "mixing engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "mb"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Guy Massey",
+    "mbid": "13840f44-af26-4f5b-b01d-1f180481ae91",
+    "role": "mastering engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Kenneth Essex",
+    "mbid": "43ae16e3-7f9d-446e-8516-41026fabf998",
+    "role": "viola",
+    "attributes": [
+     "viola"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "mb"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Phil McDonald",
+    "mbid": "91e7ebdb-07b3-4819-b269-08dab097e0ba",
+    "role": "engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "mb"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Sidney Sax",
+    "mbid": "f8b6b5e9-28e2-4582-86ad-1a7c15174651",
+    "role": "violin",
+    "attributes": [
+     "violin"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "mb"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Steve Rooke",
+    "mbid": "15664079-d11d-4fb4-b938-25640a6f48e1",
+    "role": "mastering engineer",
+    "attributes": [],
+    "credit_type": "producer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Tony Gilbert",
+    "mbid": "56908419-3ab8-447b-a9da-7165a4f77e28",
+    "role": "violin",
+    "attributes": [
+     "violin"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "mb"
+    ],
+    "verified": false
+   },
+   {
+    "name": "Unknown Artist",
+    "mbid": "125ec42a-7229-4250-afc5-e057484327fe",
+    "role": "performer",
+    "attributes": [
+     "performer",
+     "strings"
+    ],
+    "credit_type": "performer",
+    "sources": [
+     "discogs"
+    ],
+    "verified": false
+   }
+  ],
+  "platforms": [],
+  "mlc_song_code": "YD5TIH",
+  "mlc_portal_url": "https://portal.themlc.com/catalog/work/YD5TIH",
+  "sources": [
+   "credits_db",
+   "musicbrainz"
+  ],
+  "updated_at": "2026-11-19T04:30:44.531+00:00",
+  "upcs": [
+   "00602537668984",
+   "00602547670052",
+   "00602547670243",
+   "00602567725527",
+   "00602567786368",
+   "0724352932528",
+   "077774643917",
+   "077774643924",
+   "077779703623",
+   "094638241515",
+   "094638241522",
+   "123456789012",
+   "4601620202032",
+   "4607016131405",
+   "4988005867636",
+   "4988006739994",
+   "4988006786875",
+   "4988006873506",
+   "4988006873605",
+   "4988006882898"
+  ],
+  "codes": {
+   "isrc": "GBAYE0601477",
+   "iswc": {
+    "code": "T-010162986-0",
+    "organizations": [
+     "MLC"
+    ],
+    "verified": false
+   },
+   "mlc_song_code": {
+    "code": "YD5TIH",
+    "organizations": [],
+    "verified": false
+   },
+   "upcs": [
+    "00602537668984",
+    "00602547670052",
+    "00602547670243",
+    "00602567725527",
+    "00602567786368",
+    "0724352932528",
+    "077774643917",
+    "077774643924",
+    "077779703623",
+    "094638241515",
+    "094638241522",
+    "123456789012",
+    "4601620202032",
+    "4607016131405",
+    "4988005867636",
+    "4988006739994",
+    "4988006786875",
+    "4988006873506",
+    "4988006873605",
+    "4988006882898"
+   ]
+  },
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "guest",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "cover_art_url",
+     "hint": "Artwork URLs are retained only for internal provenance and are not emitted in the public CC-BY API.",
+     "value_example": "\"https://coverartarchive.org/release/<mbid>/front-500.jpg\"",
+     "risk_level": "low",
+     "contribution_type": "fill_null"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "isrc",
+       "id": "GBAYE0601477",
+       "field": "cover_art_url",
+       "value": null,
+       "type": "fill_null"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}

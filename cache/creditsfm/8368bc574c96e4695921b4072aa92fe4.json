@@ -1,0 +1,434 @@
+{
+ "key": "GET /v1/iswc/T-900245079-5",
+ "data": {
+  "credits_id": "998073ea-0559-5924-b9a1-d902ac144cdc",
+  "iswc": "T-900245079-5",
+  "song_title": "Ice Ice Baby",
+  "alternative_titles": [],
+  "isrc_count": 212,
+  "isrcs": [
+   "ART0G1804763",
+   "ATR980002793",
+   "AUDD31401356",
+   "AUDD31403233",
+   "AUDD31500596",
+   "AUDD31702284",
+   "AUMW41004503",
+   "AUQ0L2402675",
+   "AUQ0L2408187",
+   "AUQ0L2410382",
+   "AUUS00635039",
+   "AUV401436238",
+   "AUV401436767",
+   "AUV401469631",
+   "AUV401472017",
+   "AUV401476206",
+   "AUV401476442",
+   "AUV401477723",
+   "AUV401494929",
+   "AUV401497049",
+   "AUV401903535",
+   "AUV401910839",
+   "AUV401935926",
+   "AUXN22062419",
+   "AUXN22062420",
+   "AUXN22062421",
+   "AUXN22063287",
+   "AUXN22098290",
+   "AUXN22120666",
+   "AUXN22196769",
+   "AUXN22198135",
+   "AUXN22206528",
+   "AUXN22224166",
+   "AUXN22227192",
+   "AUXN22229290",
+   "AUXN22235467",
+   "AUXN22239547",
+   "AUXN22243519",
+   "AUXN22244298",
+   "AUXN22248765",
+   "AUXN22250098",
+   "AUXN22252110",
+   "AUXN22279821",
+   "AUXN22310075",
+   "AUXN22345647",
+   "AUXN22346080",
+   "AUXN22351294",
+   "AUXN22352283",
+   "AUXN22352310",
+   "AUXN22352373",
+   "AUXN22356821",
+   "AUXN22366281",
+   "AUXN22366282",
+   "AUXN22366457",
+   "AUXN22397346",
+   "AUXN22398116",
+   "AUXN22398152",
+   "AUXN22401716",
+   "AUXN22402963",
+   "AUXN22403141",
+   "AUXN22412049",
+   "AUXN22412174",
+   "AUXN22412720",
+   "AUXN22417248",
+   "AUXN22417277",
+   "AUXN22417328",
+   "AUXN22417411",
+   "AUXN22417660",
+   "AUXN22417976",
+   "AUXN22423935",
+   "AUXN22424718",
+   "AUXN22436384",
+   "AUXN22442328",
+   "AUXN22442361",
+   "AUXN22510244",
+   "AUXN22516899",
+   "AUXN22527129",
+   "AUXN22528743",
+   "AUXN22530908",
+   "AUXN22530910",
+   "AUXN22536545",
+   "AUXN22540778",
+   "BEIW12500240",
+   "BEIW12500241",
+   "CA5KR2475025",
+   "CAENV2085279",
+   "CAM460431622",
+   "CAM461000339",
+   "CAM461000340",
+   "CAM461001389",
+   "CAM461033002",
+   "CAM461132493",
+   "DEA310602797",
+   "DEA310602821",
+   "DEA310805662",
+   "DEA340600901",
+   "DEA349300901",
+   "DEA370601517",
+   "DEA371901729",
+   "DEA371901730",
+   "DEAF71214702",
+   "DEAF71239812",
+   "DEAF71256617",
+   "DEAF71578202",
+   "DEAF71578238",
+   "DEAR41047888",
+   "DEAR41316492",
+   "DEB790616468",
+   "DEB791339583",
+   "DEBL60525318",
+   "DEBL60525352",
+   "DEBL60525361",
+   "DEBL60525412",
+   "DEBL60665294",
+   "DEBL60852454",
+   "DEE601200210",
+   "DEE601301141",
+   "DEH742302099",
+   "DEH742302100",
+   "DEH742313891",
+   "DEH742313892",
+   "DEH742419812",
+   "DEHB51266853",
+   "DEKB71211481",
+   "DEKB71211556",
+   "DEKB71211583",
+   "DEKB71211637",
+   "DEKB71211778",
+   "DEKB71217280",
+   "DEKB71217304",
+   "DEKB71217341",
+   "DEKB71217359",
+   "DEKB71217391",
+   "DEKB71217401",
+   "DEKB71217425",
+   "DEKB71217469",
+   "DEKB71217487",
+   "DEKB71217503",
+   "DEKB71604571",
+   "DEKB71625061",
+   "DEKB72082026",
+   "DEKB72084042",
+   "DEKB72088521",
+   "DELM41406702",
+   "DEND21200344",
+   "DES310600088",
+   "DES461200416",
+   "DET191507071",
+   "DET191507072",
+   "DET191507073",
+   "DET191507074",
+   "DET191507075",
+   "DET191507076",
+   "DET191507077",
+   "DET191507078",
+   "DET191507079",
+   "DET191507080",
+   "DET191507081",
+   "DET191507082",
+   "DET191507083",
+   "DET191507084",
+   "DET191507085",
+   "DET191507086",
+   "DET191507087",
+   "DET191507088",
+   "DET191507089",
+   "DET191507090",
+   "DET191507091",
+   "DET191507092",
+   "DET191507093",
+   "DET191507094",
+   "DET191507095",
+   "DET191507096",
+   "DEW872303106",
+   "DEZ170400931",
+   "DEZ170400932",
+   "DEZ170400933",
+   "DEZ170400935",
+   "DEZ170400944",
+   "DEZ170400947",
+   "DEZ170401730",
+   "ES5531227762",
+   "ES5531227927",
+   "ES5531435369",
+   "ES8260601006",
+   "ES8260601007",
+   "ES84S1600415",
+   "EUEDD0027298",
+   "EUEDD0027302",
+   "FIC3D2300001",
+   "FR0W61137541",
+   "FR0W61776912",
+   "FR0W61785821",
+   "FR0W61785861",
+   "FR0W61785881",
+   "FR0W61785901",
+   "FR0W61811602",
+   "FR0W61811623",
+   "FR0W61811644",
+   "FR0W61865896"
+  ],
+  "songwriters": [
+   {
+    "name": "ROBERT VAN WINKLE",
+    "ipi": "00228718453",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "ICE BABY MUSIC",
+      "ipi": "00231305518",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "ANTHEM MUSIC PUBLISHING I",
+      "ipi": "00397974383",
+      "role": "RightsAdministrator"
+     }
+    ]
+   },
+   {
+    "name": "FREDDIE MERCURY",
+    "ipi": "00077406269",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "QUEEN MUSIC LTD",
+      "ipi": "00046593362",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "BEECHWOOD MUSIC CORP.",
+      "ipi": "00002497012",
+      "role": "SubPublisher"
+     }
+    ]
+   },
+   {
+    "name": "FLOYD BROWN",
+    "ipi": "00231019321",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "QPM MUSIC INC",
+      "ipi": "00231305714",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "ANTHEM MUSIC PUBLISHING I",
+      "ipi": "00397974383",
+      "role": "RightsAdministrator"
+     }
+    ]
+   },
+   {
+    "name": "MARIO JOHNSON",
+    "ipi": "00231733789",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "QPM MUSIC INC",
+      "ipi": "00231305714",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "ANTHEM MUSIC PUBLISHING I",
+      "ipi": "00397974383",
+      "role": "RightsAdministrator"
+     }
+    ]
+   },
+   {
+    "name": "BRIAN MAY",
+    "ipi": null,
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "QUEEN MUSIC LTD",
+      "ipi": "00046593362",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "BEECHWOOD MUSIC CORP.",
+      "ipi": "00002497012",
+      "role": "SubPublisher"
+     }
+    ]
+   },
+   {
+    "name": "DAVID BOWIE",
+    "ipi": "00003960406",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "EMI MUSIC PUBLISHING LTD",
+      "ipi": "00087019563",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "EMI BLACKWOOD MUSIC INC",
+      "ipi": "00223437493",
+      "role": "SubPublisher"
+     }
+    ]
+   },
+   {
+    "name": "ROGER TAYLOR",
+    "ipi": null,
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "QUEEN MUSIC LTD",
+      "ipi": "00046593362",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "BEECHWOOD MUSIC CORP.",
+      "ipi": "00002497012",
+      "role": "SubPublisher"
+     }
+    ]
+   },
+   {
+    "name": "JOHN RICHARD DEACON",
+    "ipi": "00087029069",
+    "role": "ComposerLyricist",
+    "publishers": [
+     {
+      "name": "QUEEN MUSIC LTD",
+      "ipi": "00046593362",
+      "role": "OriginalPublisher"
+     },
+     {
+      "name": "BEECHWOOD MUSIC CORP.",
+      "ipi": "00002497012",
+      "role": "SubPublisher"
+     }
+    ]
+   }
+  ],
+  "songwriter_count": 8,
+  "artist_names": [
+   "Aubrey Logan",
+   "Big Daddi",
+   "Big Daddy",
+   "Big T",
+   "Butch Walker",
+   "Crazy Frog",
+   "Faith No More",
+   "FORK",
+   "Glee Cast",
+   "Herringbone Brick",
+   "Kacey Baker",
+   "Kep1er",
+   "Korn",
+   "Leo Moracchioli",
+   "Mambo Kurt",
+   "Marty Ray Project",
+   "My Gay Uncle",
+   "Postmodern Jukebox",
+   "Queen",
+   "Reanimator",
+   "ReAnimator",
+   "Reanimator & Big Daddi",
+   "Richard Cheese",
+   "Scream Machine",
+   "Sera Ryu",
+   "Tamarra Jabor",
+   "The Chipmunks",
+   "The WFG All-Stars",
+   "Vanilla Ice",
+   "VANILLA ICE"
+  ],
+  "updated_at": "2026-12-10T18:35:18.81+00:00",
+  "_contribute": {
+   "enabled": true,
+   "your_tier": "guest",
+   "accepted_30d": 0,
+   "gaps": [
+    {
+     "field": "alternative_titles",
+     "hint": "Alternative titles or translations of the composition.",
+     "value_example": "[\"Blinding Lights (Spanish version)\"]",
+     "risk_level": "low",
+     "contribution_type": "append"
+    },
+    {
+     "field": "songwriter_names",
+     "hint": "Songwriter names credited on this composition. From CISAC, MLC, or any PRO.",
+     "value_example": "[\"Abel Tesfaye\",\"Max Martin\",\"Oscar Holter\",\"Jason Quenneville\",\"Ahmad Balshe\"]",
+     "risk_level": "medium",
+     "contribution_type": "append"
+    }
+   ],
+   "template": {
+    "method": "POST",
+    "url": "https://api.credits.fm/v1/contribute",
+    "headers": {
+     "Content-Type": "application/json",
+     "x-api-key": "<your-api-key>"
+    },
+    "body": {
+     "contributions": [
+      {
+       "target": "iswc",
+       "id": "T-900245079-5",
+       "field": "alternative_titles",
+       "value": null,
+       "type": "append"
+      },
+      {
+       "target": "iswc",
+       "id": "T-900245079-5",
+       "field": "songwriter_names",
+       "value": null,
+       "type": "append"
+      }
+     ]
+    }
+   },
+   "auth_required": true,
+   "get_api_key": "https://credits.fm/api#get-api-key",
+   "docs": "https://credits.fm/llms.txt"
+  }
+ }
+}

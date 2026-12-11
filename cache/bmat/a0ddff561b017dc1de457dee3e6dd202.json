@@ -1,0 +1,81 @@
+{
+ "key": "match|hendu|start=0|other_matches=true|yt:otCpCn0l4Wo",
+ "data": {
+  "request_id": "9825cb6a64c8",
+  "preset": "hendu",
+  "audio": {
+   "youtube_id": "otCpCn0l4Wo",
+   "download_attempts": 1,
+   "duration": 273.136,
+   "analyzed": {
+    "start": 0.0,
+    "duration": 60.0
+   },
+   "truncated": true
+  },
+  "matches": [
+   {
+    "start": 10,
+    "end": 50,
+    "confidence": 87.0,
+    "work": {
+     "iswc": "T0701942564",
+     "writers": [
+      "Burrell Stanley Kirk",
+      "James Rick",
+      "Miller Alonzo"
+     ]
+    },
+    "top_recording": {
+     "title": "U Can't Touch This",
+     "artist": "MC Hammer",
+     "isrc": "USCA29000294",
+     "spotify_popularity": 74,
+     "vericast_popularity": 2730
+    },
+    "closest_recording": {
+     "title": "U Can't Touch This",
+     "artist": "MC Hammer"
+    },
+    "reference_start": 10.0,
+    "reference_end": 50.0,
+    "other_matches": [
+     {
+      "title": "U Can't Touch This",
+      "artist": "MC Hammer",
+      "confidence": 87.0,
+      "hits": 6
+     },
+     {
+      "title": "U Can't Touch This",
+      "artist": "Rick James, Alonzo H Miller, M C Hammer",
+      "confidence": 82.0,
+      "hits": 7
+     },
+     {
+      "title": "U Can't Touch This",
+      "artist": "You Can'T Touch This",
+      "confidence": 65.0,
+      "hits": 3
+     },
+     {
+      "title": "U Can't Touch This",
+      "artist": "Fresh Beat Mcs",
+      "confidence": 63.0,
+      "hits": 1
+     },
+     {
+      "title": "You Can\"T Touch This",
+      "artist": "DJ Duke",
+      "confidence": 38.0,
+      "hits": 1
+     }
+    ]
+   }
+  ],
+  "timing": {
+   "total_s": 34.259,
+   "processing_s": 1.7561228945851326
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "key": "GET /v1/isrc/USCA29000294/relationships",
+ "data": {
+  "isrc": "USCA29000294",
+  "type": "all",
+  "direction": "both",
+  "count": 0,
+  "relationships": [],
+  "edges": []
+ }
+}
