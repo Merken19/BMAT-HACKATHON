@@ -218,7 +218,7 @@ async def run_research(song: dict) -> dict:
     tout = sum(r.usage.output_tokens or 0 for r in responses)
     nsearch = sum((getattr(getattr(r.usage, "server_tool_use", None), "web_search_requests", 0) or 0)
                   for r in responses)
-    return {
+    return normalise_research({
         "song_id": song["song_id"],
         "model": MODEL,
         "summary": data.get("summary", ""),
@@ -244,4 +244,52 @@ async def run_research(song: dict) -> dict:
             "structured_output": structured,
             "continuations": turns,
         },
-    }
+    })
+
+
+def _norm_url(u) -> str:
+    """lower-case host, no 'www.', no fragment, no trailing slash (for comparing URLs)."""
+    from urllib.parse import urlsplit
+    try:
+        p = urlsplit(str(u).strip())
+    except ValueError:
+        return ""
+    host = (p.hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    path = p.path.rstrip("/")
+    return f"{host}{path}" + (f"?{p.query}" if p.query else "")
+
+
+def normalise_research(res: dict | None) -> dict | None:
+    """'verified' = the entry's URL is one the web_search tool actually returned in that call.
+    Applied to fresh and cached results at read time (cache files are not rewritten)."""
+    if not isinstance(res, dict):
+        return res
+    res = dict(res)
+    seen = {_norm_url(x.get("url") if isinstance(x, dict) else x) for x in (res.get("search_results_seen") or [])}
+    seen.discard("")
+
+    def mark(e):
+        if not isinstance(e, dict):
+            return e
+        e = dict(e)
+        url = e.get("url")
+        if not (url and str(url).startswith("http")):
+            e["verified"], e["verification"] = False, "no url"
+        elif _norm_url(url) in seen:
+            e["verified"], e["verification"] = True, "url returned by web search"
+        else:
+            e["verified"], e["verification"] = False, "cited, not confirmed"
+        return e
+
+    for k in ("global_streams", "label", "artist_royalty"):
+        if res.get(k):
+            res[k] = mark(res[k])
+    for k in ("writer_shares", "publisher_deals", "writer_societies", "samples", "corrections"):
+        res[k] = [mark(x) for x in (res.get(k) or [])]
+    for d in res["publisher_deals"]:
+        if isinstance(d, dict) and d.get("deal_type") in (None, "", "unknown"):
+            d["publisher_retention_mechanical"] = None
+            d["publisher_retention_performance_share"] = None
+    return res

@@ -531,7 +531,7 @@ async def identify(file: UploadFile | None = File(None), youtube: str | None = F
 
 
 # research lives in research.py to keep this file readable
-from app.research import run_research  # noqa: E402
+from app.research import normalise_research, run_research  # noqa: E402
 
 
 @app.get("/api/research/{song_id}")
@@ -539,7 +539,7 @@ async def get_research(song_id: str):
     hit = cache_get("research", f"research|{MODEL}|{song_id}")
     if hit is None:
         raise ApiError(404, "no_research", "Not researched yet")
-    return {**hit, "cached": True}
+    return {**normalise_research(hit), "cached": True}
 
 
 @app.post("/api/research/{song_id}")
@@ -547,7 +547,7 @@ async def post_research(song_id: str):
     key = f"research|{MODEL}|{song_id}"
     hit = cache_get("research", key)
     if hit is not None:
-        return {**hit, "cached": True}
+        return {**normalise_research(hit), "cached": True}
     song = load_song(song_id)
     if not song:
         raise ApiError(404, "unknown_song", f"No cached song {song_id}")
